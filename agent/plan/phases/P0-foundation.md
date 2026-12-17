@@ -305,3 +305,4 @@ None.
 - 2026-12-17 T1 done 174ab37: module, go 1.27, MIT license
 - 2026-12-17 T2 done afa630f: domain types, ports, errors
 - 2026-12-17 T3 done c16fbbe: ids and hashes, table tests pass
+- 2026-12-17 T4 done b257cee: fakes for every port, tests per fake pass
