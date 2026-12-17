@@ -1,0 +1,34 @@
+{
+  "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+  "updatedAt": 1797449549,
+  "offset": 0,
+  "limit": 20,
+  "totalCount": 3,
+  "jobs": [
+    {
+      "title": "Golang Dev",
+      "excerpt": "Job Description Your responsibilities would include • Create scalable and automated solutions for problems.",
+      "companyName": "Supersourcing",
+      "companySlug": "supersourcing",
+      "companyLogo": "https://cdn-images.himalayas.app/jrr23hb7glax4vcuto33eyv8p9vf",
+      "employmentType": "Full Time",
+      "minSalary": null,
+      "maxSalary": null,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Mid-level"
+      ],
+      "currency": null,
+      "locationRestrictions": [
+        "India"
+      ],
+      "timezoneRestrictions": [
+        5.5
+      ],
+      "categories": [
+        "Golang-Developer",
+        "Backend-Engineer",
+        "Go-Developer",
+        "Software-Engineer",
+        "Golang-Development",
+      

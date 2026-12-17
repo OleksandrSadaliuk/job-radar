@@ -50,3 +50,4 @@ None.
 - 2026-12-17 T1 done 106b319: httpx client, 12 tests pass, [VERIFY] ok
 - 2026-12-17 T2 done 3d857a5: match, clean, text, jsonx, 84 tests pass, [VERIFY] ok
 - 2026-12-17 T3 done f00428d: registry and sourcetest, 7 tests pass, [VERIFY] ok
+- 2026-12-17 T4 done a987994: remotive adapter, 11 tests pass, [VERIFY] ok

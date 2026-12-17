@@ -267,9 +267,9 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ### T5 himalayas (search)
 
-- `GET {base}/jobs/api/search?q=<query>&page=<n>`, n from 1; with an empty query use `GET {base}/jobs/api?limit=20&offset=0`, one page.
+- `GET {base}/jobs/api/search?q=<query>&page=<n>`, n from 1; with an empty query use `GET {base}/jobs/api?limit=20`, one page (offset is deprecated upstream).
 - 20 results a call without a key. Per Search: `source.Queries(q.Keywords, source.MaxQueries)`, up to 2 pages each, stop on fewer than 20.
-- Fields: `guid` (job page URL) to ExternalID and URL, `applicationLink` as URL fallback; `title`; `companyName`; `locationRestrictions` joined `, ` to Location, empty means `Worldwide`; Remote Full; `pubDate` unix seconds; `categories`, `seniority`, `employmentType` into tags; `minSalary`, `maxSalary` FlexInt with `currency` (field name [VERIFY]) and Period `year`; `description` HTML, fallback `excerpt`.
+- Fields: `guid` (job page URL) to ExternalID and URL, `applicationLink` as URL fallback; `title`; `companyName`; `locationRestrictions` joined `, ` to Location, empty means `Worldwide`; Remote Full; `pubDate` unix seconds; `categories`, `seniority`, `employmentType` into tags; `minSalary`, `maxSalary` FlexInt with `currency` and Period from `salaryPeriod` (annual year, monthly month, hourly hour, default year); `description` HTML, fallback `excerpt`.
 - Filter: Refine.
 - Info: Homepage `https://himalayas.app`, MinInterval 1 h, Attribution `Jobs from Himalayas (himalayas.app).`
 
