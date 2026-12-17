@@ -3,7 +3,6 @@ package source
 import (
 	"fmt"
 	"slices"
-	"sync"
 
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 	"github.com/OleksandrSadaliuk/job-radar/internal/source/httpx"
@@ -12,7 +11,6 @@ import (
 type Factory func(c *httpx.Client) (domain.Source, error)
 
 type Registry struct {
-	mu        sync.Mutex
 	factories map[string]Factory
 }
 
@@ -27,8 +25,6 @@ func (r *Registry) Register(name string, f Factory) {
 	if f == nil {
 		panic("source: register " + name + " with nil factory")
 	}
-	r.mu.Lock()
-	defer r.mu.Unlock()
 	if _, dup := r.factories[name]; dup {
 		panic("source: duplicate registration of " + name)
 	}
@@ -36,8 +32,6 @@ func (r *Registry) Register(name string, f Factory) {
 }
 
 func (r *Registry) Names() []string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
 	names := make([]string, 0, len(r.factories))
 	for name := range r.factories {
 		names = append(names, name)
@@ -50,9 +44,7 @@ func (r *Registry) All(c *httpx.Client) ([]domain.Source, []error) {
 	var sources []domain.Source
 	var errs []error
 	for _, name := range r.Names() {
-		r.mu.Lock()
 		f := r.factories[name]
-		r.mu.Unlock()
 		src, err := f(c)
 		switch {
 		case err != nil:

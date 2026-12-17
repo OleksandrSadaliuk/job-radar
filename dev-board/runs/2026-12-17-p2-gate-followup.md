@@ -3,3 +3,5 @@ Range 52badc4..1cfa777 (P2 re-gate with real karpathy and ponytail skills). Test
 ## K
 - K1 L1 internal/source/match.go:66 search location "Dublin, Ireland" drops a job located "Ireland" (only job-contains-search is checked) -> fixed (l1)
 - K2 L1 internal/source/jobicy/jobicy.go:Search geo already filters server side, but Refine still drops jobs whose jobGeo is broader ("EMEA", "Europe") or differently worded -> fixed (l1)
+## P
+- P1 L0 internal/source/registry.go:15 mutex guards a map only written from init and read after; registration is serial, delete mu -> fixed (l0)
