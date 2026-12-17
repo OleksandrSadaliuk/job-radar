@@ -46,6 +46,21 @@ type settingsDoc struct {
 	Model           string `yaml:"model"`
 }
 
+func (d *settingsDoc) UnmarshalYAML(n *yaml.Node) error {
+	if n.Kind == yaml.MappingNode {
+		known := map[string]bool{"interval": true, "alert_min_score": true,
+			"max_scores_per_run": true, "max_scores_per_day": true, "model": true}
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			if k := n.Content[i]; !known[k.Value] {
+				return fmt.Errorf("line %d: unknown settings field %q", k.Line, k.Value)
+			}
+		}
+	}
+	*d = toSettingsDoc(domain.DefaultSettings())
+	type plain settingsDoc
+	return n.Decode((*plain)(d))
+}
+
 type searchDoc struct {
 	Name       string   `yaml:"name"`
 	Keywords   []string `yaml:"keywords,omitempty"`

@@ -74,9 +74,6 @@ func TestMigrateRollsBackFailure(t *testing.T) {
 		"migrations/0001_ok.sql":  {Data: []byte("CREATE TABLE ok (v TEXT);")},
 		"migrations/0002_bad.sql": {Data: []byte("CREATE TABLE half (v TEXT); NOT SQL;")},
 	}
-	if _, err := s.writer.ExecContext(ctx, "DROP TABLE jobs"); err != nil {
-		t.Fatal(err)
-	}
 	if _, err := migrate(ctx, s.writer, fsys); err == nil {
 		t.Fatal("bad migration succeeded")
 	}

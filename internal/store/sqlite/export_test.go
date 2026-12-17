@@ -106,6 +106,10 @@ func TestImportPartialKeepsTheRest(t *testing.T) {
 	if st, _ := s.GetSettings(ctx); st.Interval != 2*time.Hour || st.AlertMinScore != 75 {
 		t.Errorf("settings = %+v", st)
 	}
+	def := domain.DefaultSettings()
+	if st, _ := s.GetSettings(ctx); st.MaxScoresPerRun != def.MaxScoresPerRun || st.MaxScoresPerDay != def.MaxScoresPerDay {
+		t.Errorf("omitted fields not defaulted: %+v", st)
+	}
 	if _, err := s.GetProfile(ctx); !errors.Is(err, domain.ErrNotFound) {
 		t.Errorf("profile err = %v", err)
 	}
@@ -118,9 +122,10 @@ func TestImportRejectsBadInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name, in := range map[string]string{
-		"unknown field":    "profil:\n  title: x\n",
-		"bad interval":     "settings:\n  interval: soon\nsearches: []\n",
-		"not yaml mapping": "- a\n- b\n",
+		"unknown field":          "profil:\n  title: x\n",
+		"unknown settings field": "settings:\n  intervall: 2h\n",
+		"bad interval":           "settings:\n  interval: soon\nsearches: []\n",
+		"not yaml mapping":       "- a\n- b\n",
 	} {
 		if err := s.Import(ctx, strings.NewReader(in)); err == nil {
 			t.Errorf("%s: accepted", name)
