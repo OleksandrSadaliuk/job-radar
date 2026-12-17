@@ -129,14 +129,13 @@ func TestRateLimitedThenSuccess(t *testing.T) {
 	}
 }
 
-func TestFailureNotCached(t *testing.T) {
+func TestFailureRemembered(t *testing.T) {
 	s := newSource(t, sourcetest.Sequence(sourcetest.Status(404), sourcetest.JSON(sourcetest.Fixture(t, "page1.json"))))
 	if _, err := s.Search(context.Background(), domain.Search{}); err == nil {
 		t.Fatal("want error")
 	}
-	jobs, err := s.Search(context.Background(), domain.Search{})
-	if err != nil || len(jobs) != 3 {
-		t.Errorf("jobs = %d, err = %v", len(jobs), err)
+	if _, err := s.Search(context.Background(), domain.Search{}); err == nil {
+		t.Error("want remembered error inside the interval")
 	}
 }
 

@@ -32,19 +32,48 @@ func TestFeedCache(t *testing.T) {
 	}
 }
 
-func TestFeedCacheKeepsOldOnError(t *testing.T) {
+func TestFeedCacheRemembersFailure(t *testing.T) {
 	var c FeedCache
+	calls := 0
+	bad := func() ([]domain.Job, error) { calls++; return nil, errors.New("boom") }
+	if _, err := c.Get(fixedNow, time.Hour, bad); err == nil {
+		t.Fatal("want error")
+	}
+	if _, err := c.Get(fixedNow.Add(30*time.Minute), time.Hour, bad); err == nil {
+		t.Fatal("want remembered error")
+	}
+	if calls != 1 {
+		t.Errorf("calls = %d, want 1", calls)
+	}
+}
+
+func TestFeedCacheFailureAfterSuccessIsReported(t *testing.T) {
+	var c FeedCache
+	calls := 0
 	good := func() ([]domain.Job, error) { return []domain.Job{{ID: "a"}}, nil }
-	bad := func() ([]domain.Job, error) { return nil, errors.New("boom") }
+	bad := func() ([]domain.Job, error) { calls++; return nil, errors.New("boom") }
 	if _, err := c.Get(fixedNow, time.Hour, good); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := c.Get(fixedNow.Add(2*time.Hour), time.Hour, bad); err == nil {
+	if _, err := c.Get(fixedNow.Add(90*time.Minute), time.Hour, bad); err == nil {
 		t.Fatal("want error")
 	}
-	jobs, err := c.Get(fixedNow.Add(30*time.Minute), time.Hour, bad)
-	if err != nil || len(jobs) != 1 {
-		t.Errorf("jobs = %v, err = %v", jobs, err)
+	if _, err := c.Get(fixedNow.Add(100*time.Minute), time.Hour, bad); err == nil {
+		t.Error("want remembered error")
+	}
+	if calls != 1 {
+		t.Errorf("calls = %d, want 1", calls)
+	}
+}
+
+func TestFeedCacheRetriesAfterTTL(t *testing.T) {
+	var c FeedCache
+	calls := 0
+	bad := func() ([]domain.Job, error) { calls++; return nil, errors.New("boom") }
+	_, _ = c.Get(fixedNow, time.Hour, bad)
+	_, _ = c.Get(fixedNow.Add(time.Hour), time.Hour, bad)
+	if calls != 2 {
+		t.Errorf("calls = %d, want 2", calls)
 	}
 }
 

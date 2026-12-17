@@ -155,13 +155,15 @@ func TestQueryParameters(t *testing.T) {
 		t.Errorf("path = %q", u.Path)
 	}
 	want := map[string]string{
-		"app_id": testID, "app_key": testKey, "what_or": "go developer rust", "what_exclude": "junior intern",
-		"where": "Leeds", "results_per_page": "50", "max_days_old": "14", "sort_by": "date", "content-type": "application/json",
+		"app_id": testID, "app_key": testKey, "what_or": "go developer rust", "where": "Leeds", "results_per_page": "50", "max_days_old": "14", "sort_by": "date", "content-type": "application/json",
 	}
 	for k, v := range want {
 		if got := u.Query().Get(k); got != v {
 			t.Errorf("param %s = %q, want %q", k, got, v)
 		}
+	}
+	if u.Query().Has("what_exclude") {
+		t.Error("what_exclude present")
 	}
 }
 

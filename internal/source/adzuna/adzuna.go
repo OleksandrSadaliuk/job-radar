@@ -207,9 +207,6 @@ func (s *Source) requestURL(q domain.Search, qu query, page int) string {
 	if words := strings.Fields(strings.Join(q.Keywords, " ")); len(words) > 0 {
 		v.Set("what_or", strings.Join(words, " "))
 	}
-	if words := strings.Fields(strings.Join(q.Exclude, " ")); len(words) > 0 {
-		v.Set("what_exclude", strings.Join(words, " "))
-	}
 	if qu.where != "" {
 		v.Set("where", qu.where)
 	}
