@@ -274,7 +274,7 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ### T6 jobicy (search)
 
-- `GET {base}/api/jobs?count=100&tag=<query>` (the unified endpoint; `/api/v2/remote-jobs` is legacy) plus `geo=<slug>` when one of `q.Locations` maps to a slug. Small table, lowercase keys: usa, us, united states to `usa`; uk, united kingdom to `uk`; europe and eu to `europe`; canada; germany; poland; ukraine; latam; apac; emea. Unknown locations: omit geo and let Refine decide. One geo per call; at most 2 geos. Calls per Search at most `MaxQueries * 2`. No paging.
+- `GET {base}/api/jobs?count=100&tag=<query>` (the unified endpoint; `/api/v2/remote-jobs` is legacy) plus `geo=<slug>` when one of `q.Locations` maps to a slug. Small table, lowercase keys: usa, us, united states to `usa`; uk, united kingdom to `uk`; ie and ireland to `ireland` (live geo=ireland returns Ireland jobs); europe and eu to `europe`; canada; germany; poland; ukraine; latam; apac; emea. Unknown locations: omit geo and let Refine decide. One geo per call; at most 2 geos. Calls per Search at most `MaxQueries * 2`. No paging.
 - Fields: `id` to ExternalID; `url`; `jobTitle`; `companyName`; `jobGeo` to Location; Remote Full; `pubDate` RFC 3339; `jobIndustry`, `jobType`, `jobLevel` into tags (industry and type may be a string or a list: decoded with `source.FlexList`); `salaryMin`, `salaryMax` FlexInt, `salaryCurrency`, Period from `salaryPeriod` via `source.SalaryPeriod`; `jobDescription` HTML.
 - Filter: Refine.
 - Info: Homepage `https://jobicy.com`, MinInterval 1 h, Attribution `Jobs from Jobicy (jobicy.com).`
@@ -299,7 +299,7 @@ BLOCKED 2026-12-17: `GET https://www.themuse.com/api/public/jobs` answers 404 (N
 
 - Keys `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`. `New(c, base, appID, appKey string)`. defaultBase `https://api.adzuna.com`.
 - `GET {base}/v1/api/jobs/{country}/search/{page}` with `app_id`, `app_key`, `what_or` (all keyword words joined by spaces, so one query covers every keyword; phrases are enforced afterwards by Match), `what_exclude` (Exclude joined by spaces), `where`, `results_per_page=50`, `max_days_old` when MaxAgeDays > 0, `sort_by=date`, `content-type=application/json`.
-- Country: a table of Adzuna countries (gb, us, at, au, be, br, ca, ch, de, es, fr, in, it, mx, nl, nz, pl, sg, za) keyed by code and English name. For each location in `q.Locations` (at most 2): if the whole string or its last comma part names a country, query that country with no `where`; else query `defaultCountry` with `where=<location>`. No locations: one query on `defaultCountry`. `defaultCountry = "gb"` as a constant (open question O1). Pages 1 and 2, stop on fewer than 50. At most 4 calls per Search; with MinInterval 2 h that stays under 250 a day for a few searches.
+- Country: a table of Adzuna countries (gb, us, at, au, be, br, ca, ch, de, es, fr, in, it, mx, nl, nz, pl, sg, za) keyed by code and English name. For each location in `q.Locations` (at most 2): if the whole string or its last comma part names a country, query that country with no `where`; else query `defaultCountry` with `where=<location>`. No locations: one query on `defaultCountry`. `defaultCountry = "gb"` as a constant; `ie` is not in the Adzuna country list I could check (the API answers 401 before validating the country, so a no-key request cannot tell), so gb stays. Pages 1 and 2, stop on fewer than 50. At most 4 calls per Search; with MinInterval 2 h that stays under 250 a day for a few searches.
 - Fields: `id` FlexString to ExternalID; `redirect_url`; `title` (may hold `<strong>`, run Clean); `company.display_name`; `location.display_name`; `created` RFC 3339; `description` (snippet, Clean); `salary_min`, `salary_max` FlexInt with currency from the country table (gb GBP, us USD, pl PLN, ca CAD, au AUD, ch CHF, in INR, br BRL, mx MXN, nz NZD, sg SGD, za ZAR, euro countries EUR), Period `year`; drop salary when `salary_is_predicted` is `"1"`; `category.label`, `contract_time`, `contract_type` into tags; Remote via `RemoteFromText(title, description)`, Unknown stays Unknown.
 - Filter: Match.
 - Info: KeyEnv both names, Homepage `https://www.adzuna.com`, MinInterval 2 h, Attribution `Jobs by Adzuna (adzuna.com).`
@@ -330,5 +330,4 @@ When all tasks are logged: set Status `done <date> <sha>` in P2-sources.md and t
 
 ## Open questions
 
-- O1 Adzuna default country when a search has no country in its locations. Planned `gb`. Change the constant if the user answers otherwise.
 - O2 Jooble rate limit is not documented publicly. MinInterval 1 h and 8 calls per Search until known.

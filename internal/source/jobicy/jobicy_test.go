@@ -189,3 +189,14 @@ func TestInfo(t *testing.T) {
 		t.Errorf("info = %+v", info)
 	}
 }
+
+func TestIrelandGeo(t *testing.T) {
+	var log requestLog
+	s := newSource(t, log.wrap(sourcetest.JSON(sourcetest.Fixture(t, "empty.json"))))
+	if _, err := s.Search(context.Background(), domain.Search{Locations: []string{"Dublin, Ireland", "IE"}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := log.list(); len(got) != 1 || got[0] != "/api/jobs?count=100&geo=ireland" {
+		t.Errorf("requests = %v", got)
+	}
+}
