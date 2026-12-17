@@ -66,6 +66,11 @@ func locationOK(locations []string, j domain.Job) bool {
 	if hitsAny(j.Location, locations) {
 		return true
 	}
+	for _, l := range locations {
+		if strings.TrimSpace(j.Location) != "" && hits(l, j.Location) {
+			return true
+		}
+	}
 	if j.Remote != domain.RemoteFull {
 		return false
 	}

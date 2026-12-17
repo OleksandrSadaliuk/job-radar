@@ -190,6 +190,24 @@ func TestInfo(t *testing.T) {
 	}
 }
 
+func TestMappedGeoSkipsLocalLocationFilter(t *testing.T) {
+	body := `{"jobs":[{"id":1,"url":"https://jobicy.com/jobs/1","jobTitle":"T","jobGeo":"EMEA"}]}`
+	s := newSource(t, sourcetest.JSON([]byte(body)))
+	jobs, err := s.Search(context.Background(), domain.Search{Locations: []string{"Dublin, Ireland"}})
+	if err != nil || len(jobs) != 1 {
+		t.Errorf("jobs = %v, err = %v", jobs, err)
+	}
+}
+
+func TestUnmappedLocationFiltersLocally(t *testing.T) {
+	body := `{"jobs":[{"id":1,"url":"https://jobicy.com/jobs/1","jobTitle":"T","jobGeo":"USA"}]}`
+	s := newSource(t, sourcetest.JSON([]byte(body)))
+	jobs, err := s.Search(context.Background(), domain.Search{Locations: []string{"Narnia"}})
+	if err != nil || len(jobs) != 0 {
+		t.Errorf("jobs = %v, err = %v", jobs, err)
+	}
+}
+
 func TestIrelandGeo(t *testing.T) {
 	var log requestLog
 	s := newSource(t, log.wrap(sourcetest.JSON(sourcetest.Fixture(t, "empty.json"))))
