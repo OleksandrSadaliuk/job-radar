@@ -200,9 +200,11 @@ func (s *Store) ScoresSince(_ context.Context, t time.Time) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	n := 0
-	for _, sc := range s.scoreByKey {
-		if sc.Key.Model != domain.PrefilterModel && !sc.ScoredAt.Before(t) {
-			n++
+	for _, list := range s.scores {
+		for _, sc := range list {
+			if sc.Key.Model != domain.PrefilterModel && !sc.ScoredAt.Before(t) {
+				n++
+			}
 		}
 	}
 	return n, nil
@@ -225,8 +227,8 @@ func (s *Store) SaveSearch(_ context.Context, sr domain.Search) (int64, error) {
 	if sr.ID == 0 {
 		s.nextSearch++
 		sr.ID = s.nextSearch
-	} else if sr.ID > s.nextSearch {
-		s.nextSearch = sr.ID
+	} else if _, known := s.searches[sr.ID]; !known {
+		return 0, domain.ErrNotFound
 	}
 	s.searches[sr.ID] = cloneSearch(sr)
 	return sr.ID, nil

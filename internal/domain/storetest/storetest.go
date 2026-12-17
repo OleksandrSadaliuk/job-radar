@@ -40,6 +40,9 @@ func Run(t *testing.T, open func(t *testing.T) domain.Store) {
 		{"ScoresSinceIgnoresPrefilter", scoresSinceIgnoresPrefilter},
 		{"PrefilterVerdict", prefilterVerdict},
 		{"Searches", searches},
+		{"SaveSearchUnknownID", saveSearchUnknownID},
+		{"DeleteSearchMissing", deleteSearchMissing},
+		{"SameKeyTwoJobs", sameKeyTwoJobs},
 		{"ProfileNotFound", profileNotFound},
 		{"ProfileRoundTrip", profileRoundTrip},
 		{"SettingsDefaults", settingsDefaults},
@@ -719,5 +722,50 @@ func sourceRuns(t *testing.T, s domain.Store) {
 	got, _ = s.LastSourceRun(ctx, "remotive")
 	if !got.Equal(later) {
 		t.Errorf("after overwrite = %v, want %v", got, later)
+	}
+}
+
+func saveSearchUnknownID(t *testing.T, s domain.Store) {
+	id, err := s.SaveSearch(context.Background(), domain.Search{ID: 4242, Name: "ghost"})
+	if !errors.Is(err, domain.ErrNotFound) {
+		t.Errorf("err = %v, want ErrNotFound", err)
+	}
+	list, _ := s.ListSearches(context.Background())
+	if len(list) != 0 {
+		t.Errorf("unknown ID created %d searches (id %d)", len(list), id)
+	}
+}
+
+func deleteSearchMissing(t *testing.T, s domain.Store) {
+	if err := s.DeleteSearch(context.Background(), 4242); err != nil {
+		t.Errorf("err = %v, want nil", err)
+	}
+}
+
+func sameKeyTwoJobs(t *testing.T, s domain.Store) {
+	ctx := context.Background()
+	mustUpsert(t, s, newJob("a", "Acme", "Dev"), newJob("b", "Beta", "Dev"))
+	first := newScore("a", 30, base)
+	second := newScore("b", 60, base.Add(time.Hour))
+	second.Key = first.Key
+	mustSaveScore(t, s, first)
+	mustSaveScore(t, s, second)
+	for id, want := range map[string]int{"a": 30, "b": 60} {
+		view, err := s.GetJob(ctx, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if view.Score == nil || view.Score.Value != want {
+			t.Errorf("job %s score = %+v, want %d", id, view.Score, want)
+		}
+	}
+	listed, err := s.ListJobs(ctx, domain.JobFilter{MinScore: 1, Sort: domain.SortScore})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectIDs(t, viewIDs(listed), []string{"b", "a"})
+	cached, ok, err := s.CachedScore(ctx, first.Key)
+	if err != nil || !ok || cached.Value != 60 {
+		t.Errorf("cached = %+v ok=%v err=%v, want latest (60)", cached, ok, err)
 	}
 }
