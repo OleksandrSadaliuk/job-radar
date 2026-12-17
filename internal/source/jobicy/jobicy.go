@@ -91,9 +91,13 @@ func (s *Source) Search(ctx context.Context, q domain.Search) ([]domain.Job, err
 			}
 		}
 	}
+	local := q
+	if geos[0] != "" {
+		local.Locations = nil
+	}
 	var out []domain.Job
 	for _, j := range source.Unique(jobs) {
-		if source.Refine(q, j, now) {
+		if source.Refine(local, j, now) {
 			out = append(out, j)
 		}
 	}
