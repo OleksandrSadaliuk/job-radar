@@ -1,6 +1,6 @@
 # P0 Foundation
 
-Status: todo
+Status: in progress 2026-12-17
 Depends on: nothing. Owns: `go.mod`, `internal/domain/**`, `internal/config/**`, `.golangci.yml`, `.github/workflows/**`, `.gitignore`, `LICENSE`.
 Suggested agent: Sonnet, effort medium.
 
