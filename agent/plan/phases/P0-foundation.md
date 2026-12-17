@@ -303,3 +303,4 @@ None.
 
 ## Log
 - 2026-12-17 T1 done 174ab37: module, go 1.27, MIT license
+- 2026-12-17 T2 done afa630f: domain types, ports, errors
