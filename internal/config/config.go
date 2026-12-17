@@ -27,9 +27,6 @@ func DataDir(flagValue string) (string, error) {
 }
 
 func Secret(name string) (string, bool) {
-	value := os.Getenv(name)
-	if value == "" {
-		return "", false
-	}
-	return value, true
+	v := os.Getenv(name)
+	return v, v != ""
 }

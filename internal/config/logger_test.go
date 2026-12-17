@@ -66,15 +66,15 @@ func TestNewLoggerFallsBackWhenDirUnusable(t *testing.T) {
 	log.Info("goes to stderr")
 }
 
-func TestRotatingWriterKeepsThreeFiles(t *testing.T) {
+func TestRotatingWriterKeepsOneBackup(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "jobradar.log")
-	w, err := newRotatingWriter(path, 10, 3)
+	w, err := newRotatingWriter(path, 10)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = w.Close() }()
-	chunks := []string{"aaaaaaaa\n", "bbbbbbbb\n", "cccccccc\n", "dddddddd\n", "eeeeeeee\n"}
+	chunks := []string{"aaaaaaaa\n", "bbbbbbbb\n", "cccccccc\n"}
 	for _, c := range chunks {
 		if _, err := w.Write([]byte(c)); err != nil {
 			t.Fatal(err)
@@ -84,9 +84,8 @@ func TestRotatingWriterKeepsThreeFiles(t *testing.T) {
 		file string
 		want string
 	}{
-		{"jobradar.log", "eeeeeeee\n"},
-		{"jobradar.log.1", "dddddddd\n"},
-		{"jobradar.log.2", "cccccccc\n"},
+		{"jobradar.log", "cccccccc\n"},
+		{"jobradar.log.1", "bbbbbbbb\n"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.file, func(t *testing.T) {
@@ -100,18 +99,14 @@ func TestRotatingWriterKeepsThreeFiles(t *testing.T) {
 		})
 	}
 	entries, _ := os.ReadDir(dir)
-	if len(entries) != 3 {
-		var names []string
-		for _, e := range entries {
-			names = append(names, e.Name())
-		}
-		t.Errorf("files = %s, want exactly 3", strings.Join(names, ","))
+	if len(entries) != 2 {
+		t.Errorf("files = %d, want exactly 2", len(entries))
 	}
 }
 
 func TestRotatingWriterDoesNotRotateEmptyFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "x.log")
-	w, err := newRotatingWriter(path, 4, 3)
+	w, err := newRotatingWriter(path, 4)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -129,7 +124,7 @@ func TestRotatingWriterAppendsToExistingFile(t *testing.T) {
 	if err := os.WriteFile(path, []byte("old\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	w, err := newRotatingWriter(path, 1000, 3)
+	w, err := newRotatingWriter(path, 1000)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -146,7 +141,7 @@ func TestRotatingWriterSurvivesFailedRotation(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(path+".1", "keep"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	w, err := newRotatingWriter(path, 10, 3)
+	w, err := newRotatingWriter(path, 10)
 	if err != nil {
 		t.Fatal(err)
 	}

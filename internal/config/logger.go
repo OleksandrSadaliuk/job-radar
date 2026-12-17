@@ -6,14 +6,12 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"strconv"
 	"sync"
 )
 
 const (
-	logFileName   = "jobradar.log"
-	logMaxBytes   = 5 * 1024 * 1024
-	logTotalFiles = 3
+	logFileName = "jobradar.log"
+	logMaxBytes = 5 * 1024 * 1024
 )
 
 func NewLogger(dir string, debug bool) *slog.Logger {
@@ -29,7 +27,7 @@ func newLogger(dir string, debug bool) (*slog.Logger, io.Closer) {
 	var out io.Writer = os.Stderr
 	var closer io.Closer = nopCloser{}
 	if err := os.MkdirAll(dir, dirPerm); err == nil {
-		if w, err := newRotatingWriter(filepath.Join(dir, logFileName), logMaxBytes, logTotalFiles); err == nil {
+		if w, err := newRotatingWriter(filepath.Join(dir, logFileName), logMaxBytes); err == nil {
 			out = w
 			closer = w
 		}
@@ -45,13 +43,12 @@ type rotatingWriter struct {
 	mu       sync.Mutex
 	path     string
 	maxBytes int64
-	files    int
 	file     *os.File
 	size     int64
 }
 
-func newRotatingWriter(path string, maxBytes int64, files int) (*rotatingWriter, error) {
-	w := &rotatingWriter{path: path, maxBytes: maxBytes, files: files}
+func newRotatingWriter(path string, maxBytes int64) (*rotatingWriter, error) {
+	w := &rotatingWriter{path: path, maxBytes: maxBytes}
 	if err := w.open(); err != nil {
 		return nil, err
 	}
@@ -92,25 +89,12 @@ func (w *rotatingWriter) rotate() error {
 	if err := w.file.Close(); err != nil {
 		return fmt.Errorf("close log: %w", err)
 	}
-	backups := w.files - 1
-	if backups < 1 {
-		_ = os.Remove(w.path)
-		return w.open()
-	}
-	_ = os.Remove(w.backupName(backups))
-	for i := backups - 1; i >= 1; i-- {
-		if err := os.Rename(w.backupName(i), w.backupName(i+1)); err != nil && !os.IsNotExist(err) {
-			return fmt.Errorf("rotate log: %w", err)
-		}
-	}
-	if err := os.Rename(w.path, w.backupName(1)); err != nil {
+	backup := w.path + ".1"
+	_ = os.Remove(backup)
+	if err := os.Rename(w.path, backup); err != nil {
 		return fmt.Errorf("rotate log: %w", err)
 	}
 	return w.open()
-}
-
-func (w *rotatingWriter) backupName(n int) string {
-	return w.path + "." + strconv.Itoa(n)
 }
 
 func (w *rotatingWriter) Close() error {
