@@ -56,3 +56,4 @@ None.
 - 2026-12-17 T7 blocked: themuse /api/public/jobs answers 404 and the v2 docs page is gone, see design T7
 - 2026-12-17 T8 done 596a920: arbeitnow adapter, 10 tests pass, [VERIFY] ok
 - 2026-12-17 T9 done 62fc68d: adzuna adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
+- 2026-12-17 T10 done 68ecce8: jooble adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
