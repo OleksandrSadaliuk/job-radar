@@ -65,3 +65,21 @@ func Unique(jobs []domain.Job) []domain.Job {
 	}
 	return out
 }
+
+func JoinTags(parts ...string) []string {
+	seen := make(map[string]struct{}, len(parts))
+	var out []string
+	for _, p := range parts {
+		p = strings.TrimSpace(p)
+		key := strings.ToLower(p)
+		if p == "" {
+			continue
+		}
+		if _, dup := seen[key]; dup {
+			continue
+		}
+		seen[key] = struct{}{}
+		out = append(out, p)
+	}
+	return out
+}
