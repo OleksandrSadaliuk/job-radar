@@ -47,3 +47,5 @@ Company board adapters (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters), s
 None.
 
 ## Log
+- 2026-12-17 T1 done 106b319: httpx client, 12 tests pass, [VERIFY] ok
+- 2026-12-17 T2 done 3d857a5: match, clean, text, jsonx, 84 tests pass, [VERIFY] ok
