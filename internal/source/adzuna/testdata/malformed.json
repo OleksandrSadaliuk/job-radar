@@ -1,0 +1,25 @@
+{
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 3,
+  "mean": 56000.0,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "example-adref-1",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Example Software Ltd"
+      },
+      "contract_time": "full_time",
+      "contract_type": "permanent",
+      "created": "2026-12-10T09:15:00Z",
+      "description": "We are looking for a Senior <strong>Go</strong> engineer to build services. Remote working available within the UK. Experience with Kubernetes and PostgreSQL&hellip;",
+      "id": "4123456789",
+      "latitude": 51.5,
+      "location": {
+        "__CLASS__": "Adzuna::API::Res

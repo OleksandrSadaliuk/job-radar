@@ -54,3 +54,4 @@ None.
 - 2026-12-17 T5 done 20f1033: himalayas adapter, 11 tests pass, [VERIFY] changed (salaryPeriod field, no offset on browse feed)
 - 2026-12-17 T6 done c275b7c: jobicy adapter, 11 tests pass, [VERIFY] changed (unified /api/jobs endpoint, salaryMin/Max/Period fields, RFC 3339 pubDate)
 - 2026-12-17 T7 blocked: themuse /api/public/jobs answers 404 and the v2 docs page is gone, see design T7
+- 2026-12-17 T8 done 596a920: arbeitnow adapter, 10 tests pass, [VERIFY] ok
