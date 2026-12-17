@@ -22,6 +22,7 @@ const (
 var geoSlugs = map[string]string{
 	"usa": "usa", "us": "usa", "united states": "usa",
 	"uk": "uk", "united kingdom": "uk",
+	"ie": "ireland", "ireland": "ireland",
 	"europe": "europe", "eu": "europe",
 	"canada": "canada", "germany": "germany", "poland": "poland", "ukraine": "ukraine",
 	"latam": "latam", "apac": "apac", "emea": "emea",
