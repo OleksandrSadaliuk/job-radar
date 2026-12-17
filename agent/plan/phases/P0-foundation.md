@@ -281,6 +281,9 @@ Semantics every implementation keeps:
 - `ListJobs` returns the latest score per job; `MinScore` excludes unscored jobs when above 0; `Text` matches title, company or description, case-insensitive.
 - `LastSourceRun` on a never-run source returns the zero time and no error.
 - A job dropped by the prefilter gets `StateFiltered` and a Score with `Key.Model` = `PrefilterModel`, value 0, verdict skip and the reason in `Reasons`. `ScoresSince` counts only scores whose model is not `PrefilterModel`, so the Gemini budget counts billed calls only.
+- Settled after P0 by the planner: `SaveSearch` with ID 0 creates and returns the new ID; with an existing ID it updates; with an unknown non-zero ID it returns `ErrNotFound`. `DeleteSearch` on a missing ID returns nil.
+- Settled after P0: `SaveScore` replaces a score with the same JobID and Key; `CachedScore` returns the latest score saved for a key; `ListJobs` takes each job's latest score by `ScoredAt`.
+- Settled after P0: `DedupeKey` turns every non-letter, non-digit into a space and collapses spaces, keeping Unicode letters. `config.DataDir(flagValue string) (string, error)`. `NewLogger` falls back to stderr when the log file cannot be opened.
 
 ## Acceptance
 
@@ -309,3 +312,4 @@ None.
 - 2026-12-17 T5 done b7426ea: storetest.Run, fake.Store passes 29 contract cases
 - 2026-12-17 T6 done 41f936f: DataDir, Secret, rotating JSON logger, tests pass
 - 2026-12-17 T7 done 9669623: golangci-lint v2 config, CI on ubuntu and windows, lint clean
+- 2026-12-17 T5b done 5925489: SaveSearch unknown ID is ErrNotFound, contract cases for delete-missing and shared score key
