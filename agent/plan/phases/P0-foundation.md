@@ -302,3 +302,4 @@ Any real adapter, SQL, HTTP server, UI or `main` beyond what `go build ./...` ne
 None.
 
 ## Log
+- 2026-12-17 T1 done 174ab37: module, go 1.27, MIT license
