@@ -1,10 +1,11 @@
 # Dev board
-Gated up to bbac511 (2026-12-17)
+Gated up to f53e8d4 (2026-12-17)
 ## Open
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
-- P2 T7 themuse blocked: /api/public/jobs answers 404, docs gone; replace or drop the source
+- After P7: review dropped themuse (API 404, docs gone): new endpoint or a replacement source (PLAN.md D12)
 - P2 adzuna and jooble fixtures from docs, live [VERIFY] pending until keys are set; with a key, check adzuna supports ie and make it the default (user wants Ireland, gb fallback)
 ## Done
+- 2026-12-17 drop-themuse: docs only, K none, P none (runs/2026-12-17-drop-themuse.md)
 - 2026-12-17 adzuna-default-country: K none, P none, tests 404 pass (runs/2026-12-17-adzuna-default-country.md)
 - 2026-12-17 p2-sources: K 2 found 2 fixed, P 1 found 1 fixed, tests 403 pass (runs/2026-12-17-p2-sources.md)
 - 2026-12-17 p1-storage: K 2 found 2 fixed, P 2 found 2 fixed, tests 218 pass (runs/2026-12-17-p1-storage.md)
