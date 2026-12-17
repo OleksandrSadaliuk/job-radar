@@ -319,3 +319,14 @@ func TestStoreReturnsCopies(t *testing.T) {
 		t.Error("store aliases caller slice")
 	}
 }
+
+func TestScorerWithoutClockSetsScoredAt(t *testing.T) {
+	sc := &Scorer{}
+	got, err := sc.Score(context.Background(), domain.Profile{Skills: []string{"go"}}, Jobs(1)[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.ScoredAt.IsZero() {
+		t.Error("ScoredAt is zero")
+	}
+}

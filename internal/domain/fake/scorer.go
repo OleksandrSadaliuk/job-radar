@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 )
@@ -73,7 +74,7 @@ func (s *Scorer) Score(ctx context.Context, p domain.Profile, j domain.Job) (dom
 			PromptVersion: s.PromptVersion(),
 		},
 		Value:     value,
-		Verdict:   verdictFor(value),
+		Verdict:   domain.VerdictFor(value),
 		Reasons:   []string{"skill overlap " + strconv.Itoa(len(matched)) + " of " + strconv.Itoa(len(p.Skills))},
 		Matched:   matched,
 		Missing:   missing,
@@ -82,17 +83,8 @@ func (s *Scorer) Score(ctx context.Context, p domain.Profile, j domain.Job) (dom
 	}
 	if s.Clock != nil {
 		sc.ScoredAt = s.Clock.Now()
+	} else {
+		sc.ScoredAt = time.Now()
 	}
 	return sc, nil
-}
-
-func verdictFor(value int) domain.Verdict {
-	switch {
-	case value >= 70:
-		return domain.VerdictStrong
-	case value >= 40:
-		return domain.VerdictMaybe
-	default:
-		return domain.VerdictSkip
-	}
 }

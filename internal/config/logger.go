@@ -78,7 +78,9 @@ func (w *rotatingWriter) Write(p []byte) (int, error) {
 	defer w.mu.Unlock()
 	if w.size > 0 && w.size+int64(len(p)) > w.maxBytes {
 		if err := w.rotate(); err != nil {
-			return 0, err
+			if openErr := w.open(); openErr != nil {
+				return 0, err
+			}
 		}
 	}
 	n, err := w.file.Write(p)

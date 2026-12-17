@@ -287,6 +287,8 @@ func (s *Store) FinishRun(_ context.Context, r domain.Run) error {
 	defer s.mu.Unlock()
 	for i := range s.runs {
 		if s.runs[i].ID == r.ID {
+			r.StartedAt = s.runs[i].StartedAt
+			r.Trigger = s.runs[i].Trigger
 			s.runs[i] = cloneRun(r)
 			return nil
 		}

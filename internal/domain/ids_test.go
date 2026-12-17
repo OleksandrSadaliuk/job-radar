@@ -34,11 +34,14 @@ func TestDedupeKey(t *testing.T) {
 		{"repeated spaces", "  Acme   Corp ", "Go   Developer", "acme corp|go developer"},
 		{"case", "ACME", "GO DEVELOPER", "acme|go developer"},
 		{"unicode letters", "Łódź Labs", "Entwickler Ü", "łódź labs|entwickler ü"},
-		{"empty", "", "", "|"},
+		{"empty", "", "", "J1"},
+		{"empty company", "", "Go Developer", "J1"},
+		{"empty title", "Acme", "", "J1"},
+		{"punctuation only company", "!!!", "Go Developer", "J1"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := DedupeKey(Job{Company: tt.company, Title: tt.ttl})
+			got := DedupeKey(Job{ID: "J1", Company: tt.company, Title: tt.ttl})
 			if got != tt.want {
 				t.Errorf("DedupeKey = %q, want %q", got, tt.want)
 			}
@@ -135,5 +138,13 @@ func TestProfileHashNilEqualsEmpty(t *testing.T) {
 func TestProfileHashIsHex(t *testing.T) {
 	if got := len((Profile{}).Hash()); got != 64 {
 		t.Errorf("hash length = %d, want 64", got)
+	}
+}
+
+func TestDedupeKeyEmptyCompanyDistinct(t *testing.T) {
+	a := Job{ID: "a:1", Title: "Go Developer"}
+	b := Job{ID: "b:2", Title: "Go Developer"}
+	if DedupeKey(a) == DedupeKey(b) {
+		t.Errorf("keys equal: %q", DedupeKey(a))
 	}
 }

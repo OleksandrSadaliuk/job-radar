@@ -140,3 +140,25 @@ func TestRotatingWriterAppendsToExistingFile(t *testing.T) {
 		t.Errorf("content = %q", got)
 	}
 }
+
+func TestRotatingWriterSurvivesFailedRotation(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "x.log")
+	if err := os.MkdirAll(filepath.Join(path+".1", "keep"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	w, err := newRotatingWriter(path, 10, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = w.Close() }()
+	if _, err := w.Write([]byte("first line\n")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.Write([]byte("second line\n")); err != nil {
+		t.Fatalf("write after failed rotation: %v", err)
+	}
+	got, _ := os.ReadFile(path)
+	if !strings.Contains(string(got), "second line") {
+		t.Errorf("content = %q", got)
+	}
+}

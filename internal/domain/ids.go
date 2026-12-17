@@ -14,7 +14,11 @@ func JobID(source, externalID string) string {
 }
 
 func DedupeKey(j Job) string {
-	return normalizeWords(j.Company) + "|" + normalizeWords(j.Title)
+	company, title := normalizeWords(j.Company), normalizeWords(j.Title)
+	if company == "" || title == "" {
+		return j.ID
+	}
+	return company + "|" + title
 }
 
 func normalizeWords(s string) string {

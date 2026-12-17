@@ -664,7 +664,7 @@ func runs(t *testing.T, s domain.Store) {
 		t.Fatalf("started run = %+v", list)
 	}
 	finished := domain.Run{
-		ID: id, Trigger: "schedule", StartedAt: list[0].StartedAt, FinishedAt: base,
+		ID: id, FinishedAt: base,
 		Fetched: 40, Fresh: 12, Filtered: 5, Scored: 7, Alerted: 2, Errors: []string{"remotive: 503", "jooble: timeout"},
 	}
 	if err := s.FinishRun(ctx, finished); err != nil {
@@ -675,6 +675,9 @@ func runs(t *testing.T, s domain.Store) {
 	if got.Fetched != 40 || got.Fresh != 12 || got.Filtered != 5 || got.Scored != 7 || got.Alerted != 2 || !got.FinishedAt.Equal(base) ||
 		!slices.Equal(got.Errors, finished.Errors) {
 		t.Errorf("finished run = %+v", got)
+	}
+	if got.Trigger != "schedule" || got.StartedAt.IsZero() || !got.StartedAt.Equal(list[0].StartedAt) {
+		t.Errorf("FinishRun lost start data: %+v, started %+v", got, list[0])
 	}
 }
 

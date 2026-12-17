@@ -283,6 +283,7 @@ Semantics every implementation keeps:
 - A job dropped by the prefilter gets `StateFiltered` and a Score with `Key.Model` = `PrefilterModel`, value 0, verdict skip and the reason in `Reasons`. `ScoresSince` counts only scores whose model is not `PrefilterModel`, so the Gemini budget counts billed calls only.
 - Settled after P0 by the planner: `SaveSearch` with ID 0 creates and returns the new ID; with an existing ID it updates; with an unknown non-zero ID it returns `ErrNotFound`. `DeleteSearch` on a missing ID returns nil.
 - Settled after P0: `SaveScore` replaces a score with the same JobID and Key; `CachedScore` returns the latest score saved for a key; `ListJobs` takes each job's latest score by `ScoredAt`. `ScoresSince` counts every stored non-prefilter score, including a cached score saved again for another job, so the budget errs on the safe side.
+- Settled by the P0 gate: `DedupeKey` returns the job ID when the normalized company or title is empty. `VerdictFor(value)` in `domain` is the only score-to-verdict rule: 80 and up strong, 50 to 79 maybe, below 50 skip. `FinishRun` keeps the StartedAt and Trigger stored by `StartRun`.
 - Settled after P0: `DedupeKey` turns every non-letter, non-digit into a space and collapses spaces, keeping Unicode letters. `config.DataDir(flagValue string) (string, error)`. `NewLogger` falls back to stderr when the log file cannot be opened.
 
 ## Acceptance
