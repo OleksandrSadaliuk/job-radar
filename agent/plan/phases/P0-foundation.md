@@ -1,6 +1,6 @@
 # P0 Foundation
 
-Status: in progress 2026-12-17
+Status: done 2026-12-17 9669623
 Depends on: nothing. Owns: `go.mod`, `internal/domain/**`, `internal/config/**`, `.golangci.yml`, `.github/workflows/**`, `.gitignore`, `LICENSE`.
 Suggested agent: Sonnet, effort medium.
 
@@ -308,3 +308,4 @@ None.
 - 2026-12-17 T4 done b257cee: fakes for every port, tests per fake pass
 - 2026-12-17 T5 done b7426ea: storetest.Run, fake.Store passes 29 contract cases
 - 2026-12-17 T6 done 41f936f: DataDir, Secret, rotating JSON logger, tests pass
+- 2026-12-17 T7 done 9669623: golangci-lint v2 config, CI on ubuntu and windows, lint clean

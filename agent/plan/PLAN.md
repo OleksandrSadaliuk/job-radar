@@ -50,7 +50,7 @@ agent/plan/              this plan and the phase logs
 
 Status values: todo, in progress, done, blocked. Keep each line in step with the phase file.
 
-- P0 Foundation: skeleton, contracts, fakes, config, CI. Depends on nothing. Status: in progress 2026-12-17
+- P0 Foundation: skeleton, contracts, fakes, config, CI. Depends on nothing. Status: done 2026-12-17 9669623
 - P1 Storage: SQLite store and migrations. Depends on P0. Status: todo
 - P2 Sources: HTTP toolkit, registry, seven adapters. Depends on P0. Status: todo
 - P3 Scoring: prefilter, Gemini scorer, cache key, pacing. Depends on P0. Status: todo
