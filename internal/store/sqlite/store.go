@@ -27,6 +27,9 @@ func Open(ctx context.Context, path string) (*Store, error) {
 	if err != nil {
 		return nil, fmt.Errorf("open writer: %w", err)
 	}
+	if _, err := migrate(ctx, writer, migrationFiles); err != nil {
+		return nil, errors.Join(fmt.Errorf("migrate: %w", err), writer.Close())
+	}
 	reader, err := openDB(ctx, dsn(abs, true), readerPoolSize)
 	if err != nil {
 		return nil, errors.Join(fmt.Errorf("open reader: %w", err), writer.Close())
