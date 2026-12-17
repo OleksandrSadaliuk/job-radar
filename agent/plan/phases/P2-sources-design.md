@@ -49,7 +49,6 @@ type Client struct {
 }
 
 func New(version string, opts ...Option) *Client
-func WithHTTPClient(h *http.Client) Option
 func WithSleep(f func(ctx context.Context, d time.Duration) error) Option
 func NoSleep(ctx context.Context, d time.Duration) error
 

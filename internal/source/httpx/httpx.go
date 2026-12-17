@@ -49,10 +49,6 @@ func New(version string, opts ...Option) *Client {
 	return c
 }
 
-func WithHTTPClient(h *http.Client) Option {
-	return func(c *Client) { c.http = h }
-}
-
 func WithSleep(f func(ctx context.Context, d time.Duration) error) Option {
 	return func(c *Client) { c.sleep = f }
 }
