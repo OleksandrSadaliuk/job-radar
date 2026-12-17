@@ -1,0 +1,102 @@
+{
+  "apiVersion": "2.4.1",
+  "documentationUrl": "https://jobi.cy/apidocs",
+  "unifiedEndpoint": "https://jobicy.com/api/jobs",
+  "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+  "jobCount": 3,
+  "lastUpdate": "2026-12-15T07:41:17+00:00",
+  "nextCursor": null,
+  "hasMore": false,
+  "appliedFilters": {
+    "count": 5,
+    "geo": "usa",
+    "tag": "golang"
+  },
+  "jobs": [
+    {
+      "id": 169112,
+      "url": "https://jobicy.com/jobs/169112-forward-deployed-engineer-20",
+      "jobSlug": "169112-forward-deployed-engineer-20",
+      "jobTitle": "Forward Deployed Engineer",
+      "companySlug": "smallstep",
+      "companyName": "Smallstep",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/12/978e500b3164-221.webp",
+      "jobIndustry": [
+        "Cybersecurity"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [],
+      "jobGeo": "USA",
+      "jobLevel": "Any",
+      "jobExcerpt": "Smallstep is an internationally distributed, remote-first company. We work reasonable, flexible hours and utilize technology to accomplish goals asynchronously. We look for folks who are thoughtful, can break down problems, and often work independently. You are trusted to work on your own and to ask for help when blocked. At Smallstep you get the benefit&hellip;",
+      "jobDescription": "<p><a href=\"https://jobicy.com/company/smallstep\" target=\"_blank\" rel=\"noopener\">Smallstep</a> is an internationally distributed, remote-first company. We work reasonable, flexible hours and utilize technology to accomplish goals asynchronously. We look for folks who are thoughtful, can break down problems, and often work independently. You are trusted to work on your own and to ask for help when blocked. At Smallstep you get the benefit of working with a tight-knit team across many areas and contribute directly to the success of the organization. </p>\n<p>",
+      "pubDate": "2026-12-15T07:41:17+00:00",
+      "expiryDate": "2027-01-14T23:59:59+00:00",
+      "salaryMin": 185000,
+      "salaryMax": 230000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 161665,
+      "url": "https://jobicy.com/jobs/161665-engineering-manager-app-stores",
+      "jobSlug": "161665-engineering-manager-app-stores",
+      "jobTitle": "Engineering Manager - App Stores",
+      "companySlug": "canonical-ltd",
+      "companyName": "Canonical",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/b4d068a9-221-1.png",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "EMEA,  LATAM,  Canada,  USA",
+      "jobLevel": "Senior",
+      "jobExcerpt": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders&hellip;",
+      "jobDescription": "<p><a href=\"https://jobicy.com/company/canonical-ltd\" rel=\"noopener\" target=\"_blank\">Canonical</a>",
+      "pubDate": "2026-12-13T03:32:11+00:00",
+      "expiryDate": "2027-01-13T23:59:59+00:00"
+    },
+    {
+      "id": 168429,
+      "url": "https://jobicy.com/jobs/168429-vp-of-engineering-3",
+      "jobSlug": "168429-vp-of-engineering-3",
+      "jobTitle": "VP of Engineering",
+      "companySlug": "dispatch",
+      "companyName": "Dispatch",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2022/01/5a628d4cc7426c31799aa35e0fbcf45e.jpeg",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "director"
+      ],
+      "jobGeo": "USA",
+      "jobLevel": "Director",
+      "jobExcerpt": "Role overview: Lead Dispatch's engineering organization and own its technical direction, execution, and growth as we scale an enterprise platform. Define how Dispatch builds as an AI-native engineering org, where agents write, review, and test our code, engineers direct and verify that work, and a small team ships at the speed and quality of a&hellip;",
+      "jobDescription": "<p><strong>Role overview:</strong></p>\n<ul>\n<li>\n<p>Lead <a href=\"https://jobicy.com/company/dispatch\" target=\"_blank\" rel=\"noopener\">Dispatch</a>'s engineering organization and own its technical direction, execution, and growth as we scale an enterprise platform.</p>\n</li>\n<li>\n<p>Define how Dispatch builds as an AI-native engineering org, where agents write, review, and test our code, engineers direct and verify that work, and a small team ships at the speed and quality of a much larger one.</p>\n</li>\n</ul>\n<p><strong>What you'll own:</strong></p>\n<ul>\n<li>\n<p><strong>Technical Strategy —</strong>",
+      "pubDate": "2026-12-11T08:18:56+00:00",
+      "expiryDate": "2027-01-10T23:59:59+00:00"
+    }
+  ],
+  "statusCode": 200,
+  "success": true
+}

@@ -1,0 +1,167 @@
+{
+  "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+  "updatedAt": 1797449549,
+  "offset": 0,
+  "limit": 20,
+  "totalCount": 3,
+  "jobs": [
+    {
+      "title": "Golang Dev",
+      "excerpt": "Job Description Your responsibilities would include • Create scalable and automated solutions for problems.",
+      "companyName": "Supersourcing",
+      "companySlug": "supersourcing",
+      "companyLogo": "https://cdn-images.himalayas.app/jrr23hb7glax4vcuto33eyv8p9vf",
+      "employmentType": "Full Time",
+      "minSalary": null,
+      "maxSalary": null,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Mid-level"
+      ],
+      "currency": null,
+      "locationRestrictions": [
+        "India"
+      ],
+      "timezoneRestrictions": [
+        5.5
+      ],
+      "categories": [
+        "Golang-Developer",
+        "Backend-Engineer",
+        "Go-Developer",
+        "Software-Engineer",
+        "Golang-Development",
+        "Go-Golang-Developer",
+        "Go-Golang-Development",
+        "GoLang-Engineer",
+        "Golang-Software-Engineer",
+        "Golang-Engineering",
+        "Developer"
+      ],
+      "parentCategories": [
+        "Developer"
+      ],
+      "description": "<h3>Job Description</h3><h3>Your responsibilities would include</h3><ul>\n<li>Create scalable and automated solutions for problems.</li>\n<li>Write well tested, auto-testable, auto-deployable code.</li>\n<li>Own multiple projects, lead and manage teams with help from Team Leads and senior developers, and own communication with the customers</li>\n</ul><h3>On a typical day you would</h3><ul>\n<li>Take the projects ahead on the technical goals.</li>\n<li>Mentor the other relatively junior members of the team.</li>\n<li>Help in growing your team and other teams in the organization by participating in the Hiring activities.</li>\n<li>",
+      "pubDate": 1796931162,
+      "expiryDate": 1799490616,
+      "applicationLink": "https://himalayas.app/companies/supersourcing/jobs/golang-dev?utm_source=api",
+      "guid": "https://himalayas.app/companies/supersourcing/jobs/golang-dev"
+    },
+    {
+      "title": "Golang Engineer",
+      "excerpt": "Canonical is a leading provider of open-source software and operating systems for global enterprise and technology markets.",
+      "companyName": "Canonical",
+      "companySlug": "canonical",
+      "companyLogo": "https://cdn-images.himalayas.app/re8q1jo71m4lmph4ozuxybpu8nei",
+      "employmentType": "Full Time",
+      "minSalary": null,
+      "maxSalary": null,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Mid-level"
+      ],
+      "currency": null,
+      "locationRestrictions": [],
+      "timezoneRestrictions": [
+        -11,
+        -10,
+        -9.5,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3.5,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        3.5,
+        4,
+        4.5,
+        5,
+        5.5,
+        5.75,
+        6,
+        6.5,
+        7,
+        8,
+        8.75,
+        9,
+        9.5,
+        10,
+        10.5,
+        11,
+        12,
+        12.75,
+        13,
+        14
+      ],
+      "categories": [
+        "Software-Engineer",
+        "Backend-Development",
+        "Golang-Development",
+        "Linux-Engineering",
+        "Engineering-Fast-Track",
+        "GoLang-Engineer",
+        "Golang-Software-Engineer",
+        "Golang-Engineering",
+        "Go-Engineer",
+        "Golang-Developer",
+        "Go-Golang-Developer",
+        "GoLang-Backend-Engineer",
+        "Go-Application-Engineer"
+      ],
+      "parentCategories": [
+        "Developer"
+      ],
+      "description": "<p><a href=\"https://himalayas.app/companies/canonical\">Canonical</a>",
+      "pubDate": 1795111579,
+      "expiryDate": 1797557927,
+      "applicationLink": "https://himalayas.app/companies/canonical/jobs/golang-engineer?utm_source=api",
+      "guid": "https://himalayas.app/companies/canonical/jobs/golang-engineer"
+    },
+    {
+      "title": "Senior Golang Engineer",
+      "excerpt": "Job Description Job Title: Senior Golang Engineer About the Opportunity: MateHR is currently seeking a highly experienced Backend Engineer on behalf of one of our most ambitious clients rapidly scaling fintech startup that's reshaping global transaction services and B2C Financing.",
+      "companyName": "MateHR",
+      "companySlug": "matehr",
+      "companyLogo": "https://cdn-images.himalayas.app/suaemz0wp7u3i2aqdhgo1l38chkh",
+      "employmentType": "Full Time",
+      "minSalary": 70000,
+      "maxSalary": 110000,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Senior"
+      ],
+      "currency": "EUR",
+      "locationRestrictions": [
+        "Latvia"
+      ],
+      "timezoneRestrictions": [
+        2
+      ],
+      "categories": [
+        "GoLang-Engineer",
+        "Backend-Engineer",
+        "Go-Developer",
+        "Software-Engineer",
+        "Golang-Software-Engineer",
+        "GoLang-Backend-Engineer",
+        "Golang-Developer"
+      ],
+      "parentCategories": [
+        "Developer"
+      ],
+      "description": "<h3>Job Description</h3><h3>Job Title: Senior Golang Engineer</h3><h3>About the Opportunity:</h3><p><a href=\"https://himalayas.app/companies/matehr\">MateHR</a> is currently seeking a highly experienced Backend Engineer on behalf of one of our most ambitious clients rapidly scaling fintech startup that's reshaping global transaction services and B2C Financing. This is an exciting opportunity to join a fast-scaling company with a cross-continent presence. You'll become part of a passionate, collaborative team committed to delivering impactful financial solutions.</p><h3>Role Overview:</h3><p>",
+      "pubDate": 1792532626,
+      "expiryDate": 1797716625,
+      "applicationLink": "https://himalayas.app/companies/matehr/jobs/senior-golang-engineer?utm_source=api",
+      "guid": "https://himalayas.app/companies/matehr/jobs/senior-golang-engineer"
+    }
+  ]
+}
