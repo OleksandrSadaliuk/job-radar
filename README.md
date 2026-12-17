@@ -55,10 +55,12 @@ Profile, searches and settings live in SQLite and can be exported to and importe
 Requires Go 1.27.
 
 ```
-CGO_ENABLED=0 go build -o jobradar.exe ./cmd/jobradar
+CGO_ENABLED=0 go build ./...
 go test ./...
 go vet ./... && golangci-lint run
 ```
+
+From P7 on, the binary builds with `CGO_ENABLED=0 go build -o jobradar.exe ./cmd/jobradar`.
 
 Tests never touch the network; HTTP code runs against recorded fixtures.
 
