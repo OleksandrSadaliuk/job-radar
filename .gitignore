@@ -1,0 +1,7 @@
+*.exe
+*.db
+*.db-*
+/dist/
+.env
+.env.*
+!.env.example
