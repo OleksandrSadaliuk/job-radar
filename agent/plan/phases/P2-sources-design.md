@@ -275,8 +275,8 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ### T6 jobicy (search)
 
-- `GET {base}/api/v2/remote-jobs?count=100&tag=<query>` plus `geo=<slug>` when one of `q.Locations` maps to a slug. Small table, lowercase keys: usa, us, united states to `usa`; uk, united kingdom to `uk`; europe and eu to `europe`; canada; germany; poland; ukraine; latam; apac; emea. Unknown locations: omit geo and let Refine decide. One geo per call; at most 2 geos. Calls per Search at most `MaxQueries * 2`. No paging.
-- Fields: `id` to ExternalID; `url`; `jobTitle`; `companyName`; `jobGeo` to Location; Remote Full; `pubDate` layout `2006-01-02 15:04:05` UTC; `jobIndustry`, `jobType`, `jobLevel` into tags (industry and type may be a string or a list: decode into `json.RawMessage` and accept both); `annualSalaryMin`, `annualSalaryMax` FlexInt, `salaryCurrency`, Period `year`; `jobDescription` HTML.
+- `GET {base}/api/jobs?count=100&tag=<query>` (the unified endpoint; `/api/v2/remote-jobs` is legacy) plus `geo=<slug>` when one of `q.Locations` maps to a slug. Small table, lowercase keys: usa, us, united states to `usa`; uk, united kingdom to `uk`; europe and eu to `europe`; canada; germany; poland; ukraine; latam; apac; emea. Unknown locations: omit geo and let Refine decide. One geo per call; at most 2 geos. Calls per Search at most `MaxQueries * 2`. No paging.
+- Fields: `id` to ExternalID; `url`; `jobTitle`; `companyName`; `jobGeo` to Location; Remote Full; `pubDate` RFC 3339; `jobIndustry`, `jobType`, `jobLevel` into tags (industry and type may be a string or a list: decoded with `source.FlexList`); `salaryMin`, `salaryMax` FlexInt, `salaryCurrency`, Period from `salaryPeriod` via `source.SalaryPeriod`; `jobDescription` HTML.
 - Filter: Refine.
 - Info: Homepage `https://jobicy.com`, MinInterval 1 h, Attribution `Jobs from Jobicy (jobicy.com).`
 

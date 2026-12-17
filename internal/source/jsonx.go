@@ -60,3 +60,27 @@ func (f *FlexString) UnmarshalJSON(data []byte) error {
 	*f = FlexString(num)
 	return nil
 }
+
+type FlexList []string
+
+func (f *FlexList) UnmarshalJSON(data []byte) error {
+	data = bytes.TrimSpace(data)
+	if string(data) == "null" {
+		*f = nil
+		return nil
+	}
+	if len(data) > 0 && data[0] == '[' {
+		var list []string
+		if err := json.Unmarshal(data, &list); err != nil {
+			return err
+		}
+		*f = list
+		return nil
+	}
+	var one string
+	if err := json.Unmarshal(data, &one); err != nil {
+		return err
+	}
+	*f = FlexList{one}
+	return nil
+}

@@ -83,3 +83,18 @@ func JoinTags(parts ...string) []string {
 	}
 	return out
 }
+
+func SalaryPeriod(s string) string {
+	switch strings.ToLower(strings.TrimSpace(s)) {
+	case "hourly", "hour":
+		return "hour"
+	case "daily", "day":
+		return "day"
+	case "weekly", "week":
+		return "week"
+	case "monthly", "month":
+		return "month"
+	default:
+		return "year"
+	}
+}

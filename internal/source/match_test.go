@@ -270,3 +270,38 @@ func TestFlexInSruct(t *testing.T) {
 		t.Errorf("got %+v", v)
 	}
 }
+
+func TestFlexList(t *testing.T) {
+	tests := []struct {
+		in   string
+		want FlexList
+	}{
+		{`["a","b"]`, FlexList{"a", "b"}},
+		{`"a"`, FlexList{"a"}},
+		{`null`, nil},
+		{`[]`, FlexList{}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.in, func(t *testing.T) {
+			var got FlexList
+			if err := json.Unmarshal([]byte(tt.in), &got); err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("got %#v, want %#v", got, tt.want)
+			}
+		})
+	}
+	var bad FlexList
+	if err := json.Unmarshal([]byte(`42`), &bad); err == nil {
+		t.Error("want error for number")
+	}
+}
+
+func TestSalaryPeriod(t *testing.T) {
+	for in, want := range map[string]string{"annual": "year", "yearly": "year", "": "year", "Hourly": "hour", "monthly": "month", "weekly": "week", "daily": "day"} {
+		if got := SalaryPeriod(in); got != want {
+			t.Errorf("SalaryPeriod(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

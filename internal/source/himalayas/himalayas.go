@@ -169,21 +169,6 @@ func salary(raw rawJob) *domain.Salary {
 		Min:      int(raw.MinSalary),
 		Max:      int(raw.MaxSalary),
 		Currency: raw.Currency,
-		Period:   period(raw.SalaryPeriod),
-	}
-}
-
-func period(p string) string {
-	switch strings.ToLower(strings.TrimSpace(p)) {
-	case "hourly":
-		return "hour"
-	case "daily":
-		return "day"
-	case "weekly":
-		return "week"
-	case "monthly":
-		return "month"
-	default:
-		return "year"
+		Period:   source.SalaryPeriod(raw.SalaryPeriod),
 	}
 }

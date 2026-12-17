@@ -51,3 +51,4 @@ None.
 - 2026-12-17 T2 done 3d857a5: match, clean, text, jsonx, 84 tests pass, [VERIFY] ok
 - 2026-12-17 T3 done f00428d: registry and sourcetest, 7 tests pass, [VERIFY] ok
 - 2026-12-17 T4 done a987994: remotive adapter, 11 tests pass, [VERIFY] ok
+- 2026-12-17 T5 done 20f1033: himalayas adapter, 11 tests pass, [VERIFY] changed (salaryPeriod field, no offset on browse feed)
