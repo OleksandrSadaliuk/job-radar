@@ -1,6 +1,6 @@
 # P2 Sources
 
-Status: in progress 2026-12-17
+Status: done 2026-12-17 d142114
 Depends on: P0. Owns: `internal/source/**`.
 Suggested agent: Sonnet, effort medium. Each adapter task can go to quick-fixer-l1 once T1 to T3 are done.
 
@@ -57,3 +57,4 @@ None.
 - 2026-12-17 T8 done 596a920: arbeitnow adapter, 10 tests pass, [VERIFY] ok
 - 2026-12-17 T9 done 62fc68d: adzuna adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
 - 2026-12-17 T10 done 68ecce8: jooble adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
+- 2026-12-17 T11 done d142114: readme and sources_test, 2 tests pass, [VERIFY] ok
