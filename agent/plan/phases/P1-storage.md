@@ -1,6 +1,6 @@
 # P1 Storage
 
-Status: todo
+Status: in progress 2026-12-17
 Depends on: P0. Owns: `internal/store/sqlite/**`.
 Suggested agent: Sonnet, effort medium.
 
