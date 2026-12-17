@@ -1,0 +1,15 @@
+{
+  "data": [],
+  "links": {
+    "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "last": null,
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 300,
+    "from": null,
+    "to": null
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 3,
+  "mean": 56000.0,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "example-adref-1",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Example Software Ltd"
+      },
+      "contract_time": "full_time",
+      "contract_type": "permanent",
+      "created": "2026-12-10T09:15:00Z",
+      "description": "We are looking for a Senior <strong>Go</strong> engineer to build services. Remote working available within the UK. Experience with Kubernetes and PostgreSQL&hellip;",
+      "id": "4123456789",
+      "latitude": 51.5,
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "UK",
+          "South East England",
+          "London"
+        ],
+        "display_name": "London, South East England"
+      },
+      "longitude": -0.12,
+      "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/4123456789?se=example",
+      "salary_is_predicted": "0",
+      "salary_max": 65000,
+      "salary_min": 55000,
+      "title": "Senior <strong>Go</strong> Developer"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "example-adref-2",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Sample Data Co"
+      },
+      "contract_time": "full_time",
+      "contract_type": "contract",
+      "created": "2026-12-12T14:00:00Z",
+      "description": "Join our data team. You will design APIs and pipelines in <strong>Python</strong> on site in Manchester&hellip;",
+      "id": 4123456790,
+      "latitude": 51.5,
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "UK",
+          "Greater Manchester",
+          "Manchester"
+        ],
+        "display_name": "Manchester, Greater Manchester"
+      },
+      "longitude": -0.12,
+      "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/4123456790?se=example",
+      "salary_is_predicted": "1",
+      "salary_max": 52000.0,
+      "salary_min": 48000.0,
+      "title": "Backend Engineer (Python)"
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "adref": "example-adref-3",
+      "category": {
+        "__CLASS__": "Adzuna::API::Response::Category",
+        "label": "Engineering Jobs",
+        "tag": "engineering-jobs"
+      },
+      "company": {
+        "__CLASS__": "Adzuna::API::Response::Company",
+        "display_name": "Placeholder Systems"
+      },
+      "contract_time": null,
+      "contract_type": "permanent",
+      "created": "2026-12-14T08:30:00Z",
+      "description": "Hybrid role in Leeds working on cloud platform tooling&hellip;",
+      "id": "4123456791",
+      "latitude": 51.5,
+      "location": {
+        "__CLASS__": "Adzuna::API::Response::Location",
+        "area": [
+          "UK",
+          "West Yorkshire",
+          "Leeds"
+        ],
+        "display_name": "Leeds, West Yorkshire"
+      },
+      "longitude": -0.12,
+      "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/4123456791?se=example",
+      "salary_is_predicted": "0",
+      "salary_max": null,
+      "salary_min": null,
+      "title": "Platform Engineer"
+    }
+  ]
+}

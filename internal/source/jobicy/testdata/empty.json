@@ -1,0 +1,11 @@
+{
+  "apiVersion": "2.4.1",
+  "jobCount": 0,
+  "lastUpdate": "",
+  "nextCursor": null,
+  "hasMore": false,
+  "jobs": [],
+  "statusCode": 200,
+  "success": true,
+  "message": "No jobs found for the applied filters."
+}

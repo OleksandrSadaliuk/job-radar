@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "slug": "customer-service-representative-serbian-language-bad-oldesloe-382048",
+      "company_name": "Viking EMEA",
+      "title": "Customer Service Representative (Serbian Language)",
+      "description": "<h2>About Viking EMEA</h2><p>Viking EMEA continues to grow and expand, and in order to keep providing the highest quality to our customers, we are looking to enhance our Customer Service team with a Serbian speaking Customer Service Representative.</p><p>In this customer-focused role, you will be responsible for supporting customer inquiries and processing orders efficiently. You provide our clients with excellent administrative support and coordinate the full administration process from initial inquiry through delivery.</p><p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/viking-emea/customer-service-representative-serbian-language-bad-oldesloe-382048",
+      "tags": [
+        "Customer Service"
+      ],
+      "job_types": [
+        "Permanent employment (unbefristeter arbeitsvertrag)",
+        "professional / experienced"
+      ],
+      "location": "Bad Oldesloe",
+      "created_at": 1797519671
+    },
+    {
+      "slug": "e-commerce-operations-manager-gross-gerau-43320",
+      "company_name": "Pahle GmbH",
+      "title": "E-Commerce & Operations Manager",
+      "description": "<h2>Über Pahle GmbH</h2><p>Pahle steht für hochwertigen Wildlachs aus Alaska und persönlichen Service auf Premium-Niveau. Wir suchen eine vielseitige Persönlichkeit, die unseren Onlinehandel eigenständig organisiert und Kunden, Lieferanten, Produktion und Logistik zusammenbringt.</p><p>Sie steuern das operative Tagesgeschäft mit viel Eigenverantwortung und arbeiten eng mit der Geschäftsführung zusammen.</p><h2>Ihre Aufgaben</h2><p><strong>Onlineshop & Kundenservice</strong></p><p>• Shopify betreuen: Produkte, Varianten, Preise, Rabatte, Aktionen und technische Probleme eigenständig beheben.</p><p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/pahle-gmbh/e-commerce-operations-manager-gross-gerau-43320",
+      "tags": [
+        "Remote",
+        "Online Marketing"
+      ],
+      "job_types": [
+        "Unbefristeter arbeitsvertrag",
+        "teamleitung"
+      ],
+      "location": "Groß-Gerau",
+      "created_at": 1797519669
+    },
+    {
+      "slug": "senior-software-engineer-ai-platform-berlin-294830",
+      "company_name": "Smartly",
+      "title": "Senior Software Engineer - AI Platform",
+      "description": "<p>We are looking for a <strong>Senior Software Engineer </strong>to join the AI Platform Team at Smartly! Our team works on helping marketers make the most of their ad creatives (images, video, text) and campaigns (product and performance data). We build and experiment with AI-based solutions across the media and creative workflows.You will have the opportunity to take ownership of and work on high impact projects.</p>\n<p>Join us in building high impact ML-based solutions to help our customers to build better and more effective advertising experiences for their consumers. If you're a growth minded individual who has a passion for ML and the marketing space, this team is for you!</p>\n<p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/smartly/senior-software-engineer-ai-platform-berlin-294830",
+      "tags": [],
+      "job_types": [],
+      "location": "Berlin, Germany",
+      "created_at": 1797518732
+    }
+  ],
+  "links": {
+    "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "last": null,
+    "prev": null,
+    "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+  },
+  "meta": {
+    "current_page": 1,
+    "current_page_url": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "from": 1,
+    "path": "https://www.arbeitnow.com/api/job-board-api",
+    "per_page": 300,
+    "to": 3,
+    "terms": "This is a free public API for jobs, please do not abuse. I would appreciate linking back to the site. By using the API, you agree to the terms of service present on Arbeitnow.com. For commercial use, please get in touch and propose a monthly fee in €. In general, donations are welcome: https://paypal.me/adithyasri",
+    "info": "Jobs are updated every hour and order by the `created_at` timestamp. Use `?page=` to paginate. Read more information here: https://www.arbeitnow.com/blog/job-board-api"
+  }
+}

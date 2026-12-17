@@ -1,6 +1,6 @@
 # P2 Sources
 
-Status: todo
+Status: done 2026-12-17 d142114
 Depends on: P0. Owns: `internal/source/**`.
 Suggested agent: Sonnet, effort medium. Each adapter task can go to quick-fixer-l1 once T1 to T3 are done.
 
@@ -40,9 +40,21 @@ Company board adapters (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters), s
 - Respect the platforms: never call faster than `MinInterval`, always keep the job URL so the UI links back, and keep the attribution text.
 - Never put a real API key in code, tests or fixtures. Keys come from `config.Secret` only.
 - A platform whose API has changed or vanished: log it blocked with what you saw, move on to the next adapter.
+- Implementation design: agent/plan/phases/P2-sources-design.md. Read it before T1.
 
 ## Contract requests
 
 None.
 
 ## Log
+- 2026-12-17 T1 done 106b319: httpx client, 12 tests pass, [VERIFY] ok
+- 2026-12-17 T2 done 3d857a5: match, clean, text, jsonx, 84 tests pass, [VERIFY] ok
+- 2026-12-17 T3 done f00428d: registry and sourcetest, 7 tests pass, [VERIFY] ok
+- 2026-12-17 T4 done a987994: remotive adapter, 11 tests pass, [VERIFY] ok
+- 2026-12-17 T5 done 20f1033: himalayas adapter, 11 tests pass, [VERIFY] changed (salaryPeriod field, no offset on browse feed)
+- 2026-12-17 T6 done c275b7c: jobicy adapter, 11 tests pass, [VERIFY] changed (unified /api/jobs endpoint, salaryMin/Max/Period fields, RFC 3339 pubDate)
+- 2026-12-17 T7 blocked: themuse /api/public/jobs answers 404 and the v2 docs page is gone, see design T7
+- 2026-12-17 T8 done 596a920: arbeitnow adapter, 10 tests pass, [VERIFY] ok
+- 2026-12-17 T9 done 62fc68d: adzuna adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
+- 2026-12-17 T10 done 68ecce8: jooble adapter, 15 tests pass, fixture from docs, [VERIFY] pending (no live key)
+- 2026-12-17 T11 done d142114: readme and sources_test, 2 tests pass, [VERIFY] ok
