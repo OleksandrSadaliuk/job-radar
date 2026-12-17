@@ -1,6 +1,6 @@
 # P1 Storage
 
-Status: in progress 2026-12-17
+Status: done 2026-12-17 ed3ff5b
 Depends on: P0. Owns: `internal/store/sqlite/**`.
 Suggested agent: Sonnet, effort medium.
 
@@ -14,7 +14,7 @@ Suggested agent: Sonnet, effort medium.
 
 ## Tasks
 
-- T1 `Open(ctx, path string) (*Store, error)`: `modernc.org/sqlite` [VERIFY version], WAL mode, `busy_timeout=5000`, `foreign_keys=on`, one writer connection and a small reader pool. `Close` closes both. Check: open and close in `t.TempDir()`.
+- T1 `Open(ctx, path string) (*Store, error)`: `modernc.org/sqlite` v1.64.0 [VERIFIED 2026-12-17 latest on proxy], WAL mode, `busy_timeout=5000`, `foreign_keys=on`, one writer connection and a small reader pool. `Close` closes both. Check: open and close in `t.TempDir()`.
 - T2 Migrations: `migrations/0001_init.sql` and later files embedded with `embed.FS`, applied in order inside a transaction, version kept in `PRAGMA user_version`. A migration never edits an earlier file. Check: open twice, second open applies nothing.
 - T3 Schema: `jobs` (id pk, source, external_id, dedupe_key indexed, url, title, company, location, remote, salary json, tags json, description, posted_at, fetched_at, state, state_at), `scores` (job_id fk, content_hash, profile_hash, model, prompt_version, value, verdict, reasons json, matched json, missing json, tokens_in, tokens_out, scored_at; unique on the four key columns plus job_id), `searches`, `profile` (single row, json), `settings` (single row, json), `runs` (errors json), `source_runs` (source pk, last_at). Times as RFC 3339 UTC text. Check: migration test.
 - T4 JobStore: `UpsertJobs` in one transaction; a job is fresh when neither its ID nor its DedupeKey exists. `ListJobs` joins the latest score per job and applies filter, sort, limit and offset in SQL. Check: `storetest` job cases.
@@ -43,3 +43,11 @@ Pipeline logic, any HTTP, schema for features not in the contract.
 None.
 
 ## Log
+- 2026-12-17 T1 done ac8ba91: Open with WAL writer and read-only pool of 4, pragmas checked, 2 tests pass
+- 2026-12-17 T2 done 0661505: embedded migrations in user_version, second open applies nothing, 4 tests pass
+- 2026-12-17 T3 done d24fdb0: schema with latest_scores for sort by score, columns and constraints tests pass
+- 2026-12-17 T4 done b5e0266: job store, storetest job cases pass
+- 2026-12-17 T5 done d1543b3: score, search, profile, settings, run stores, storetest all 32 cases pass
+- 2026-12-17 T6 done f1c5084: contract and 8-goroutine concurrency test pass, -race not run (no gcc here)
+- 2026-12-17 T7 done 382f713: yaml export and import, round trip and partial import tests pass
+- 2026-12-17 acceptance ed3ff5b: cgo-off builds for windows and linux, 10k jobs first page by score 22.6 ms
