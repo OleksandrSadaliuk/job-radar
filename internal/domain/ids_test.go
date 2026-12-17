@@ -97,7 +97,7 @@ func TestProfileHash(t *testing.T) {
 		mutate func(*Profile)
 		same   bool
 	}{
-		{"identical", func(p *Profile) {}, true},
+		{"identical", func(*Profile) {}, true},
 		{"skills reordered", func(p *Profile) { p.Skills = []string{"sql", "go"} }, true},
 		{"locations reordered", func(p *Profile) { p.Locations = []string{"remote", "berlin"} }, true},
 		{"avoid companies reordered", func(p *Profile) { p.AvoidCompanies = []string{"y", "x"} }, true},
