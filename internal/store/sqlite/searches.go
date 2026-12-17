@@ -55,7 +55,7 @@ func (s *Store) SaveSearch(ctx context.Context, sr domain.Search) (int64, error)
 
 func searchArgs(sr domain.Search) []any {
 	return []any{sr.Name, encodeList(sr.Keywords), encodeList(sr.Exclude), encodeList(sr.Locations),
-		boolInt(sr.RemoteOnly), sr.MaxAgeDays, encodeList(sr.Sources), boolInt(sr.Enabled)}
+		sr.RemoteOnly, sr.MaxAgeDays, encodeList(sr.Sources), sr.Enabled}
 }
 
 func insertSearch(ctx context.Context, db execer, sr domain.Search) (int64, error) {

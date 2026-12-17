@@ -204,14 +204,14 @@ func scanJobViews(rows *sql.Rows) ([]domain.JobView, error) {
 	var out []domain.JobView
 	for rows.Next() {
 		var (
-			v                            domain.JobView
-			remote, tags, posted, fetchd string
-			state                        string
-			salary                       sql.NullString
-			ns                           nullableScore
+			v                             domain.JobView
+			remote, tags, posted, fetched string
+			state                         string
+			salary                        sql.NullString
+			ns                            nullableScore
 		)
 		err := rows.Scan(&v.Job.ID, &v.Job.Source, &v.Job.ExternalID, &v.Job.URL, &v.Job.Title, &v.Job.Company,
-			&v.Job.Location, &remote, &salary, &tags, &v.Job.Description, &posted, &fetchd, &state,
+			&v.Job.Location, &remote, &salary, &tags, &v.Job.Description, &posted, &fetched, &state,
 			&ns.jobID, &ns.contentHash, &ns.profileHash, &ns.model, &ns.promptVersion, &ns.value, &ns.verdict,
 			&ns.reasons, &ns.matched, &ns.missing, &ns.tokensIn, &ns.tokensOut, &ns.scoredAt)
 		if err != nil {
@@ -232,7 +232,7 @@ func scanJobViews(rows *sql.Rows) ([]domain.JobView, error) {
 		if v.Job.PostedAt, err = parseTime(posted); err != nil {
 			return nil, err
 		}
-		if v.Job.FetchedAt, err = parseTime(fetchd); err != nil {
+		if v.Job.FetchedAt, err = parseTime(fetched); err != nil {
 			return nil, err
 		}
 		if v.Score, err = ns.score(); err != nil {
