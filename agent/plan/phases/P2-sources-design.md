@@ -282,6 +282,8 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ### T7 themuse (feed filtered by location)
 
+BLOCKED 2026-12-17: `GET https://www.themuse.com/api/public/jobs` answers 404 (Next.js not-found page) with any User-Agent; `/developers/api/v2` is now an About page. Not built. Acceptance in sources_test.go counts 6 sources, not 7.
+
 - `GET {base}/api/public/jobs?page=<n>&descending=true` plus repeated `location=` params: `Flexible / Remote` when `q.RemoteOnly` or when Locations is empty, and each entry of `q.Locations` as given. Pages 0 to 4 at most; stop when `page+1 >= page_count` or results are empty.
 - Fields: `id` to ExternalID; `refs.landing_page` URL; `name` title; `company.name`; `locations[].name` joined `; `; Remote via `RemoteFromText(location names)`, with `Flexible / Remote` giving Full; `publication_date` RFC 3339; `categories[].name`, `levels[].name`, `tags[].name` into tags; `contents` HTML.
 - Filter: Match.
@@ -315,7 +317,7 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ## sources_test.go (acceptance)
 
-`package source_test`, blank-imports all seven adapters (allowed in tests). `t.Setenv` the three key names to `""`, call `source.All(sourcetest.Client(t))`: exactly 5 sources, names in order, 2 errors, each `errors.Is(err, domain.ErrMissingKey)` and naming adzuna or jooble with the env names. Then set dummy keys: 7 sources, no errors. Every `Info()` has Name equal to its registry name, non-empty Homepage and Attribution, MinInterval at least 1 h.
+`package source_test`, blank-imports all built adapters (six, themuse is blocked; allowed in tests). `t.Setenv` the three key names to `""`, call `source.All(sourcetest.Client(t))`: exactly 4 sources, names in order, 2 errors, each `errors.Is(err, domain.ErrMissingKey)` and naming adzuna or jooble with the env names. Then set dummy keys: 6 sources, no errors. Every `Info()` has Name equal to its registry name, non-empty Homepage and Attribution, MinInterval at least 1 h.
 
 ## T11 README
 
