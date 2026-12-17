@@ -39,18 +39,11 @@ func (s *Store) ListSearches(ctx context.Context) ([]domain.Search, error) {
 }
 
 func (s *Store) SaveSearch(ctx context.Context, sr domain.Search) (int64, error) {
-	args := []any{sr.Name, encodeList(sr.Keywords), encodeList(sr.Exclude), encodeList(sr.Locations),
-		boolInt(sr.RemoteOnly), sr.MaxAgeDays, encodeList(sr.Sources), boolInt(sr.Enabled)}
 	if sr.ID == 0 {
-		res, err := s.writer.ExecContext(ctx, `INSERT INTO searches (name, keywords, exclude, locations, remote_only,
-			max_age_days, sources, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, args...)
-		if err != nil {
-			return 0, err
-		}
-		return res.LastInsertId()
+		return insertSearch(ctx, s.writer, sr)
 	}
 	res, err := s.writer.ExecContext(ctx, `UPDATE searches SET name = ?, keywords = ?, exclude = ?, locations = ?,
-		remote_only = ?, max_age_days = ?, sources = ?, enabled = ? WHERE id = ?`, append(args, sr.ID)...)
+		remote_only = ?, max_age_days = ?, sources = ?, enabled = ? WHERE id = ?`, append(searchArgs(sr), sr.ID)...)
 	if err != nil {
 		return 0, err
 	}
@@ -58,6 +51,20 @@ func (s *Store) SaveSearch(ctx context.Context, sr domain.Search) (int64, error)
 		return 0, err
 	}
 	return sr.ID, nil
+}
+
+func searchArgs(sr domain.Search) []any {
+	return []any{sr.Name, encodeList(sr.Keywords), encodeList(sr.Exclude), encodeList(sr.Locations),
+		boolInt(sr.RemoteOnly), sr.MaxAgeDays, encodeList(sr.Sources), boolInt(sr.Enabled)}
+}
+
+func insertSearch(ctx context.Context, db execer, sr domain.Search) (int64, error) {
+	res, err := db.ExecContext(ctx, `INSERT INTO searches (name, keywords, exclude, locations, remote_only,
+		max_age_days, sources, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, searchArgs(sr)...)
+	if err != nil {
+		return 0, err
+	}
+	return res.LastInsertId()
 }
 
 func (s *Store) DeleteSearch(ctx context.Context, id int64) error {

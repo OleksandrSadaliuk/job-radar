@@ -23,7 +23,7 @@ func (s *Store) GetProfile(ctx context.Context) (domain.Profile, error) {
 }
 
 func (s *Store) SaveProfile(ctx context.Context, p domain.Profile) error {
-	return s.writeSingleton(ctx, "profile", p)
+	return writeSingleton(ctx, s.writer, "profile", p)
 }
 
 func (s *Store) GetSettings(ctx context.Context) (domain.Settings, error) {
@@ -35,7 +35,11 @@ func (s *Store) GetSettings(ctx context.Context) (domain.Settings, error) {
 }
 
 func (s *Store) SaveSettings(ctx context.Context, st domain.Settings) error {
-	return s.writeSingleton(ctx, "settings", st)
+	return writeSingleton(ctx, s.writer, "settings", st)
+}
+
+type execer interface {
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
 }
 
 func (s *Store) readSingleton(ctx context.Context, table string, dst any) (bool, error) {
@@ -53,12 +57,12 @@ func (s *Store) readSingleton(ctx context.Context, table string, dst any) (bool,
 	return true, nil
 }
 
-func (s *Store) writeSingleton(ctx context.Context, table string, v any) error {
+func writeSingleton(ctx context.Context, db execer, table string, v any) error {
 	data, err := json.Marshal(v)
 	if err != nil {
 		return fmt.Errorf("encode %s: %w", table, err)
 	}
-	_, err = s.writer.ExecContext(ctx, "INSERT INTO "+table+" (id, data) VALUES (1, ?) "+
+	_, err = db.ExecContext(ctx, "INSERT INTO "+table+" (id, data) VALUES (1, ?) "+
 		"ON CONFLICT (id) DO UPDATE SET data = excluded.data", string(data))
 	return err
 }
