@@ -281,7 +281,7 @@ All endpoints, params and fields below are [VERIFY]. Check each against the docs
 
 ### T7 themuse (feed filtered by location)
 
-BLOCKED 2026-12-17: `GET https://www.themuse.com/api/public/jobs` answers 404 (Next.js not-found page) with any User-Agent; `/developers/api/v2` is now an About page. Not built. Acceptance in sources_test.go counts 6 sources, not 7.
+BLOCKED 2026-12-17: `GET https://www.themuse.com/api/public/jobs` answers 404 (Next.js not-found page) with any User-Agent; `/developers/api/v2` is now an About page. Not built. DROPPED by the user, review after P7 (PLAN.md D12). Acceptance in sources_test.go counts 6 sources, not 7.
 
 - `GET {base}/api/public/jobs?page=<n>&descending=true` plus repeated `location=` params: `Flexible / Remote` when `q.RemoteOnly` or when Locations is empty, and each entry of `q.Locations` as given. Pages 0 to 4 at most; stop when `page+1 >= page_count` or results are empty.
 - Fields: `id` to ExternalID; `refs.landing_page` URL; `name` title; `company.name`; `locations[].name` joined `; `; Remote via `RemoteFromText(location names)`, with `Flexible / Remote` giving Full; `publication_date` RFC 3339; `categories[].name`, `levels[].name`, `tags[].name` into tags; `contents` HTML.

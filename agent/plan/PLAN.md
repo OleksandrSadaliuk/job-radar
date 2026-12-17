@@ -52,7 +52,7 @@ Status values: todo, in progress, done, blocked. Keep each line in step with the
 
 - P0 Foundation: skeleton, contracts, fakes, config, CI. Depends on nothing. Status: done 2026-12-17 9669623
 - P1 Storage: SQLite store and migrations. Depends on P0. Status: done 2026-12-17 ed3ff5b
-- P2 Sources: HTTP toolkit, registry, seven adapters. Depends on P0. Status: done 2026-12-17 d142114
+- P2 Sources: HTTP toolkit, registry, six adapters (themuse dropped, D12). Depends on P0. Status: done 2026-12-17 d142114
 - P3 Scoring: prefilter, Gemini scorer, cache key, pacing. Depends on P0. Status: todo
 - P4 Pipeline: one run and the scheduler. Depends on P0. Status: todo
 - P5 Web UI: embedded htmx dashboard. Depends on P0. Status: todo
@@ -96,6 +96,7 @@ Update the phase Status line when it starts (`in progress 2026-12-18`) and ends 
 - D9 A rule-based prefilter runs before Gemini, so only plausible jobs cost a call.
 - D10 Score cache key is job content hash, profile hash, model and prompt version. A rerun never pays twice for the same question.
 - D11 Each source declares a minimum interval and attribution text; the pipeline honours the interval and the UI shows the attribution.
+- D12 themuse dropped from v1 on 17 Dec 2026: `/api/public/jobs` returns 404 and the developer docs are gone. Review after P7: a new endpoint, or a replacement source.
 
 ## Sources for v1
 
@@ -104,10 +105,11 @@ Search-capable, public JSON, checked by a third party on 29 Oct 2026. Every endp
 - remotive: no key, `?search=`, asks for at most 4 calls a day and a link back. 24 h delay on the free feed.
 - himalayas: no key for 20 results a call, search endpoint `/jobs/api/search`, free key for more.
 - jobicy: no key, tag and geo filters, last 7 days only.
-- themuse: no key, category and location filters.
 - arbeitnow: no key, paginated feed, matched locally.
 - adzuna: free key (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`), keyword and location search, 250 calls a day.
 - jooble: free key (`JOOBLE_API_KEY`), POST keyword and location search.
+
+Dropped, review after P7: themuse (no key, category and location filters). Its public API answered 404 and its docs page was gone on 17 Dec 2026, see D12.
 
 Later, same interface: company boards on Greenhouse, Lever, Ashby, Recruitee and SmartRecruiters (endpoints proven in the career-agent repo), HN Who is hiring via Algolia.
 
