@@ -1,6 +1,6 @@
 # P2 Sources
 
-Status: todo
+Status: in progress 2026-12-17
 Depends on: P0. Owns: `internal/source/**`.
 Suggested agent: Sonnet, effort medium. Each adapter task can go to quick-fixer-l1 once T1 to T3 are done.
 
@@ -40,6 +40,7 @@ Company board adapters (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters), s
 - Respect the platforms: never call faster than `MinInterval`, always keep the job URL so the UI links back, and keep the attribution text.
 - Never put a real API key in code, tests or fixtures. Keys come from `config.Secret` only.
 - A platform whose API has changed or vanished: log it blocked with what you saw, move on to the next adapter.
+- Implementation design: agent/plan/phases/P2-sources-design.md. Read it before T1.
 
 ## Contract requests
 
