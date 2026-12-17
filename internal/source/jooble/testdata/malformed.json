@@ -1,0 +1,21 @@
+{
+  "totalCount": 3,
+  "jobs": [
+    {
+      "title": "Senior <b>Go</b> Developer",
+      "location": "Berlin",
+      "snippet": "Build backend services in <b>Go</b>. Remote friendly team&nbsp;&hellip;",
+      "salary": "60 000 - 80 000 EUR",
+      "source": "example-board.com",
+      "type": "Full-time",
+      "link": "https://jooble.org/desc/-1111111111111111111",
+      "company": "Example GmbH",
+      "updated": "2026-12-15T10:20:30.0000000",
+      "id": -1111111111111111111
+    },
+    {
+      "title": "Backend Engineer",
+      "location": "Warsaw, Poland",
+      "snippet": "Hybrid role in Warsaw working on payments&hellip;",
+      "salary": "",
+      "source": "sample
