@@ -1,0 +1,70 @@
+{
+  "systemInstruction": {
+    "parts": [
+      {
+        "text": "You rate how well one job fits one candidate.\nThe candidate profile is the only source of facts about the candidate. Never assume a skill or experience it does not state.\nmatched: only skills from the profile skills list that the job asks for.\nmissing: what the job asks for that the profile does not state.\nreasons: at most 3 short sentences.\nscore: 0 to 100. verdict: strong for 80 or more, maybe for 50 to 79, skip below 50."
+      }
+    ]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "{\"profile\":{\"title\":\"Backend engineer\",\"summary\":\"Builds Go services.\",\"skills\":[\"Go\",\"PostgreSQL\",\"Docker\"],\"yearsExperience\":6,\"locations\":[\"Dublin\"],\"remoteOk\":true,\"minSalary\":{\"min\":70000,\"currency\":\"EUR\",\"period\":\"year\"},\"mustHave\":[\"Go\"]},\"job\":{\"title\":\"Platform Engineer\",\"company\":\"Acme\",\"location\":\"Dublin, Ireland\",\"remote\":\"hybrid\",\"tags\":[\"go\",\"kubernetes\"],\"description\":\"Run Go services on Kubernetes.\"}}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "maybe",
+            "skip"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3
+        },
+        "matched": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "score",
+        "verdict",
+        "reasons",
+        "matched",
+        "missing"
+      ]
+    },
+    "maxOutputTokens": 1024,
+    "thinkingConfig": {
+      "thinkingLevel": "MINIMAL"
+    }
+  }
+}
