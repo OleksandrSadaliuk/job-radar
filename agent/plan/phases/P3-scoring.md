@@ -1,6 +1,6 @@
 # P3 Scoring
 
-Status: todo
+Status: in progress 2026-12-21
 Depends on: P0. Owns: `internal/score/**`.
 Suggested agent: Sonnet, effort medium. The prompt in T3 deserves a second read by the planner before merge.
 
