@@ -82,7 +82,11 @@ func (r *Runner) execute(ctx context.Context, run *domain.Run) error {
 		return err
 	}
 	fresh, err := r.storeJobs(ctx, run, batches)
-	if err != nil || !hasProfile {
+	if err != nil {
+		return err
+	}
+	if !hasProfile {
+		_, err = r.filter(ctx, run, profile, fresh)
 		return err
 	}
 	backlog, err := r.backlog(ctx, fresh)

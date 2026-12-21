@@ -11,7 +11,10 @@ import (
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 )
 
-const maxAlerts = 5
+const (
+	maxAlerts        = 5
+	maxScoreFailures = 3
+)
 
 func (r *Runner) score(ctx context.Context, run *domain.Run, st domain.Settings, p domain.Profile, jobs []domain.Job) ([]domain.JobView, error) {
 	slices.SortStableFunc(jobs, func(a, b domain.Job) int { return b.PostedAt.Compare(a.PostedAt) })
@@ -23,6 +26,7 @@ func (r *Runner) score(ctx context.Context, run *domain.Run, st domain.Settings,
 	budget := min(st.MaxScoresPerRun, st.MaxScoresPerDay-used)
 	profileHash := p.Hash()
 	var out []domain.JobView
+	failures := 0
 	for _, j := range jobs {
 		key := domain.ScoreKey{
 			ContentHash:   domain.ContentHash(j),
@@ -49,8 +53,14 @@ func (r *Runner) score(ctx context.Context, run *domain.Run, st domain.Settings,
 				return out, ctx.Err()
 			case err != nil:
 				run.Errors = append(run.Errors, fmt.Sprintf("score %s: %v", j.ID, err))
+				failures++
+				if failures >= maxScoreFailures {
+					run.Errors = append(run.Errors, fmt.Sprintf("scoring stopped after %d failures", maxScoreFailures))
+					budget = 0
+				}
 				continue
 			}
+			failures = 0
 		}
 		sc.JobID, sc.Key = j.ID, key
 		if err := r.d.Store.SaveScore(ctx, sc); err != nil {

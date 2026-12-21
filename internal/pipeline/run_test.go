@@ -84,6 +84,46 @@ func TestNoProfileStoresButDoesNotScore(t *testing.T) {
 	}
 }
 
+type excludeFilter struct{}
+
+func (excludeFilter) Keep(_ domain.Profile, s domain.Search, j domain.Job) (bool, string) {
+	title := strings.ToLower(j.Title)
+	for _, term := range s.Exclude {
+		if strings.Contains(title, strings.ToLower(term)) {
+			return false, "excluded " + term
+		}
+	}
+	return true, ""
+}
+
+func TestNoProfileAppliesSearchFilter(t *testing.T) {
+	jobs := fake.Jobs(2)
+	jobs[1].Title = "PHP Dev"
+	e := newEnv(source("a", jobs...))
+	e.search(t, domain.Search{Name: "all", Exclude: []string{"php"}})
+	r := e.runner()
+	r.d.Filter = excludeFilter{}
+	run := mustRun(t, r)
+	if run.Filtered != 1 || e.scorer.Calls() != 0 {
+		t.Errorf("run = %+v calls=%d", run, e.scorer.Calls())
+	}
+	view, err := e.store.GetJob(context.Background(), jobs[1].ID)
+	if err != nil || view.State != domain.StateFiltered {
+		t.Errorf("view = %+v err=%v", view, err)
+	}
+}
+
+func TestScorerDownStopsAfterThreeFailures(t *testing.T) {
+	e := newEnv(source("a", fake.Jobs(5)...))
+	e.profile(t, domain.Profile{Skills: []string{"job"}})
+	e.search(t, domain.Search{Name: "all"})
+	e.scorer.Err = errors.New("down")
+	run := mustRun(t, e.runner())
+	if got := e.scorer.Calls(); got != 3 || run.Scored != 0 || !hasError(run, "scoring stopped") {
+		t.Errorf("calls=%d run=%+v", got, run)
+	}
+}
+
 func TestBacklogSkipsDuplicates(t *testing.T) {
 	a, b := fake.Jobs(1)[0], fake.Jobs(1)[0]
 	b.ID = "other:1"
