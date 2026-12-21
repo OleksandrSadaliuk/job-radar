@@ -1,6 +1,6 @@
 # P3 Scoring
 
-Status: in progress 2026-12-21
+Status: done 2026-12-21 e361d53
 Depends on: P0. Owns: `internal/score/**`.
 Suggested agent: Sonnet, effort medium. The prompt in T3 deserves a second read by the planner before merge.
 
@@ -41,3 +41,9 @@ Choosing which jobs to score, caching, storing scores, other LLM providers.
 None.
 
 ## Log
+- 2026-12-21 T1 done 31c83d9: prefilter rules, 15 tests pass
+- 2026-12-21 T3 done 9546d27: prompt and golden request body, 4 tests pass
+- 2026-12-21 T2 done 3a2cf41: rest client, responseJsonSchema and thinkingLevel MINIMAL verified in docs, 429 body shape [VERIFY], 12 tests pass
+- 2026-12-21 T4 done 0ca3277: verify reply against profile, 3 tests pass
+- 2026-12-21 T5 done f9520f6: pacing and LA daily cap, 3 tests pass
+- 2026-12-21 T6 done e361d53: scorer, adversarial and missing key tests pass
