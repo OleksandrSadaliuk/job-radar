@@ -37,8 +37,12 @@ func (r Rules) Keep(p domain.Profile, s domain.Search, j domain.Job) (bool, stri
 	if !locationOK(p, j) {
 		return false, "location not wanted: " + j.Location
 	}
-	if s.MaxAgeDays > 0 && !j.PostedAt.IsZero() && r.Clock != nil {
-		if r.Clock.Now().Sub(j.PostedAt) > time.Duration(s.MaxAgeDays)*24*time.Hour {
+	if s.MaxAgeDays > 0 && !j.PostedAt.IsZero() {
+		now := time.Now()
+		if r.Clock != nil {
+			now = r.Clock.Now()
+		}
+		if now.Sub(j.PostedAt) > time.Duration(s.MaxAgeDays)*24*time.Hour {
 			return false, "older than max age"
 		}
 	}
@@ -71,6 +75,6 @@ func firstHit(text string, needles []string) (string, bool) {
 
 func words(s string) string {
 	return strings.Join(strings.FieldsFunc(strings.ToLower(s), func(r rune) bool {
-		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '+' && r != '#'
 	}), " ")
 }

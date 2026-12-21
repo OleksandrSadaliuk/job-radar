@@ -67,3 +67,22 @@ func TestKeepRemoteNotWanted(t *testing.T) {
 		t.Fatal("remote job kept for a profile without RemoteOK")
 	}
 }
+
+func TestKeepSymbolWords(t *testing.T) {
+	p := domain.Profile{MustHave: []string{"C++"}}
+	if keep, _ := (Rules{}).Keep(p, domain.Search{}, domain.Job{Title: "C++ Developer"}); !keep {
+		t.Fatal("C++ Developer dropped")
+	}
+	keep, reason := (Rules{}).Keep(p, domain.Search{}, domain.Job{Title: "Section C lead"})
+	if keep || reason != "no must-have skill" {
+		t.Fatalf("Keep = %v %q", keep, reason)
+	}
+}
+
+func TestKeepNilClockUsesNow(t *testing.T) {
+	j := domain.Job{Title: "Go dev", PostedAt: time.Now().Add(-30 * 24 * time.Hour)}
+	keep, reason := (Rules{}).Keep(domain.Profile{}, domain.Search{MaxAgeDays: 7}, j)
+	if keep || reason != "older than max age" {
+		t.Fatalf("Keep = %v %q", keep, reason)
+	}
+}
