@@ -1,6 +1,6 @@
 # P4 Pipeline
 
-Status: todo
+Status: in progress 2026-12-21
 Depends on: P0. Owns: `internal/pipeline/**`.
 Suggested agent: Sonnet, effort medium.
 

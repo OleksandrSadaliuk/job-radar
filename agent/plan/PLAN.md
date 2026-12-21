@@ -54,7 +54,7 @@ Status values: todo, in progress, done, blocked. Keep each line in step with the
 - P1 Storage: SQLite store and migrations. Depends on P0. Status: done 2026-12-17 ed3ff5b
 - P2 Sources: HTTP toolkit, registry, six adapters (themuse dropped, D12). Depends on P0. Status: done 2026-12-17 d142114
 - P3 Scoring: prefilter, Gemini scorer, cache key, pacing. Depends on P0. Status: done 2026-12-21 e361d53
-- P4 Pipeline: one run and the scheduler. Depends on P0. Status: todo
+- P4 Pipeline: one run and the scheduler. Depends on P0. Status: in progress 2026-12-21
 - P5 Web UI: embedded htmx dashboard. Depends on P0. Status: todo
 - P6 Desktop: tray, alerts, autostart, single instance. Depends on P0. Status: todo
 - P7 Assembly and release: wiring, CLI, one exe, packaging, docs. Depends on P0 to P6. Status: todo
