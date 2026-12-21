@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"testing"
 	"time"
 
@@ -168,38 +167,44 @@ func TestFetch(t *testing.T) {
 	}
 }
 
+type gauge struct {
+	mu          sync.Mutex
+	active, top int
+}
+
 type gaugeSource struct {
-	name        string
-	active, top *atomic.Int32
-	mu          *sync.Mutex
+	name string
+	g    *gauge
 }
 
 func (g gaugeSource) Info() domain.SourceInfo { return domain.SourceInfo{Name: g.name} }
 
 func (g gaugeSource) Search(context.Context, domain.Search) ([]domain.Job, error) {
-	n := g.active.Add(1)
-	g.mu.Lock()
-	if n > g.top.Load() {
-		g.top.Store(n)
-	}
-	g.mu.Unlock()
+	g.g.mu.Lock()
+	g.g.active++
+	g.g.top = max(g.g.top, g.g.active)
+	g.g.mu.Unlock()
 	time.Sleep(20 * time.Millisecond)
-	g.active.Add(-1)
+	g.g.mu.Lock()
+	g.g.active--
+	g.g.mu.Unlock()
 	return nil, nil
 }
 
 func TestFetchAtMostFourAtATime(t *testing.T) {
-	var active, top atomic.Int32
-	var mu sync.Mutex
+	g := &gauge{}
 	var sources []domain.Source
 	for i := range 9 {
-		sources = append(sources, gaugeSource{name: "s" + strconv.Itoa(i), active: &active, top: &top, mu: &mu})
+		sources = append(sources, gaugeSource{name: "s" + strconv.Itoa(i), g: g})
 	}
 	e := newEnv(sources...)
 	e.search(t, domain.Search{Name: "all"})
 	mustRun(t, e.runner())
-	if got := top.Load(); got < 1 || got > maxParallelSources {
-		t.Errorf("max concurrent = %d", got)
+	g.mu.Lock()
+	top := g.top
+	g.mu.Unlock()
+	if top < 1 || top > maxParallelSources {
+		t.Errorf("max concurrent = %d", top)
 	}
 	for i := range 9 {
 		if last, _ := e.store.LastSourceRun(context.Background(), "s"+strconv.Itoa(i)); last.IsZero() {
