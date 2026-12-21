@@ -1,5 +1,5 @@
 # Dev board
-Gated up to daa9ff7 (2026-12-21)
+Gated up to 57c47f8 (2026-12-21)
 ## Open
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
 - After P7: review dropped themuse (API 404, docs gone): new endpoint or a replacement source (PLAN.md D12)
@@ -8,6 +8,7 @@ Gated up to daa9ff7 (2026-12-21)
 - P3 thinkingLevel MINIMAL is rejected by models such as gemini-3.8-flash: handle if the model setting is changed
 - P7: blank-import time/tzdata in cmd/jobradar so America/Los_Angeles loads on Windows without Go (score falls back to fixed UTC-8)
 ## Done
+- 2026-12-21 p4-pipeline: K 2 found 2 fixed, P 1 found 1 fixed, tests 478 pass (runs/2026-12-21-p4-pipeline.md)
 - 2026-12-21 p3-scoring: K 2 found 2 fixed, P 2 found 2 fixed, tests 455 pass (runs/2026-12-21-p3-scoring.md)
 - 2026-12-17 p2-gate-followup: P2 re-gate with real skills, K 2 found 2 fixed, P 1 found 1 fixed, tests 409 pass (runs/2026-12-17-p2-gate-followup.md)
 - 2026-12-17 readme: docs only, K none, P none (runs/2026-12-17-readme.md)

@@ -1,6 +1,6 @@
 # P4 Pipeline
 
-Status: todo
+Status: done 2026-12-21 edc269f
 Depends on: P0. Owns: `internal/pipeline/**`.
 Suggested agent: Sonnet, effort medium.
 
@@ -41,3 +41,11 @@ Concrete sources, SQL, HTTP, UI, tray.
 None.
 
 ## Log
+
+- 2026-12-21 T1 done 0038ade: Runner, ErrRunning on concurrent RunNow, no-profile run stores only, tests pass
+- 2026-12-21 T2 done 0038ade: fetch with MinInterval, 4 parallel, 60 s timeout, failing and recent sources, tests pass
+- 2026-12-21 T3 done 0038ade: upsert, filter, prefilter score with reason, backlog of unscored new jobs deduped, tests pass
+- 2026-12-21 T4 done 0038ade: newest first, cache, run and day budget, quota stop, tests pass
+- 2026-12-21 T5 done 0038ade: one notification, top 5 at or above threshold, tests pass
+- 2026-12-21 T6 done 0038ade: FinishRun after cancel, tests pass
+- 2026-12-21 T7 done edc269f: Scheduler with Pause, Resume, Paused, NextAt, tests pass
