@@ -18,15 +18,14 @@ const (
 )
 
 type Options struct {
-	Key         string
-	Model       string
-	BaseURL     string
-	HTTP        *http.Client
-	Clock       domain.Clock
-	Sleep       func(context.Context, time.Duration) error
-	MinInterval time.Duration
-	DailyCap    int
-	Logger      *slog.Logger
+	Key      string
+	Model    string
+	BaseURL  string
+	HTTP     *http.Client
+	Clock    domain.Clock
+	Sleep    func(context.Context, time.Duration) error
+	DailyCap int
+	Logger   *slog.Logger
 }
 
 type Scorer struct {
@@ -64,15 +63,12 @@ func New(o Options) (*Scorer, error) {
 	if o.Sleep == nil {
 		o.Sleep = timerSleep
 	}
-	if o.MinInterval == 0 {
-		o.MinInterval = DefaultMinInterval
-	}
 	if o.Logger == nil {
 		o.Logger = slog.Default()
 	}
 	return &Scorer{
 		client: client{key: o.Key, model: o.Model, baseURL: o.BaseURL, http: o.HTTP, sleep: o.Sleep},
-		pace:   &pacer{clock: o.Clock, sleep: o.Sleep, interval: o.MinInterval, dailyCap: o.DailyCap},
+		pace:   &pacer{clock: o.Clock, sleep: o.Sleep, interval: DefaultMinInterval, dailyCap: o.DailyCap},
 		clock:  o.Clock,
 		log:    o.Logger,
 	}, nil

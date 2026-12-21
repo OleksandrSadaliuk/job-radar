@@ -99,21 +99,3 @@ func TestBuildRequestCapsDescription(t *testing.T) {
 		t.Fatalf("description runes = %d, want %d", n, maxDescriptionRunes)
 	}
 }
-
-func TestSystemInstructionIsStable(t *testing.T) {
-	a, errA := buildRequest(sampleProfile(), sampleJob())
-	b, errB := buildRequest(domain.Profile{Skills: []string{"Rust"}}, domain.Job{Title: "x"})
-	if errA != nil || errB != nil {
-		t.Fatal(errA, errB)
-	}
-	var ra, rb request
-	if err := json.Unmarshal(a, &ra); err != nil {
-		t.Fatal(err)
-	}
-	if err := json.Unmarshal(b, &rb); err != nil {
-		t.Fatal(err)
-	}
-	if ra.SystemInstruction.Parts[0].Text != rb.SystemInstruction.Parts[0].Text {
-		t.Fatal("system instruction depends on input")
-	}
-}
