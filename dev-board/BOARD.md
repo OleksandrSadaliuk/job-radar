@@ -1,10 +1,14 @@
 # Dev board
-Gated up to 7c5957b (2026-12-17)
+Gated up to daa9ff7 (2026-12-21)
 ## Open
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
 - After P7: review dropped themuse (API 404, docs gone): new endpoint or a replacement source (PLAN.md D12)
 - P2 adzuna and jooble fixtures from docs, live [VERIFY] pending until keys are set; with a key, check adzuna supports ie and make it the default (user wants Ireland, gb fallback)
+- P3 gemini 429 body shape (QuotaFailure quotaId PerDay, RetryInfo retryDelay) is from memory, undocumented: confirm with a live key
+- P3 thinkingLevel MINIMAL is rejected by models such as gemini-3.8-flash: handle if the model setting is changed
+- P7: blank-import time/tzdata in cmd/jobradar so America/Los_Angeles loads on Windows without Go (score falls back to fixed UTC-8)
 ## Done
+- 2026-12-21 p3-scoring: K 2 found 2 fixed, P 2 found 2 fixed, tests 455 pass (runs/2026-12-21-p3-scoring.md)
 - 2026-12-17 p2-gate-followup: P2 re-gate with real skills, K 2 found 2 fixed, P 1 found 1 fixed, tests 409 pass (runs/2026-12-17-p2-gate-followup.md)
 - 2026-12-17 readme: docs only, K none, P none (runs/2026-12-17-readme.md)
 - 2026-12-17 adopt-master-license: history only, K none, P none (runs/2026-12-17-adopt-master-license.md)
