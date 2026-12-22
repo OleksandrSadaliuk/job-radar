@@ -1,6 +1,6 @@
 # P6 Desktop
 
-Status: in progress 2026-12-22
+Status: done 2026-12-22 36a74e5
 Depends on: P0. Owns: `internal/desktop/**`.
 Suggested agent: Sonnet, effort medium.
 
@@ -47,3 +47,4 @@ None.
 - 2026-12-22 T4 done 89e8709: Autostart registry Run value and autostart .desktop file, tests pass on Windows and in WSL Ubuntu
 - 2026-12-22 T2 done 092da96: tray menu, dot icon while running, no tray without a StatusNotifier host on Linux, 4 tests pass
 - 2026-12-22 T5 done 42d4101: Acquire, Publish, Release with lock file holding pid and login URL, ping and 30 s start grace, 4 tests pass
+- 2026-12-22 manual Windows check done 36a74e5: alert shows, tray appears, Open, Run now dot, Pause and Resume label, Start with system toggles the Run key, Quit exits and releases the lock, second launch hands over
