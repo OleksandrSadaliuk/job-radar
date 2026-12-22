@@ -1,5 +1,5 @@
 # Dev board
-Gated up to 8623855 (2026-12-22)
+Gated up to 4c0849c (2026-12-22)
 ## Open
 - K2 L3 internal/desktop/lock.go:44 double launch after a crash can start two instances; use an OS file lock (runs/2026-12-22-p6-desktop.md)
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
@@ -15,7 +15,9 @@ Gated up to 8623855 (2026-12-22)
 - P7 sources that fail to build (missing key) are logged but not listed on the sources page
 - P7 [VERIFY] Gemini key URL https://aistudio.google.com/apikey in internal/web/setup.go and README
 - P7 README screenshot
+- K5 L3 internal/app/app.go:125 Close closes the store while a run may still be finishing, leaving its run row unfinished (runs/2026-12-22-p7-assembly.md)
 ## Done
+- 2026-12-22 p7-assembly: K 5 found 4 fixed 1 open, P 1 found 1 fixed, tests 519 pass (runs/2026-12-22-p7-assembly.md)
 - 2026-12-22 p6-desktop: K 2 found 1 fixed 1 open, P 1 found 1 fixed, tests 510 pass (runs/2026-12-22-p6-desktop.md)
 - 2026-12-22 backlog-prefiltered: K 1 found 1 fixed, P none, tests 491 pass (runs/2026-12-22-backlog-prefiltered.md)
 - 2026-12-22 p5-web-ui: K 4 found 4 fixed, P 1 found 1 fixed (runs/2026-12-22-p5-web-ui.md)
