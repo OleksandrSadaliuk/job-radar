@@ -42,7 +42,7 @@ func (r *Runner) backlog(ctx context.Context, fresh []candidate) ([]candidate, e
 		taken[domain.DedupeKey(c.job)] = true
 	}
 	for _, v := range all {
-		if v.State != domain.StateNew || (v.Score != nil && !restored(v)) {
+		if !pending(v) {
 			taken[domain.DedupeKey(v.Job)] = true
 		}
 	}
@@ -55,6 +55,13 @@ func (r *Runner) backlog(ctx context.Context, fresh []candidate) ([]candidate, e
 		}
 	}
 	return out, nil
+}
+
+func pending(v domain.JobView) bool {
+	if restored(v) {
+		return v.State == domain.StateNew || v.State == domain.StateSeen
+	}
+	return v.Score == nil && v.State == domain.StateNew
 }
 
 func restored(v domain.JobView) bool {

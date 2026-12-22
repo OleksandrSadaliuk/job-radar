@@ -159,6 +159,27 @@ func TestBacklogScoresJobSentBackFromFiltered(t *testing.T) {
 	}
 }
 
+func TestBacklogScoresSentBackJobAfterItWasOpened(t *testing.T) {
+	jobs := fake.Jobs(1)
+	jobs[0].Title = "PHP Dev"
+	e := newEnv(source("a", jobs...))
+	e.profile(t, domain.Profile{Skills: []string{"job"}, Avoid: []string{"php"}})
+	e.search(t, domain.Search{Name: "all"})
+	mustRun(t, e.runner())
+	ctx := context.Background()
+	for _, s := range []domain.JobState{domain.StateNew, domain.StateSeen} {
+		if err := e.store.SetState(ctx, jobs[0].ID, s); err != nil {
+			t.Fatal(err)
+		}
+	}
+	run := mustRun(t, e.runner())
+	view, err := e.store.GetJob(ctx, jobs[0].ID)
+	if err != nil || run.Scored != 1 || e.scorer.Calls() != 1 || view.State != domain.StateSeen ||
+		view.Score == nil || view.Score.Key.Model == domain.PrefilterModel {
+		t.Errorf("run = %+v calls=%d view=%+v err=%v", run, e.scorer.Calls(), view, err)
+	}
+}
+
 func TestFetch(t *testing.T) {
 	ok := source("ok", fake.Jobs(2)...)
 	bad := source("bad")
