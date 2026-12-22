@@ -1,5 +1,5 @@
 # Dev board
-Gated up to efe0574 (2026-12-22)
+Gated up to 67b5870 (2026-12-22)
 ## Open
 - K2 L3 internal/desktop/lock.go:44 double launch after a crash can start two instances; use an OS file lock (runs/2026-12-22-p6-desktop.md)
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
@@ -17,6 +17,7 @@ Gated up to efe0574 (2026-12-22)
 - K5 L3 internal/app/app.go:125 Close closes the store while a run may still be finishing, leaving its run row unfinished (runs/2026-12-22-p7-assembly.md)
 - A page left open does not notice a run the scheduler starts, only one that was running when it loaded (internal/web/templates/status.html)
 ## Done
+- 2026-12-22 ci-trigger: ci.yml only, K none, P none (runs/2026-12-22-ci-trigger.md)
 - 2026-12-22 run-feedback: K none, P none, tests 527 pass (runs/2026-12-22-run-feedback.md)
 - 2026-12-22 ui-design: K 3 found 3 fixed, P 1 found 1 fixed, tests 525 pass (runs/2026-12-22-ui-design.md)
 - 2026-12-22 p7-assembly: K 5 found 4 fixed 1 open, P 1 found 1 fixed, tests 519 pass (runs/2026-12-22-p7-assembly.md)
@@ -26,4 +27,3 @@ Gated up to efe0574 (2026-12-22)
 - 2026-12-21 p4-pipeline: K 2 found 2 fixed, P 1 found 1 fixed, tests 478 pass (runs/2026-12-21-p4-pipeline.md)
 - 2026-12-21 p3-scoring: K 2 found 2 fixed, P 2 found 2 fixed, tests 455 pass (runs/2026-12-21-p3-scoring.md)
 - 2026-12-17 p2-gate-followup: P2 re-gate with real skills, K 2 found 2 fixed, P 1 found 1 fixed, tests 409 pass (runs/2026-12-17-p2-gate-followup.md)
-- 2026-12-17 readme: docs only, K none, P none (runs/2026-12-17-readme.md)
