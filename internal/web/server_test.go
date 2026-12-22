@@ -430,6 +430,17 @@ func TestSettings(t *testing.T) {
 	if st != want {
 		t.Fatalf("saved %+v", st)
 	}
+	long := maps.Clone(form)
+	long.Set("interval", "90m")
+	if res := e.post("/settings", long); res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("save 90m: %d", res.StatusCode)
+	}
+	if _, body := e.get("/settings"); !strings.Contains(body, `value="1h30m"`) {
+		t.Error("90m not shown as 1h30m")
+	}
+	if res := e.post("/settings", form); res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("restore: %d", res.StatusCode)
+	}
 	for name, field := range map[string][2]string{"short interval": {"interval", "1m"}, "junk interval": {"interval", "soon"}, "score range": {"alert_min_score", "101"}, "no model": {"model", ""}} {
 		bad := maps.Clone(form)
 		bad.Set(field[0], field[1])

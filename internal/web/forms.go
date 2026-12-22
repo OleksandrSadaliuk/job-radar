@@ -223,7 +223,18 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	s.render(w, r, http.StatusOK, "settings", page{Title: "Settings", Data: formView[settingsForm]{Value: settingsForm{Settings: st, IntervalText: strings.TrimSuffix(strings.TrimSuffix(st.Interval.String(), "0s"), "0m")}}})
+	s.render(w, r, http.StatusOK, "settings", page{Title: "Settings", Data: formView[settingsForm]{Value: settingsForm{Settings: st, IntervalText: intervalText(st.Interval)}}})
+}
+
+func intervalText(d time.Duration) string {
+	s := d.String()
+	if strings.HasSuffix(s, "m0s") {
+		s = strings.TrimSuffix(s, "0s")
+	}
+	if strings.HasSuffix(s, "h0m") {
+		s = strings.TrimSuffix(s, "0m")
+	}
+	return s
 }
 
 func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
