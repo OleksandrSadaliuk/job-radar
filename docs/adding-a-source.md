@@ -20,9 +20,11 @@ func init() {
 5. Filter with `source.Match` (keywords plus the rest) or `source.Refine` when the API already searched by keyword. Clear `Locations` first when the API filtered by location itself.
 6. Cap the calls per Search with constants: at most 3 queries, 2 pages. Feeds that return everything go through `source.FeedCache`.
 7. `Info()` returns Name, Homepage, MinInterval (at least 1 h) and an Attribution line.
-8. Keyed sources: list the env names in `KeyEnv`, read them with `config.Secret` and return `domain.ErrMissingKey` naming the env var when one is empty. A key never appears in an error, a log or a fixture.
+8. Keyed sources: list the env names in `KeyEnv` and read them with `config.Secret`. The registry skips the source while one is empty. Add the fields to `keyGroups` in internal/web/keys.go. A key never appears in an error, a log or a fixture.
 9. Fixtures go in testdata: page1.json, page2.json (only where paging is tested), empty.json, malformed.json (page1 cut short). Trim to 3 jobs and strip personal data.
 10. Tests use `sourcetest`: mapping with `CheckJobs`, paging stop, empty, malformed, 429 then success via `Flaky`, query parameters, Info. No network.
+
+11. Add a `src-<name>` symbol to internal/web/templates/parts.html and a colour in static/app.css. Without them the source works but has no icon.
 
 ## Shared helpers
 

@@ -1,11 +1,43 @@
-{{define "content"}}{{with .Data}}
-<form class="form" method="post" action="/settings">
-{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
-<label>Run every <input name="interval" value="{{.Value.IntervalText}}" placeholder="6h" required class="num"></label>
-<label>Alert at score <input type="number" name="alert_min_score" min="0" max="100" value="{{.Value.AlertMinScore}}" class="num"></label>
-<label>Max scores per run <input type="number" name="max_per_run" min="0" value="{{.Value.MaxScoresPerRun}}" class="num"></label>
-<label>Max scores per day <input type="number" name="max_per_day" min="0" value="{{.Value.MaxScoresPerDay}}" class="num"></label>
-<label>Model <input name="model" value="{{.Value.Model}}" required></label>
-<p><button>Save</button></p>
+{{define "content"}}
+<div class="head"><div><h1>Settings</h1><p class="lead">Look, schedule, scoring limits and keys.</p></div>{{template "tiles-a"}}</div>
+<div class="stack">
+<form class="form look" method="post" action="/look" hx-boost="false">
+<div class="block"><h2>Look</h2>
+<fieldset class="options"><legend>Colour mix</legend>
+{{range palettes}}<label class="option" data-palette="{{index . 0}}"><input type="radio" name="palette" value="{{index . 0}}"{{if eq $.Look.Palette (index . 0)}} checked{{end}}><span class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{{index . 1}}</label>
+{{end}}</fieldset>
+<fieldset class="options"><legend>Theme</legend>
+{{range themes}}<label class="option"><input type="radio" name="theme" value="{{index . 0}}"{{if eq $.Look.Theme (index . 0)}} checked{{end}}>{{index . 1}}</label>
+{{end}}</fieldset>
+<noscript><button>Apply</button></noscript>
+</div>
 </form>
-{{end}}{{end}}
+{{with .Data}}
+<form class="form" id="run" method="post" action="/settings" hx-swap="innerHTML show:#run:top">
+{{if .Saved}}<p class="saved" role="status">Saved.</p>{{end}}
+{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
+<fieldset class="block"><h2>Schedule and alerts</h2>
+<div class="field"><label for="interval">Run every</label><input id="interval" name="interval" value="{{.Value.IntervalText}}" list="intervals" placeholder="6h" required class="num"><span class="hint">From 15m to 168h.</span></div>
+<datalist id="intervals"><option>1h</option><option>3h</option><option>6h</option><option>12h</option><option>24h</option></datalist>
+<div class="field"><label for="alert_min_score">Alert me from this score</label><div class="level"><input id="alert_min_score" type="range" name="alert_min_score" min="0" max="100" value="{{.Value.AlertMinScore}}"><output for="alert_min_score">{{.Value.AlertMinScore}}</output></div></div>
+</fieldset>
+<fieldset class="block"><h2>Scoring limits</h2>
+<div class="pair">
+<div class="field"><label for="max_per_run">Scores per run</label><input id="max_per_run" type="number" name="max_per_run" min="0" value="{{.Value.MaxScoresPerRun}}" class="num"></div>
+<div class="field"><label for="max_per_day">Scores per day</label><input id="max_per_day" type="number" name="max_per_day" min="0" value="{{.Value.MaxScoresPerDay}}" class="num"></div>
+</div>
+<div class="field"><label for="model">Gemini model</label><input id="model" name="model" value="{{.Value.Model}}" required></div>
+</fieldset>
+<div class="save"><button class="primary">Save settings</button></div>
+</form>
+<form class="form" id="keys" method="post" action="/keys" hx-swap="innerHTML show:#keys:top">
+{{if .KeysSaved}}<p class="saved" role="status">Keys saved. They are in use now.</p>{{end}}
+{{with .KeyErr}}<p class="error" role="alert">{{.}}</p>{{end}}
+<fieldset class="block"><h2>API keys</h2>
+{{template "keys" .Keys}}
+</fieldset>
+<div class="save"><button class="primary">Save keys</button></div>
+</form>
+{{end}}
+</div>
+{{end}}

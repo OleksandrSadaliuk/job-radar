@@ -21,10 +21,15 @@ var funcs = template.FuncMap{
 	"salary":   salary,
 	"took":     took,
 	"navItems": func() [][2]string { return nav },
-	"keyURL":   func() string { return geminiKeyURL },
+	"blips":    blips,
+	"spots":    spots,
+	"ready":    ready,
+	"palettes": func() [][2]string { return palettes },
+	"themes":   func() [][2]string { return themes },
 }
 
 var nav = [][2]string{
+	{"/setup", "Setup"},
 	{"/", "Inbox"}, {"/saved", "Saved"}, {"/applied", "Applied"}, {"/filtered", "Filtered"},
 	{"/searches", "Searches"}, {"/profile", "Profile"}, {"/settings", "Settings"}, {"/runs", "Runs"}, {"/sources", "Sources"},
 }

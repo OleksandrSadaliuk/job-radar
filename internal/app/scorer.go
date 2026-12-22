@@ -57,12 +57,20 @@ func (l *liveScorer) off() bool {
 }
 
 func (l *liveScorer) use(model string) {
-	if l.build == nil || model == "" || l.off() || l.Model() == model {
+	if model != "" && !l.off() && l.Model() != model {
+		l.rebuild(model)
+	}
+}
+
+func (l *liveScorer) reload() { l.rebuild(l.Model()) }
+
+func (l *liveScorer) rebuild(model string) {
+	if l.build == nil {
 		return
 	}
 	s, err := l.build(model)
 	if err != nil {
-		l.log.Warn("keep scorer model", "model", l.Model(), "want", model, "err", err)
+		l.log.Warn("keep scorer", "model", l.Model(), "want", model, "err", err)
 		return
 	}
 	l.mu.Lock()

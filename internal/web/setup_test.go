@@ -54,11 +54,11 @@ func TestScoringOffBanner(t *testing.T) {
 		t.Fatal("setup page without a key needs the banner and the key link")
 	}
 	_, body = e.get("/runs")
-	if !strings.Contains(body, `class="banner"`) || !strings.Contains(body, geminiKeyURL) {
+	if !strings.Contains(body, `class="banner"`) || !strings.Contains(body, `href="/settings#keys"`) {
 		t.Fatal("banner missing on other pages")
 	}
 	_, body = setupWith(t, false).get("/runs")
-	if strings.Contains(body, geminiKeyURL) {
+	if strings.Contains(body, `class="banner"`) {
 		t.Fatal("banner shown with scoring on")
 	}
 }

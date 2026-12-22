@@ -1,15 +1,12 @@
 {{define "content"}}
-<table class="grid">
-<thead><tr><th>Source</th><th>Last call</th><th>Attribution</th><th>Status</th></tr></thead>
-<tbody>
+<div class="head"><div><h1>Sources</h1><p class="lead">{{ready .Data}} of {{len .Data}} are ready.</p></div>{{template "tiles-b"}}</div>
+<ul class="rows">
 {{range .Data}}
-<tr>
-<td>{{if .Homepage}}<a href="{{.Homepage}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
-<td class="num">{{when .Last}}</td>
-<td>{{.Attribution}}</td>
-<td>{{with .Disabled}}<span class="off">{{.}}</span>{{else}}on{{end}}</td>
-</tr>
+<li>
+<div class="src">{{template "mark" .Name}}<div><h3>{{if .Homepage}}<a href="{{.Homepage}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h3>
+<span class="meta">{{with .Attribution}}{{.}} · {{end}}last call <span class="num">{{when .Last}}</span></span></div></div>
+{{with .Disabled}}<div class="acts"><span class="off">{{.}}</span><a class="button" href="/settings#keys">Add key</a></div>{{else}}<span class="on">Ready</span>{{end}}
+</li>
 {{end}}
-</tbody>
-</table>
+</ul>
 {{end}}

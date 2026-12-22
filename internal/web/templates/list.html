@@ -1,31 +1,39 @@
-{{define "content"}}{{with .Data}}
+{{define "content"}}
+<div class="head"><div><h1>{{.Title}}</h1><p class="lead">{{if eq .Nav "/"}}Best matches first.{{else if eq .Nav "/saved"}}Jobs you want to come back to.{{else if eq .Nav "/applied"}}Jobs you have applied for.{{else}}Dropped by your rules before scoring. Move back any that should not be here.{{end}}</p></div>{{template "tiles-a"}}</div>
+{{with .Data}}
+{{$blips := blips .Jobs}}
+<div class="inbox{{if not $blips}} wide{{end}}">
+<div>
 <form class="filters" method="get" action="{{.Path}}">
-<input id="q" type="search" name="q" value="{{.Q}}" placeholder="filter  /" aria-label="Text filter">
-<label>min <input type="number" name="min" min="0" max="100" value="{{if .Min}}{{.Min}}{{end}}" class="num"></label>
-<select name="source" aria-label="Source"><option value="">all sources</option>{{$src := .Source}}{{range .Sources}}<option{{if eq . $src}} selected{{end}}>{{.}}</option>{{end}}</select>
-{{if .States}}<select name="state" aria-label="State"><option value="">new and seen</option>{{$st := .State}}{{range .States}}<option{{if eq (print .) $st}} selected{{end}}>{{.}}</option>{{end}}</select>{{end}}
+<input id="q" type="search" name="q" value="{{.Q}}" placeholder="Search jobs" aria-label="Text filter">
+<input type="number" name="min" min="0" max="100" value="{{if .Min}}{{.Min}}{{end}}" class="num" placeholder="Min" aria-label="Minimum score">
+<select name="source" aria-label="Source"><option value="">All sources</option>{{$src := .Source}}{{range .Sources}}<option{{if eq . $src}} selected{{end}}>{{.}}</option>{{end}}</select>
+{{if .States}}<select name="state" aria-label="State"><option value="">New and seen</option>{{$st := .State}}{{range .States}}<option{{if eq (print .) $st}} selected{{end}}>{{.}}</option>{{end}}</select>{{end}}
 <button>Filter</button>
 </form>
 {{if .Jobs}}
-<table class="jobs">
-<tbody>
+<ul class="jobs">
 {{$here := .Here}}{{$filtered := .Filtered}}
 {{range .Jobs}}
-<tr data-id="{{.Job.ID}}" data-url="{{.Job.URL}}" data-state="{{.State}}" class="state-{{.State}}">
-<td class="score"><span class="badge {{badge .Score}}">{{if not .Score}}-{{else if filtered .Score}}F{{else}}{{.Score.Value}}{{end}}</span></td>
-<td class="what"><a class="row-link" href="/jobs/{{.Job.ID}}">{{.Job.Title}}</a>
-<span class="meta">{{.Job.Company}}{{with .Job.Location}} · {{.}}{{end}}{{if ne .Job.Remote "unknown"}} · {{.Job.Remote}}{{end}}</span>
-{{if $filtered}}{{with .Score}}{{range .Reasons}}<span class="reason">{{.}}</span>{{end}}{{end}}{{end}}</td>
-<td class="src">{{.Job.Source}}</td>
-<td class="age num">{{age .Job.PostedAt}}</td>
-<td class="acts">
-<form method="post" action="/jobs/{{.Job.ID}}/state"><input type="hidden" name="back" value="{{$here}}">
-{{if $filtered}}<button name="state" value="new">to inbox</button>{{else}}<button name="state" value="saved" title="save (s)">save</button><button name="state" value="applied" title="applied (a)">applied</button><button name="state" value="hidden" title="hide (h)">hide</button>{{end}}
-</form></td>
-</tr>
+<li data-id="{{.Job.ID}}" data-url="{{.Job.URL}}" data-state="{{.State}}" class="state-{{.State}}">
+<span class="badge {{badge .Score}}">{{if not .Score}}-{{else if filtered .Score}}F{{else}}{{.Score.Value}}{{end}}</span>
+<div><a class="row-link" href="/jobs/{{.Job.ID}}">{{.Job.Title}}</a>
+<span class="meta">{{.Job.Company}}{{with .Job.Location}} · {{.}}{{end}}{{if ne .Job.Remote "unknown"}} · {{.Job.Remote}}{{end}} · <span class="from">{{template "mark" .Job.Source}}{{.Job.Source}}</span>{{with age .Job.PostedAt}} · <span class="num">{{.}}</span>{{end}}</span>
+{{if $filtered}}{{with .Score}}{{range .Reasons}}<span class="reason">{{.}}</span>{{end}}{{end}}{{end}}</div>
+<form class="acts" method="post" action="/jobs/{{.Job.ID}}/state"><input type="hidden" name="back" value="{{$here}}">
+{{if $filtered}}<button name="state" value="new">to inbox</button>{{else}}<button name="state" value="saved" title="Save (s)">Save</button><button name="state" value="applied" title="Applied (a)">Applied</button><button class="quiet" name="state" value="hidden" title="Hide (h)">Hide</button>{{end}}
+</form>
+</li>
 {{end}}
-</tbody>
-</table>
-<nav class="pager">{{with .Prev}}<a href="{{.}}">prev</a>{{end}}{{with .Next}}<a href="{{.}}">next</a>{{end}}</nav>
-{{else}}<p class="empty">Nothing here.</p>{{end}}
+</ul>
+<nav class="pager" aria-label="Pages">{{with .Prev}}<a class="button" href="{{.}}">Previous</a>{{end}}{{with .Next}}<a class="button" href="{{.}}">Next</a>{{end}}</nav>
+{{else}}<div class="empty"><h2>Nothing here yet</h2>{{if eq .Path "/"}}<p>New jobs show up after a run. Start one now, or widen the filter above.</p><form method="post" action="/run"><button class="primary">Run now</button></form>{{else}}<p>Jobs you mark show up on this page.</p>{{end}}</div>{{end}}
+</div>
+{{with $blips}}<aside>
+<div class="scope"><svg viewBox="0 0 300 300" role="group" aria-label="Jobs by score, best in the centre">{{template "rings"}}
+{{range .}}<a href="/jobs/{{.ID}}" aria-label="{{.Label}}"><svg x="{{.X}}" y="{{.Y}}" overflow="visible"><use href="#src-{{.Source}}" x="-9" y="-9" width="18" height="18"/></svg></a>
+{{end}}</svg></div>
+<p class="hint">Best matches sit in the centre. Each shape is a job source.</p>
+</aside>{{end}}
+</div>
 {{end}}{{end}}

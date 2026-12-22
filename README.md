@@ -41,14 +41,14 @@ The UI is served on `127.0.0.1:7878` (another free port if that one is taken) an
 
 ## Keys and limits
 
-Secrets come from the environment only, never from files or the UI.
+Paste the keys in Setup or Settings, or set the environment variables yourself. JobRadar reads keys from the environment only. A key pasted in the UI is saved as a user environment variable (on Windows under your user account, on Linux in `~/.config/environment.d/jobradar.conf`, readable by you only) and works at once. It is never written to the database or the log, and the UI never shows it again. Like any user environment variable, other programs you run can read it.
 
 - `GEMINI_API_KEY`: scoring. Get one at https://aistudio.google.com/apikey. Without it, jobs are still collected but not scored, and the UI shows a banner.
 - `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`: Adzuna, free key at https://developer.adzuna.com. About 250 calls a day.
 - `JOOBLE_API_KEY`: Jooble, free key at https://jooble.org/api/about.
 - `JOBRADAR_DATA`: overrides the data folder (default: the user config dir, `JobRadar`).
 
-A keyed source without its key is skipped and logged. Restart JobRadar after setting a key.
+A keyed source without its key is skipped, and the sources page says which key it needs. Restart JobRadar only if you set a variable outside the UI. On Linux without a systemd user session, `environment.d` is not read at login, so set the variables in your shell profile instead.
 
 Sources, all public JSON APIs, no scraping:
 
