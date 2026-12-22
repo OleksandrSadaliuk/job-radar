@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 
@@ -133,6 +134,9 @@ func (s *Server) fail(w http.ResponseWriter, err error) {
 func back(r *http.Request, fallback string) string {
 	b := r.FormValue("back")
 	if !strings.HasPrefix(b, "/") || strings.HasPrefix(b, "//") || strings.HasPrefix(b, "/\\") {
+		return fallback
+	}
+	if u, err := url.Parse(b); err != nil || u.Scheme != "" || u.Host != "" {
 		return fallback
 	}
 	return b

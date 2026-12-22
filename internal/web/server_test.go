@@ -310,7 +310,7 @@ func TestSetState(t *testing.T) {
 	if got := e.jobState(id); got != domain.StateSaved {
 		t.Errorf("state %s", got)
 	}
-	for _, b := range []string{"//evil.test", "https://evil.test", "/\\evil.test"} {
+	for _, b := range []string{"//evil.test", "https://evil.test", "/\\evil.test", "/\t/evil.test", "/\n/evil.test"} {
 		res = e.post("/jobs/"+id+"/state", url.Values{"state": {"new"}, "back": {b}})
 		if res.Header.Get("Location") != "/" {
 			t.Errorf("back %q gave %q", b, res.Header.Get("Location"))
@@ -330,6 +330,10 @@ func TestSearches(t *testing.T) {
 	form := url.Values{"name": {"Go IE"}, "keywords": {"golang\r\n\r\n backend \n"}, "exclude": {"php"}, "locations": {"Dublin"}, "max_age_days": {"14"}, "remote_only": {"on"}, "enabled": {"on"}, "sources": {"fake"}}
 	if res := e.post("/searches", form); res.StatusCode != http.StatusSeeOther {
 		t.Fatalf("save: %d", res.StatusCode)
+	}
+	missing := url.Values{"id": {"999"}, "name": {"x"}, "keywords": {"go"}}
+	if res := e.post("/searches", missing); res.StatusCode != http.StatusNotFound {
+		t.Fatalf("unknown id: %d", res.StatusCode)
 	}
 	list, _ := e.store.ListSearches(ctx)
 	if len(list) != 1 {

@@ -38,7 +38,7 @@ func (s *Server) list(title, path string, states ...domain.JobState) http.Handle
 		v.Min, _ = strconv.Atoi(q.Get("min"))
 		v.Min = min(max(v.Min, 0), 100)
 		pageNo, _ := strconv.Atoi(q.Get("page"))
-		pageNo = max(pageNo, 1)
+		pageNo = min(max(pageNo, 1), 100_000)
 		f := domain.JobFilter{States: states, MinScore: v.Min, Text: v.Q, Source: v.Source, Sort: domain.SortScore, Limit: pageSize + 1, Offset: (pageNo - 1) * pageSize}
 		if len(states) > 1 {
 			v.States = states

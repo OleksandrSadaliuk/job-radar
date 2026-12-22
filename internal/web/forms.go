@@ -92,7 +92,7 @@ func (s *Server) saveSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if _, err := s.d.Store.SaveSearch(r.Context(), sr); err != nil {
-		s.fail(w, err)
+		s.notFoundOr(w, r, err)
 		return
 	}
 	http.Redirect(w, r, "/searches", http.StatusSeeOther)
