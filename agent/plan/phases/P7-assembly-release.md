@@ -1,6 +1,6 @@
 # P7 Assembly and release
 
-Status: in progress 2026-12-22
+Status: done 2026-12-22
 Depends on: P0 to P6 done. Owns: `internal/app/**`, `cmd/jobradar/**`, `docs/**`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.goreleaser.yaml`, `winres/**`.
 Suggested agent: Sonnet, effort medium; the planner reviews the README.
 
