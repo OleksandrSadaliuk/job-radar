@@ -62,6 +62,7 @@ func Build(ctx context.Context, o Options) (a *App, err error) {
 	if err != nil {
 		return nil, err
 	}
+	o = o.withLog()
 	lock, existing, err := desktop.Acquire(o.DataDir)
 	if err != nil {
 		return nil, err
@@ -144,7 +145,7 @@ func RunOnce(ctx context.Context, o Options) (domain.Run, error) {
 	if err != nil {
 		return domain.Run{}, err
 	}
-	core, err := open(ctx, o)
+	core, err := open(ctx, o.withLog())
 	if err != nil {
 		return domain.Run{}, err
 	}
@@ -175,10 +176,14 @@ func (o Options) defaults() (Options, error) {
 	if o.Version == "" {
 		o.Version = "dev"
 	}
-	if o.Log == nil {
-		o.Log = config.NewLogger(dir, o.Debug)
-	}
 	return o, nil
+}
+
+func (o Options) withLog() Options {
+	if o.Log == nil {
+		o.Log = config.NewLogger(o.DataDir, o.Debug)
+	}
+	return o
 }
 
 type core struct {
