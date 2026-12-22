@@ -473,7 +473,7 @@ func TestStatusAndRunNow(t *testing.T) {
 	}
 	e.runner.Busy = true
 	_, body = e.get("/status")
-	if !strings.Contains(body, `hx-trigger="every 5s"`) || strings.Contains(body, "run-now") {
+	if !strings.Contains(body, `hx-trigger="every 3s"`) || strings.Contains(body, "run-now") {
 		t.Errorf("busy status: %s", body)
 	}
 	res := e.do(http.MethodPost, "/run", url.Values{}, map[string]string{"HX-Request": "true"})
@@ -496,6 +496,33 @@ func TestStatusAndRunNow(t *testing.T) {
 	}
 	if res := e.post("/run", url.Values{"back": {"/runs"}}); res.StatusCode != http.StatusSeeOther || res.Header.Get("Location") != "/runs" {
 		t.Errorf("no-js run now: %d %q", res.StatusCode, res.Header.Get("Location"))
+	}
+}
+
+func TestRunNowFromThePageKeepsThePage(t *testing.T) {
+	e := setup(t)
+	e.runner.Busy = true
+	res := e.do(http.MethodPost, "/run", url.Values{}, map[string]string{"HX-Request": "true", "HX-Boosted": "true"})
+	if res.StatusCode != http.StatusSeeOther || res.Header.Get("Location") != "/" {
+		t.Fatalf("boosted run now: %d %q, want a redirect to a full page", res.StatusCode, res.Header.Get("Location"))
+	}
+	if _, body := e.get("/"); !strings.Contains(body, "Looking for jobs") || !strings.Contains(body, runTick) {
+		t.Error("the empty inbox must say a run is going and refresh itself")
+	}
+	if res := e.do(http.MethodGet, "/status", nil, nil); res.Header.Get("HX-Trigger") != runTick {
+		t.Error("each status poll must refresh the list")
+	}
+}
+
+func TestStatusIsBusyBeforeTheRunnerIs(t *testing.T) {
+	e := setup(t)
+	e.srv.busy.Store(true)
+	if _, body := e.get("/"); !strings.Contains(body, "Run in progress") {
+		t.Error("a run that is just starting must show as running")
+	}
+	e.post("/run", url.Values{})
+	if got := e.runner.Triggers(); len(got) != 0 {
+		t.Errorf("a second run started: %v", got)
 	}
 }
 
