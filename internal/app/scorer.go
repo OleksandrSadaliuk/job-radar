@@ -8,6 +8,7 @@ import (
 
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 	"github.com/OleksandrSadaliuk/job-radar/internal/pipeline"
+	"github.com/OleksandrSadaliuk/job-radar/internal/score/gemini"
 )
 
 type disabledScorer struct{}
@@ -30,7 +31,9 @@ func newLiveScorer(override domain.Scorer, log *slog.Logger) *liveScorer {
 	if override != nil {
 		return &liveScorer{cur: override, log: log}
 	}
-	l := &liveScorer{build: func(model string) (domain.Scorer, error) { return geminiScorer(model, log) }, log: log}
+	l := &liveScorer{build: func(model string) (domain.Scorer, error) {
+		return gemini.New(gemini.Options{Model: model, Logger: log})
+	}, log: log}
 	l.cur = l.first()
 	return l
 }

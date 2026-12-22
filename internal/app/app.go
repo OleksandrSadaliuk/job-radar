@@ -15,7 +15,6 @@ import (
 	"github.com/OleksandrSadaliuk/job-radar/internal/desktop"
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 	"github.com/OleksandrSadaliuk/job-radar/internal/pipeline"
-	"github.com/OleksandrSadaliuk/job-radar/internal/score/gemini"
 	"github.com/OleksandrSadaliuk/job-radar/internal/score/prefilter"
 	"github.com/OleksandrSadaliuk/job-radar/internal/source"
 	"github.com/OleksandrSadaliuk/job-radar/internal/source/httpx"
@@ -239,8 +238,4 @@ func listen(addr string) (net.Listener, error) {
 		return nil, err
 	}
 	return net.Listen("tcp", net.JoinHostPort(host, "0"))
-}
-
-func geminiScorer(model string, log *slog.Logger) (domain.Scorer, error) {
-	return gemini.New(gemini.Options{Model: model, Logger: log})
 }
