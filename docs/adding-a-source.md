@@ -28,4 +28,4 @@ func init() {
 
 - httpx: retries 429 and 5xx, names only the host in errors, wraps `domain.ErrSourceUnavailable`.
 - source: Match, Refine, Clean, RemoteFromText, ParseTime, Queries, Unique, JoinTags, SalaryPeriod, FlexInt, FlexString, FlexList, FeedCache.
-- The registry skips a source whose factory errors; internal/app reports it.
+- The registry skips a source whose factory errors; internal/app logs it as "source disabled".

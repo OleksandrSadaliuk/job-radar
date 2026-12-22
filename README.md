@@ -4,14 +4,78 @@ Job search that comes to you. JobRadar searches open job platforms through their
 
 One Go binary, no runtime, no installer, no cgo: `jobradar.exe` on Windows, `jobradar` on Linux.
 
-## Status
+## Install
 
-Work in progress, built phase by phase. Plan: [agent/plan/PLAN.md](agent/plan/PLAN.md).
+Download the archive for your system from the releases page, unpack it, and run the binary. Or build it yourself with Go 1.27:
 
-- Done: P0 foundation (types, ports, fakes, config), P1 storage (SQLite, migrations, YAML export and import), P2 sources (HTTP toolkit, registry, six adapters).
-- Next: P3 scoring, P4 pipeline and scheduler, P5 web UI, P6 tray and alerts, P7 wiring and release.
+```
+CGO_ENABLED=0 go build -ldflags "-H windowsgui -s -w" -o jobradar.exe ./cmd/jobradar
+CGO_ENABLED=0 go build -ldflags "-s -w" -o jobradar ./cmd/jobradar
+```
 
-The app is not runnable end to end until P7.
+The first is Windows (no console window on double-click), the second Linux.
+
+## Use
+
+Double-click `jobradar.exe`, or run `jobradar` with no arguments. It starts in the tray, runs on a schedule (every 6 hours by default) and opens the web UI on the first start. On an empty install the UI starts with a setup page: your job title, skills, and a first search. A second launch opens the running instance instead of starting another.
+
+The tray menu: open the UI, run now, pause and resume the schedule, start with the system, quit.
+
+From a terminal:
+
+```
+jobradar               tray, web UI and scheduler
+jobradar serve         the same without a tray, prints the UI address
+jobradar run           one pass, then prints the counts
+jobradar open          opens the running instance in the browser
+jobradar export [FILE] profile, searches and settings as YAML (stdout if no FILE)
+jobradar import [FILE] reads them back (stdin if no FILE)
+jobradar version
+```
+
+Global flags: `--data DIR` for the data folder, `--debug` for debug logs.
+
+On Windows the exe is a GUI program, so the shell does not wait for it. In PowerShell pipe it to keep the output in order: `.\jobradar.exe run | Out-Host`.
+
+The UI is served on `127.0.0.1:7878` (another free port if that one is taken) and only answers the browser it opened, through a one-time login link.
+
+## Keys and limits
+
+Secrets come from the environment only, never from files or the UI.
+
+- `GEMINI_API_KEY`: scoring. Get one at https://aistudio.google.com/apikey. Without it, jobs are still collected but not scored, and the UI shows a banner.
+- `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`: Adzuna, free key at https://developer.adzuna.com. About 250 calls a day.
+- `JOOBLE_API_KEY`: Jooble, free key at https://jooble.org/api/about.
+- `JOBRADAR_DATA`: overrides the data folder (default: the user config dir, `JobRadar`).
+
+A keyed source without its key is skipped and logged. Restart JobRadar after setting a key.
+
+Sources, all public JSON APIs, no scraping:
+
+- Remotive: no key. Asks for at most 4 calls a day, so JobRadar calls it at most every 6 hours. The free feed runs 24 hours behind.
+- Himalayas: no key.
+- Jobicy: no key, recent remote jobs.
+- Arbeitnow: no key, a paginated feed matched locally.
+- Adzuna: free key, keyword and location search.
+- Jooble: free key, keyword and location search.
+
+Each source's attribution is shown in the UI, and every job links back to its posting.
+
+### Gemini billing
+
+Scoring uses the Gemini API free tier. Settings cap the calls per run and per day (50 and 300 by default), and the quota day resets at midnight Pacific time.
+
+Adding billing to the Google Cloud project behind your key ends the free tier for that project without warning, and every call is then charged. Keep the key in a project with no billing unless you mean to pay.
+
+## Privacy
+
+Everything stays in one SQLite file in the data folder. What leaves the machine:
+
+- To each job platform: your search keywords and locations.
+- To Google's Gemini API, for each job that passes the prefilter: your profile (title, summary, skills, years of experience, locations, remote preference, salary floor, must-haves) and the job text. On the free tier Google may use this to improve its products; see the Gemini API terms.
+- Nothing else. No telemetry, no accounts, no cloud copy.
+
+Logs are written to `jobradar.log` in the data folder and never contain keys.
 
 ## How it works
 
@@ -30,53 +94,17 @@ The app is not runnable end to end until P7.
 - A score is cached by job content, profile, model and prompt version, so a rerun never pays twice.
 - Each source declares a minimum interval and attribution text; both are honoured.
 
-## Sources
-
-No scraping, no login walls, public JSON APIs only.
-
-- Remotive, Himalayas, Jobicy, Arbeitnow: no key.
-- Adzuna: free key, `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
-- Jooble: free key, `JOOBLE_API_KEY`.
-
-A keyed source without its key is skipped with a readable reason. Adding a platform: [internal/source/README.md](internal/source/README.md).
-
-## Configuration
-
-Secrets come from the environment only, never from files:
-
-- `GEMINI_API_KEY` for scoring
-- `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JOOBLE_API_KEY` for the keyed sources
-- `JOBRADAR_DATA` to override the data folder (default: the user config dir, `JobRadar`)
-
-Profile, searches and settings live in SQLite and can be exported to and imported from YAML.
+More in [docs/architecture.md](docs/architecture.md). Adding a platform: [docs/adding-a-source.md](docs/adding-a-source.md).
 
 ## Build and test
 
-Requires Go 1.27.
-
 ```
-CGO_ENABLED=0 go build ./...
 go test ./...
+go test -tags e2e ./internal/app/
 go vet ./... && golangci-lint run
 ```
 
-From P7 on, the binary builds with `CGO_ENABLED=0 go build -o jobradar.exe ./cmd/jobradar`.
-
-Tests never touch the network; HTTP code runs against recorded fixtures.
-
-## Layout
-
-```
-internal/domain        types and ports, imports nothing else from the repo
-internal/config        paths, env secrets, logging
-internal/store/sqlite  storage and migrations
-internal/source        HTTP toolkit, registry, one adapter per platform
-internal/score         prefilter and Gemini scorer        (P3)
-internal/pipeline      one run and the scheduler          (P4)
-internal/web           htmx UI from embed.FS              (P5)
-internal/desktop       tray, alerts, autostart            (P6)
-internal/app           wiring                             (P7)
-```
+Tests never touch the network; HTTP code runs against recorded fixtures. Releases are built with goreleaser, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
