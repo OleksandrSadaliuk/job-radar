@@ -1,0 +1,15 @@
+{{define "content"}}
+<table class="grid">
+<thead><tr><th>Source</th><th>Last call</th><th>Attribution</th><th>Status</th></tr></thead>
+<tbody>
+{{range .Data}}
+<tr>
+<td>{{if .Homepage}}<a href="{{.Homepage}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
+<td class="num">{{when .Last}}</td>
+<td>{{.Attribution}}</td>
+<td>{{with .Disabled}}<span class="off">{{.}}</span>{{else}}on{{end}}</td>
+</tr>
+{{end}}
+</tbody>
+</table>
+{{end}}

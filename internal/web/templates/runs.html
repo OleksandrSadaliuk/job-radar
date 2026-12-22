@@ -1,0 +1,14 @@
+{{define "content"}}{{with .Data}}
+<table class="grid">
+<thead><tr><th>Started</th><th>Took</th><th>Trigger</th><th>Fetched</th><th>Fresh</th><th>Filtered</th><th>Scored</th><th>Alerted</th><th>Errors</th></tr></thead>
+<tbody>
+{{range .}}
+<tr>
+<td class="num">{{when .StartedAt}}</td><td class="num">{{took .}}</td><td>{{.Trigger}}</td>
+<td class="num">{{.Fetched}}</td><td class="num">{{.Fresh}}</td><td class="num">{{.Filtered}}</td><td class="num">{{.Scored}}</td><td class="num">{{.Alerted}}</td>
+<td>{{range .Errors}}<span class="error-line">{{.}}</span>{{end}}</td>
+</tr>
+{{end}}
+</tbody>
+</table>
+{{else}}<p class="empty">No runs yet.</p>{{end}}{{end}}

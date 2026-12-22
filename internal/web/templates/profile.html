@@ -1,0 +1,20 @@
+{{define "content"}}{{with .Data}}
+<form class="form" method="post" action="/profile">
+{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
+<label>Title <input name="title" value="{{.Value.Title}}" required></label>
+<label>Summary <textarea name="summary" rows="5">{{.Value.Summary}}</textarea></label>
+<label>Skills, one per line <textarea name="skills" rows="6">{{lines .Value.Skills}}</textarea></label>
+<label>Years of experience <input type="number" name="years" min="0" max="60" value="{{.Value.YearsExperience}}" class="num"></label>
+<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Value.Locations}}</textarea></label>
+<label class="check"><input type="checkbox" name="remote_ok"{{if .Value.RemoteOK}} checked{{end}}> Remote is fine</label>
+<fieldset><legend>Minimum salary</legend>
+<label>Amount <input type="number" name="salary_min" min="0" value="{{with .Value.MinSalary}}{{.Min}}{{end}}" class="num"></label>
+<label>Currency <input name="salary_currency" value="{{with .Value.MinSalary}}{{.Currency}}{{end}}" size="4"></label>
+<label>Period <input name="salary_period" value="{{with .Value.MinSalary}}{{.Period}}{{end}}" placeholder="year"></label>
+</fieldset>
+<label>Must have, one per line <textarea name="must_have" rows="3">{{lines .Value.MustHave}}</textarea></label>
+<label>Avoid, one per line <textarea name="avoid" rows="3">{{lines .Value.Avoid}}</textarea></label>
+<label>Avoid companies, one per line <textarea name="avoid_companies" rows="3">{{lines .Value.AvoidCompanies}}</textarea></label>
+<p><button>Save</button></p>
+</form>
+{{end}}{{end}}

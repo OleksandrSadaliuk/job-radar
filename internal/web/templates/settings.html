@@ -1,0 +1,11 @@
+{{define "content"}}{{with .Data}}
+<form class="form" method="post" action="/settings">
+{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
+<label>Run every <input name="interval" value="{{.Value.IntervalText}}" placeholder="6h" required class="num"></label>
+<label>Alert at score <input type="number" name="alert_min_score" min="0" max="100" value="{{.Value.AlertMinScore}}" class="num"></label>
+<label>Max scores per run <input type="number" name="max_per_run" min="0" value="{{.Value.MaxScoresPerRun}}" class="num"></label>
+<label>Max scores per day <input type="number" name="max_per_day" min="0" value="{{.Value.MaxScoresPerDay}}" class="num"></label>
+<label>Model <input name="model" value="{{.Value.Model}}" required></label>
+<p><button>Save</button></p>
+</form>
+{{end}}{{end}}
