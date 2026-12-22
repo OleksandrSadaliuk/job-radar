@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.1
+
+- Fixed: Run now in an empty inbox replaced the whole page with the words "Run in progress" until the run ended.
+- During a run the job lists and the runs page update on their own: jobs appear as they are found and scores fill in one by one.
+
 ## v0.8.0
 
 - New design for every page, for desktop and phone widths, light and dark.
