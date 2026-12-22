@@ -1,6 +1,7 @@
 # Dev board
-Gated up to 0f14116 (2026-12-22)
+Gated up to 8623855 (2026-12-22)
 ## Open
+- K2 L3 internal/desktop/lock.go:44 double launch after a crash can start two instances; use an OS file lock (runs/2026-12-22-p6-desktop.md)
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
 - After P7: review dropped themuse (API 404, docs gone): new endpoint or a replacement source (PLAN.md D12)
 - P2 adzuna and jooble fixtures from docs, live [VERIFY] pending until keys are set; with a key, check adzuna supports ie and make it the default (user wants Ireland, gb fallback)
@@ -10,6 +11,7 @@ Gated up to 0f14116 (2026-12-22)
 - P5 by hand: check keys and look in Edge and Firefox at 1280 and 390 px, and the o key
 - P7: blank-import time/tzdata in cmd/jobradar so America/Los_Angeles loads on Windows without Go (score falls back to fixed UTC-8)
 ## Done
+- 2026-12-22 p6-desktop: K 2 found 1 fixed 1 open, P 1 found 1 fixed, tests 510 pass (runs/2026-12-22-p6-desktop.md)
 - 2026-12-22 backlog-prefiltered: K 1 found 1 fixed, P none, tests 491 pass (runs/2026-12-22-backlog-prefiltered.md)
 - 2026-12-22 p5-web-ui: K 4 found 4 fixed, P 1 found 1 fixed (runs/2026-12-22-p5-web-ui.md)
 - 2026-12-21 p4-pipeline: K 2 found 2 fixed, P 1 found 1 fixed, tests 478 pass (runs/2026-12-21-p4-pipeline.md)
@@ -19,4 +21,3 @@ Gated up to 0f14116 (2026-12-22)
 - 2026-12-17 adopt-master-license: history only, K none, P none (runs/2026-12-17-adopt-master-license.md)
 - 2026-12-17 drop-themuse: docs only, K none, P none (runs/2026-12-17-drop-themuse.md)
 - 2026-12-17 adzuna-default-country: K none, P none, tests 404 pass (runs/2026-12-17-adzuna-default-country.md)
-- 2026-12-17 p2-sources: K 2 found 2 fixed, P 1 found 1 fixed, tests 403 pass (runs/2026-12-17-p2-sources.md)
