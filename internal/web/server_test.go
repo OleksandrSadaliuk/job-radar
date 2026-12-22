@@ -28,13 +28,23 @@ type env struct {
 
 func setup(t *testing.T) *env {
 	t.Helper()
+	e := setupWith(t, false)
+	if err := e.store.SaveProfile(context.Background(), domain.Profile{Title: "Go developer"}); err != nil {
+		t.Fatal(err)
+	}
+	return e
+}
+
+func setupWith(t *testing.T, scoringOff bool) *env {
+	t.Helper()
 	e := &env{t: t, store: fake.NewStore(), runner: &fake.Runner{}}
 	e.srv = New(Deps{
-		Store:   e.store,
-		Runner:  e.runner,
-		Sources: []domain.SourceInfo{{Name: "fake", Attribution: "Jobs by Fake", Homepage: "https://fake.test"}, {Name: "keyed", KeyEnv: []string{"JOBRADAR_TEST_KEY"}}},
-		Version: "test",
-		NextRun: func() time.Time { return time.Date(2026, 12, 22, 18, 30, 0, 0, time.Local) },
+		ScoringOff: scoringOff,
+		Store:      e.store,
+		Runner:     e.runner,
+		Sources:    []domain.SourceInfo{{Name: "fake", Attribution: "Jobs by Fake", Homepage: "https://fake.test"}, {Name: "keyed", KeyEnv: []string{"JOBRADAR_TEST_KEY"}}},
+		Version:    "test",
+		NextRun:    func() time.Time { return time.Date(2026, 12, 22, 18, 30, 0, 0, time.Local) },
 	})
 	e.ts = httptest.NewServer(e.srv.Handler())
 	t.Cleanup(e.ts.Close)

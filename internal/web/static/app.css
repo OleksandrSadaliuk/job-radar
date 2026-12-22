@@ -260,3 +260,6 @@ dialog h2 { margin: 0 0 12px; font-size: 16px; }
   .jobs .acts { grid-column: 2 / 4; }
   .grid { display: block; overflow-x: auto; }
 }
+
+.banner { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--maybe); background: var(--panel); }
+.setup-key { border: 1px solid var(--line); padding: 8px 12px; }

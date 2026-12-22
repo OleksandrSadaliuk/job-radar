@@ -19,12 +19,13 @@ import (
 var files embed.FS
 
 type Deps struct {
-	Store   domain.Store
-	Runner  domain.Runner
-	Sources []domain.SourceInfo
-	Log     *slog.Logger
-	Version string
-	NextRun func() time.Time
+	Store      domain.Store
+	Runner     domain.Runner
+	Sources    []domain.SourceInfo
+	Log        *slog.Logger
+	Version    string
+	NextRun    func() time.Time
+	ScoringOff bool
 }
 
 type Server struct {
@@ -36,11 +37,12 @@ type Server struct {
 }
 
 type page struct {
-	Title   string
-	Nav     string
-	Status  statusView
-	Version string
-	Data    any
+	Title      string
+	Nav        string
+	Status     statusView
+	Version    string
+	ScoringOff bool
+	Data       any
 }
 
 func New(d Deps) *Server {
@@ -67,7 +69,9 @@ func (s *Server) routes() {
 		panic(err)
 	}
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
-	s.mux.HandleFunc("GET /{$}", s.list("Inbox", "/", domain.StateNew, domain.StateSeen))
+	s.mux.HandleFunc("GET /{$}", s.firstRun(s.list("Inbox", "/", domain.StateNew, domain.StateSeen)))
+	s.mux.HandleFunc("GET /setup", s.setup)
+	s.mux.HandleFunc("POST /setup", s.saveSetup)
 	s.mux.HandleFunc("GET /saved", s.list("Saved", "/saved", domain.StateSaved))
 	s.mux.HandleFunc("GET /applied", s.list("Applied", "/applied", domain.StateApplied))
 	s.mux.HandleFunc("GET /filtered", s.list("Filtered", "/filtered", domain.StateFiltered))
@@ -108,6 +112,7 @@ func (s *Server) parse() {
 func (s *Server) render(w http.ResponseWriter, r *http.Request, code int, name string, p page) {
 	p.Status = s.statusView(false)
 	p.Version = s.d.Version
+	p.ScoringOff = s.d.ScoringOff
 	if p.Nav == "" {
 		p.Nav = r.URL.Path
 	}
