@@ -44,3 +44,11 @@ New features. Anything found missing goes to a new phase in PLAN.md, not into P7
 - CR3 approved 2026-12-22 by the user: `internal/source/README.md` moves to `docs/adding-a-source.md`.
 
 ## Log
+- 2026-12-22 prereqs done d7178cb, merged b34224c: CR1 to CR3, setup spec at agent/plan/specs/setup-view.md, tests pass
+- 2026-12-22 T1 done 9526dda: internal/app Build, Start, Close, RunOnce, live scorer, tests pass
+- 2026-12-22 T2 done d00e8ff: cmd/jobradar subcommands, console attach, parse and command tests pass
+- 2026-12-22 T3 done a2de0a2: go-winres icon, version info, manifest; version info read back from the exe; double-click check left to the user
+- 2026-12-22 T4 done d7178cb: setup routing and placeholder view; Stitch design swap deferred to BOARD
+- 2026-12-22 T5 done 8e7f7a1: goreleaser v2.20.6 snapshot built windows zip, linux amd64 and arm64 tar.gz, checksums
+- 2026-12-22 T6 done 270ee65: README, architecture, adding a source, contributing, changelog; README commands run: builds, tests, version, run (57 fetched live, scoring off), import, export, serve, second serve, open when not running
+- 2026-12-22 T7 done 9ddcf38: e2e test, go test -tags e2e ./internal/app/ pass; linux test binaries pass under WSL
