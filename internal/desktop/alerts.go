@@ -29,18 +29,13 @@ func (a Alerts) Notify(_ context.Context, matches []domain.JobView) error {
 		return nil
 	}
 	top := matches[0]
-	for _, m := range matches[1:] {
-		if score(m) > score(top) {
-			top = m
-		}
-	}
 	title := "JobRadar: 1 strong match"
 	if len(matches) > 1 {
 		title = fmt.Sprintf("JobRadar: %d strong matches", len(matches))
 	}
-	body := fmt.Sprintf("%s (%d)", top.Job.Title, score(top))
+	body := fmt.Sprintf("%s (%d)", top.Job.Title, top.Score.Value)
 	if top.Job.Company != "" {
-		body = fmt.Sprintf("%s at %s (%d)", top.Job.Title, top.Job.Company, score(top))
+		body = fmt.Sprintf("%s at %s (%d)", top.Job.Title, top.Job.Company, top.Score.Value)
 	}
 	if len(matches) > 1 {
 		body += fmt.Sprintf("\n+%d more", len(matches)-1)
@@ -49,11 +44,4 @@ func (a Alerts) Notify(_ context.Context, matches []domain.JobView) error {
 		a.Log.Warn("desktop alert failed", "err", err)
 	}
 	return nil
-}
-
-func score(v domain.JobView) int {
-	if v.Score == nil {
-		return 0
-	}
-	return v.Score.Value
 }

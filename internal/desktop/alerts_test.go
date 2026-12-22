@@ -38,11 +38,11 @@ func views(scores ...int) []domain.JobView {
 
 func TestAlertsManyMatches(t *testing.T) {
 	a, got, _ := alertsFor(nil)
-	vs := views(80, 95, 85)
+	vs := views(95, 85, 80)
 	if err := a.Notify(context.Background(), vs); err != nil {
 		t.Fatal(err)
 	}
-	want := sent{"JobRadar: 3 strong matches", vs[1].Job.Title + " at " + vs[1].Job.Company + " (95)\n+2 more"}
+	want := sent{"JobRadar: 3 strong matches", vs[0].Job.Title + " at " + vs[0].Job.Company + " (95)\n+2 more"}
 	if len(*got) != 1 || (*got)[0] != want {
 		t.Errorf("got %+v, want %+v", *got, want)
 	}
