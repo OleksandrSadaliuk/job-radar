@@ -38,7 +38,10 @@ func (a Alerts) Notify(_ context.Context, matches []domain.JobView) error {
 	if len(matches) > 1 {
 		title = fmt.Sprintf("JobRadar: %d strong matches", len(matches))
 	}
-	body := fmt.Sprintf("%s at %s (%d)", top.Job.Title, top.Job.Company, score(top))
+	body := fmt.Sprintf("%s (%d)", top.Job.Title, score(top))
+	if top.Job.Company != "" {
+		body = fmt.Sprintf("%s at %s (%d)", top.Job.Title, top.Job.Company, score(top))
+	}
 	if len(matches) > 1 {
 		body += fmt.Sprintf("\n+%d more", len(matches)-1)
 	}

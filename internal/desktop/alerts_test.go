@@ -59,6 +59,18 @@ func TestAlertsOneMatch(t *testing.T) {
 	}
 }
 
+func TestAlertsNoCompany(t *testing.T) {
+	a, got, _ := alertsFor(nil)
+	vs := views(90)
+	vs[0].Job.Company = ""
+	if err := a.Notify(context.Background(), vs); err != nil {
+		t.Fatal(err)
+	}
+	if want := vs[0].Job.Title + " (90)"; len(*got) != 1 || (*got)[0].body != want {
+		t.Errorf("got %+v, want body %q", *got, want)
+	}
+}
+
 func TestAlertsNoMatches(t *testing.T) {
 	a, got, _ := alertsFor(nil)
 	if err := a.Notify(context.Background(), nil); err != nil || len(*got) != 0 {
