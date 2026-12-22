@@ -9,8 +9,9 @@ import (
 const prefilterVersion = "rules1"
 
 type candidate struct {
-	search domain.Search
-	job    domain.Job
+	search   domain.Search
+	job      domain.Job
+	restored bool
 }
 
 func (r *Runner) storeJobs(ctx context.Context, run *domain.Run, batches []batch) ([]candidate, error) {
@@ -41,7 +42,7 @@ func (r *Runner) backlog(ctx context.Context, fresh []candidate) ([]candidate, e
 		taken[domain.DedupeKey(c.job)] = true
 	}
 	for _, v := range all {
-		if v.Score != nil || v.State != domain.StateNew {
+		if !pending(v) {
 			taken[domain.DedupeKey(v.Job)] = true
 		}
 	}
@@ -50,17 +51,28 @@ func (r *Runner) backlog(ctx context.Context, fresh []candidate) ([]candidate, e
 		key := domain.DedupeKey(v.Job)
 		if !taken[key] {
 			taken[key] = true
-			out = append(out, candidate{job: v.Job})
+			out = append(out, candidate{job: v.Job, restored: restored(v)})
 		}
 	}
 	return out, nil
+}
+
+func pending(v domain.JobView) bool {
+	if restored(v) {
+		return v.State == domain.StateNew || v.State == domain.StateSeen
+	}
+	return v.Score == nil && v.State == domain.StateNew
+}
+
+func restored(v domain.JobView) bool {
+	return v.Score != nil && v.Score.Key.Model == domain.PrefilterModel
 }
 
 func (r *Runner) filter(ctx context.Context, run *domain.Run, p domain.Profile, cands []candidate) ([]domain.Job, error) {
 	var kept []domain.Job
 	for _, c := range cands {
 		ok, reason := r.d.Filter.Keep(p, c.search, c.job)
-		if ok {
+		if ok || c.restored {
 			kept = append(kept, c.job)
 			continue
 		}
