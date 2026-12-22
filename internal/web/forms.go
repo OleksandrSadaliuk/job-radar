@@ -19,7 +19,7 @@ type formView[T any] struct {
 	Err     string
 }
 
-func saved(r *http.Request) bool { return r.URL.Query().Get("saved") != "" }
+func saved(r *http.Request, what string) bool { return r.URL.Query().Get("saved") == what }
 
 func splitLines(s string) []string {
 	var out []string
@@ -173,7 +173,7 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	s.render(w, r, http.StatusOK, "profile", page{Title: "Profile", Data: formView[domain.Profile]{Value: p, Saved: saved(r)}})
+	s.render(w, r, http.StatusOK, "profile", page{Title: "Profile", Data: formView[domain.Profile]{Value: p, Saved: saved(r, "1")}})
 }
 
 func (s *Server) saveProfile(w http.ResponseWriter, r *http.Request) {
@@ -222,8 +222,9 @@ type settingsForm struct {
 
 type settingsView struct {
 	formView[settingsForm]
-	Keys   []keyGroup
-	KeyErr string
+	Keys      []keyGroup
+	KeysSaved bool
+	KeyErr    string
 }
 
 func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, code int, v settingsView) {
@@ -241,7 +242,7 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	s.renderSettings(w, r, http.StatusOK, settingsView{formView: formView[settingsForm]{Value: newSettingsForm(st), Saved: saved(r)}})
+	s.renderSettings(w, r, http.StatusOK, settingsView{formView: formView[settingsForm]{Value: newSettingsForm(st), Saved: saved(r, "1")}, KeysSaved: saved(r, "keys")})
 }
 
 func intervalText(d time.Duration) string {

@@ -80,7 +80,7 @@ func (s *Server) storeKeys(r *http.Request) error {
 func (s *Server) saveKeys(w http.ResponseWriter, r *http.Request) {
 	err := s.storeKeys(r)
 	if err == nil {
-		http.Redirect(w, r, "/settings?saved=1", http.StatusSeeOther)
+		http.Redirect(w, r, "/settings?saved=keys", http.StatusSeeOther)
 		return
 	}
 	st, serr := s.d.Store.GetSettings(r.Context())

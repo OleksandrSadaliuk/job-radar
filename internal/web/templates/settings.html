@@ -1,7 +1,6 @@
 {{define "content"}}
 <div class="head"><div><h1>Settings</h1><p class="lead">Look, schedule, scoring limits and keys.</p></div>{{template "tiles-a"}}</div>
 <div class="stack">
-{{if .Data.Saved}}<p class="saved" role="status">Saved.</p>{{end}}
 <form class="form look" method="post" action="/look" hx-boost="false">
 <div class="block"><h2>Look</h2>
 <fieldset class="options"><legend>Colour mix</legend>
@@ -14,7 +13,8 @@
 </div>
 </form>
 {{with .Data}}
-<form class="form" method="post" action="/settings">
+<form class="form" id="run" method="post" action="/settings" hx-swap="innerHTML show:#run:top">
+{{if .Saved}}<p class="saved" role="status">Saved.</p>{{end}}
 {{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
 <fieldset class="block"><h2>Schedule and alerts</h2>
 <div class="field"><label for="interval">Run every</label><input id="interval" name="interval" value="{{.Value.IntervalText}}" list="intervals" placeholder="6h" required class="num"><span class="hint">From 15m to 168h.</span></div>
@@ -30,7 +30,8 @@
 </fieldset>
 <div class="save"><button class="primary">Save settings</button></div>
 </form>
-<form class="form" id="keys" method="post" action="/keys">
+<form class="form" id="keys" method="post" action="/keys" hx-swap="innerHTML show:#keys:top">
+{{if .KeysSaved}}<p class="saved" role="status">Keys saved. They are in use now.</p>{{end}}
 {{with .KeyErr}}<p class="error" role="alert">{{.}}</p>{{end}}
 <fieldset class="block"><h2>API keys</h2>
 {{template "keys" .Keys}}

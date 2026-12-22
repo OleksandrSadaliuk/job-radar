@@ -90,6 +90,7 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /settings", s.settings)
 	s.mux.HandleFunc("POST /settings", s.saveSettings)
 	s.mux.HandleFunc("POST /keys", s.saveKeys)
+	s.mux.Handle("GET /keys", http.RedirectHandler("/settings#keys", http.StatusSeeOther))
 	s.mux.HandleFunc("POST /look", s.saveLook)
 	s.mux.HandleFunc("GET /runs", s.runs)
 	s.mux.HandleFunc("GET /sources", s.sources)

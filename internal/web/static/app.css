@@ -13,7 +13,6 @@
   --danger: light-dark(#b8183a, #ff9aa8);
   --burst: polygon(50.0% 0.0%, 60.6% 10.4%, 75.0% 6.7%, 79.0% 21.0%, 93.3% 25.0%, 89.6% 39.4%, 100.0% 50.0%, 89.6% 60.6%, 93.3% 75.0%, 79.0% 79.0%, 75.0% 93.3%, 60.6% 89.6%, 50.0% 100.0%, 39.4% 89.6%, 25.0% 93.3%, 21.0% 79.0%, 6.7% 75.0%, 10.4% 60.6%, 0.0% 50.0%, 10.4% 39.4%, 6.7% 25.0%, 21.0% 21.0%, 25.0% 6.7%, 39.4% 10.4%);
   --petal: inset(0 round 50% 50% 50% 0);
-  --half: ellipse(50% 88% at 50% 94%);
   --tri: polygon(50% 5%, 100% 95%, 0 95%);
   --dia: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
@@ -232,6 +231,7 @@ body:has(.live) .scope::before { animation: sweep 3s linear infinite; }
 .inbox { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 36px; align-items: start; }
 .inbox.wide { grid-template-columns: minmax(0, 1fr); }
 .from { white-space: nowrap; }
+.row-link, .meta, .lead { overflow-wrap: anywhere; }
 .inbox > aside { position: sticky; top: 32px; display: grid; gap: 12px; }
 .filters { display: flex; gap: 8px; margin-bottom: 12px; }
 .filters #q { flex: 1 1 140px; }

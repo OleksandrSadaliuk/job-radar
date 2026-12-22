@@ -21,15 +21,19 @@ func TestSaveKeys(t *testing.T) {
 
 	const secret = "not-a-real-key_1"
 	res := e.post("/keys", url.Values{geminiKeyEnv: {"  " + secret + "\n"}, "ADZUNA_APP_ID": {""}, "PATH": {"evil"}})
-	if res.StatusCode != http.StatusSeeOther || res.Header.Get("Location") != "/settings?saved=1" {
+	if res.StatusCode != http.StatusSeeOther || res.Header.Get("Location") != "/settings?saved=keys" {
 		t.Fatalf("save: %d %q", res.StatusCode, res.Header.Get("Location"))
 	}
 	if !maps.Equal(e.saved, map[string]string{geminiKeyEnv: secret}) {
 		t.Fatalf("saved names %d, want only the trimmed Gemini key", len(e.saved))
 	}
-	_, body := e.get("/settings?saved=1")
+	_, body := e.get("/settings?saved=keys")
 	if strings.Contains(body, secret) || strings.Contains(body, `class="banner"`) || !strings.Contains(body, "Key set") || !strings.Contains(body, `class="saved"`) {
 		t.Error("the page must show the key as set, drop the banner and never echo the key")
+	}
+
+	if res := e.do(http.MethodGet, "/keys", nil, nil); res.Header.Get("Location") != "/settings#keys" {
+		t.Errorf("refresh after an error: %d", res.StatusCode)
 	}
 
 	e.saved = nil
