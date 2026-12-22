@@ -8,13 +8,19 @@ import (
 	"golang.org/x/sys/windows/registry"
 )
 
-func TestAutostartWindows(t *testing.T) {
+func tempAutostart(t *testing.T) Autostart {
+	t.Helper()
 	const parent = `Software\JobRadarTest`
-	a := Autostart{Key: fmt.Sprintf(`%s\run-%d`, parent, os.Getpid())}
+	a := Autostart{Key: fmt.Sprintf(`%s\%s-%d`, parent, t.Name(), os.Getpid())}
 	t.Cleanup(func() {
 		_ = registry.DeleteKey(registry.CURRENT_USER, a.Key)
 		_ = registry.DeleteKey(registry.CURRENT_USER, parent)
 	})
+	return a
+}
+
+func TestAutostartWindows(t *testing.T) {
+	a := tempAutostart(t)
 	exe := `C:\Program Files\JobRadar\jobradar.exe`
 	if a.Enabled() {
 		t.Fatal("enabled before Enable")

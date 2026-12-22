@@ -7,8 +7,12 @@ import (
 	"testing"
 )
 
+func tempAutostart(t *testing.T) Autostart {
+	return Autostart{Dir: filepath.Join(t.TempDir(), "autostart")}
+}
+
 func TestAutostartLinux(t *testing.T) {
-	a := Autostart{Dir: filepath.Join(t.TempDir(), "autostart")}
+	a := tempAutostart(t)
 	if a.Enabled() {
 		t.Fatal("enabled before Enable")
 	}
