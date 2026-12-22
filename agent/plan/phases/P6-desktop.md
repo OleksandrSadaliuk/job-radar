@@ -1,6 +1,6 @@
 # P6 Desktop
 
-Status: todo
+Status: in progress 2026-12-22
 Depends on: P0. Owns: `internal/desktop/**`.
 Suggested agent: Sonnet, effort medium.
 
