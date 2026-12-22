@@ -1,6 +1,17 @@
-{{define "content"}}{{with .Data}}
+{{define "content"}}
+<div class="head"><div><h1>Runs</h1>{{with .Data}}{{with index . 0}}<p class="lead">Latest run: {{when .StartedAt}}, {{if .FinishedAt.IsZero}}still running{{else}}took {{took .}}{{end}}, trigger: {{.Trigger}}.</p>{{end}}{{end}}</div>{{template "tiles-a"}}</div>
+{{with .Data}}
+{{with index . 0}}<dl class="funnel">
+<div><dt>Fetched</dt><dd>{{.Fetched}}</dd></div>
+<div><dt>New</dt><dd>{{.Fresh}}</dd></div>
+<div><dt>Filtered out</dt><dd>{{.Filtered}}</dd></div>
+<div><dt>Scored</dt><dd>{{.Scored}}</dd></div>
+<div><dt>Alerts</dt><dd>{{.Alerted}}</dd></div>
+</dl>{{end}}
+<section class="block"><h2>All runs</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="All runs">
 <table class="grid">
-<thead><tr><th>Started</th><th>Took</th><th>Trigger</th><th>Fetched</th><th>Fresh</th><th>Filtered</th><th>Scored</th><th>Alerted</th><th>Errors</th></tr></thead>
+<thead><tr><th>Started</th><th>Took</th><th>Trigger</th><th>Fetched</th><th>New</th><th>Filtered</th><th>Scored</th><th>Alerts</th><th>Errors</th></tr></thead>
 <tbody>
 {{range .}}
 <tr>
@@ -11,4 +22,6 @@
 {{end}}
 </tbody>
 </table>
-{{else}}<p class="empty">No runs yet.</p>{{end}}{{end}}
+</div>
+</section>
+{{else}}<div class="empty"><h2>No runs yet</h2><p>Press Run now to start the first one.</p></div>{{end}}{{end}}

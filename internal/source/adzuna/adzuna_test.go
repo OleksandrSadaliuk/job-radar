@@ -284,27 +284,6 @@ func TestKeysNeverInErrors(t *testing.T) {
 	}
 }
 
-func TestFactoryNeedsBothKeys(t *testing.T) {
-	cases := []struct{ id, key string }{{"", ""}, {"x", ""}, {"", "y"}}
-	for _, c := range cases {
-		t.Setenv(envAppID, c.id)
-		t.Setenv(envAppKey, c.key)
-		src, err := fromEnv(sourcetest.Client(t))
-		if !errors.Is(err, domain.ErrMissingKey) || src != nil {
-			t.Errorf("id=%q key=%q: src = %v, err = %v", c.id, c.key, src, err)
-		}
-		if msg := err.Error(); !strings.Contains(msg, envAppID) || !strings.Contains(msg, envAppKey) {
-			t.Errorf("message lacks env names: %q", msg)
-		}
-	}
-	t.Setenv(envAppID, "x")
-	t.Setenv(envAppKey, "y")
-	src, err := fromEnv(sourcetest.Client(t))
-	if err != nil || src == nil {
-		t.Errorf("src = %v, err = %v", src, err)
-	}
-}
-
 func TestInfo(t *testing.T) {
 	info := New(sourcetest.Client(t), "", "a", "b").Info()
 	if info.Name != Name || info.MinInterval != 2*time.Hour || info.Attribution == "" || info.Homepage == "" {

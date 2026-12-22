@@ -7,7 +7,7 @@ JobRadar is one Go binary built as ports and adapters. `internal/domain` holds t
 - `cmd/jobradar`: flags and subcommands, the blank imports that register the sources, Windows resources and console attach.
 - `internal/app`: the composition root. `Build` takes the single-instance lock, opens SQLite, builds sources, scorer, notifier, pipeline, scheduler and web server, and publishes the login URL into the lock file. `RunOnce` and `OpenStore` serve the CLI.
 - `internal/domain`: types and ports. `domain/fake` has in-memory fakes, `domain/storetest` the contract tests every Store must pass.
-- `internal/config`: data dir, env secrets, the rotating log file.
+- `internal/config`: data dir, env secrets (read, and saved as user environment variables), the rotating log file.
 - `internal/store/sqlite`: storage on modernc SQLite (no cgo), migrations, YAML export and import.
 - `internal/source`: the registry, shared helpers, `httpx` (retries, host-only errors) and one folder per platform.
 - `internal/score/prefilter`: rule-based filter before any paid call. `internal/score/gemini`: the Gemini scorer with pacing and quota handling.
@@ -24,7 +24,7 @@ JobRadar is one Go binary built as ports and adapters. `internal/domain` holds t
 5. Scores at or above the alert threshold become desktop alerts.
 6. The run and its errors are stored and shown on the runs page.
 
-A missing Gemini key disables scoring: the run records one error, jobs are still stored, and the UI shows a banner.
+A missing Gemini key disables scoring: the run records one error, jobs are still stored, and the UI shows a banner. Saving a key in the UI rebuilds the scorer and the source list in place.
 
 ## Startup
 

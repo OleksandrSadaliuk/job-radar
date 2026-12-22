@@ -14,9 +14,12 @@ import (
 
 type formView[T any] struct {
 	Value   T
-	Sources []string
+	Sources []sourceRow
+	Saved   bool
 	Err     string
 }
+
+func saved(r *http.Request, what string) bool { return r.URL.Query().Get("saved") == what }
 
 func splitLines(s string) []string {
 	var out []string
@@ -82,13 +85,13 @@ func (s *Server) searchForm(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	s.render(w, r, http.StatusOK, "search", page{Title: "Search", Nav: "/searches", Data: formView[domain.Search]{Value: sr, Sources: s.sourceNames()}})
+	s.render(w, r, http.StatusOK, "search", page{Title: "Search", Nav: "/searches", Data: formView[domain.Search]{Value: sr, Sources: s.sourceRows()}})
 }
 
 func (s *Server) saveSearch(w http.ResponseWriter, r *http.Request) {
 	sr, err := s.parseSearch(r)
 	if err != nil {
-		s.render(w, r, http.StatusBadRequest, "search", page{Title: "Search", Nav: "/searches", Data: formView[domain.Search]{Value: sr, Sources: s.sourceNames(), Err: err.Error()}})
+		s.render(w, r, http.StatusBadRequest, "search", page{Title: "Search", Nav: "/searches", Data: formView[domain.Search]{Value: sr, Sources: s.sourceRows(), Err: err.Error()}})
 		return
 	}
 	if _, err := s.d.Store.SaveSearch(r.Context(), sr); err != nil {
@@ -170,7 +173,7 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	s.render(w, r, http.StatusOK, "profile", page{Title: "Profile", Data: formView[domain.Profile]{Value: p}})
+	s.render(w, r, http.StatusOK, "profile", page{Title: "Profile", Data: formView[domain.Profile]{Value: p, Saved: saved(r, "1")}})
 }
 
 func (s *Server) saveProfile(w http.ResponseWriter, r *http.Request) {
@@ -183,7 +186,7 @@ func (s *Server) saveProfile(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	http.Redirect(w, r, "/profile", http.StatusSeeOther)
+	http.Redirect(w, r, "/profile?saved=1", http.StatusSeeOther)
 }
 
 func parseProfile(r *http.Request) (domain.Profile, error) {
@@ -217,13 +220,29 @@ type settingsForm struct {
 	IntervalText string
 }
 
+type settingsView struct {
+	formView[settingsForm]
+	Keys      []keyGroup
+	KeysSaved bool
+	KeyErr    string
+}
+
+func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, code int, v settingsView) {
+	v.Keys = s.keys()
+	s.render(w, r, code, "settings", page{Title: "Settings", Nav: "/settings", Data: v})
+}
+
+func newSettingsForm(st domain.Settings) settingsForm {
+	return settingsForm{Settings: st, IntervalText: intervalText(st.Interval)}
+}
+
 func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 	st, err := s.d.Store.GetSettings(r.Context())
 	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	s.render(w, r, http.StatusOK, "settings", page{Title: "Settings", Data: formView[settingsForm]{Value: settingsForm{Settings: st, IntervalText: intervalText(st.Interval)}}})
+	s.renderSettings(w, r, http.StatusOK, settingsView{formView: formView[settingsForm]{Value: newSettingsForm(st), Saved: saved(r, "1")}, KeysSaved: saved(r, "keys")})
 }
 
 func intervalText(d time.Duration) string {
@@ -240,14 +259,14 @@ func intervalText(d time.Duration) string {
 func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 	f, err := parseSettings(r)
 	if err != nil {
-		s.render(w, r, http.StatusBadRequest, "settings", page{Title: "Settings", Data: formView[settingsForm]{Value: f, Err: err.Error()}})
+		s.renderSettings(w, r, http.StatusBadRequest, settingsView{formView: formView[settingsForm]{Value: f, Err: err.Error()}})
 		return
 	}
 	if err := s.d.Store.SaveSettings(r.Context(), f.Settings); err != nil {
 		s.fail(w, err)
 		return
 	}
-	http.Redirect(w, r, "/settings", http.StatusSeeOther)
+	http.Redirect(w, r, "/settings?saved=1", http.StatusSeeOther)
 }
 
 func parseSettings(r *http.Request) (settingsForm, error) {

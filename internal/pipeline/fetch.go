@@ -63,7 +63,7 @@ func (r *Runner) fetch(ctx context.Context, run *domain.Run, searches []domain.S
 
 func (r *Runner) plan(ctx context.Context, run *domain.Run, searches []domain.Search) []call {
 	byName := map[string]domain.Source{}
-	for _, s := range r.d.Sources {
+	for _, s := range *r.sources.Load() {
 		byName[s.Info().Name] = s
 	}
 	all := make([]string, 0, len(byName))

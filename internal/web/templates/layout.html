@@ -1,5 +1,5 @@
 {{define "layout"}}<!doctype html>
-<html lang="en">
+<html lang="en" data-palette="{{.Look.Palette}}" data-theme="{{.Look.Theme}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,23 +8,25 @@
 <link rel="stylesheet" href="/static/app.css">
 <script src="/static/htmx.min.js" defer></script>
 <script src="/static/keys.js" defer></script>
+<script src="/static/ui.js" defer></script>
 </head>
 <body hx-boost="true">
-<header class="top">
-<a class="brand" href="/">JobRadar</a>
-<nav>
+{{template "symbols"}}
+<header class="top" data-page="{{.Nav}}">
+<a class="brand" href="/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--sky)"/><circle cx="17" cy="17" r="11" fill="var(--sun)"/><circle cx="17" cy="17" r="5" fill="var(--hot)"/><path d="M17 17 17 0A17 17 0 0 1 34 17Z" fill="var(--fill)"/></svg>JobRadar</a>
+{{template "status" .Status}}
+<nav aria-label="Main">
 {{range $p := navItems}}<a href="{{index $p 0}}"{{if eq $.Nav (index $p 0)}} aria-current="page"{{end}}>{{index $p 1}}</a>{{end}}
 </nav>
-{{template "status" .Status}}
-<button type="button" class="help-btn" data-help aria-label="Keyboard shortcuts">?</button>
+<button type="button" class="help-btn quiet" data-help aria-label="Keyboard shortcuts">? <span>Shortcuts</span></button>
 </header>
-{{if .ScoringOff}}<p class="banner" role="status">Scoring is off: GEMINI_API_KEY is not set. Jobs are collected but not scored. Get a key at <a href="{{keyURL}}" target="_blank" rel="noopener">{{keyURL}}</a>, set it and restart JobRadar.</p>{{end}}
-<main>
+{{if .ScoringOff}}<p class="banner" role="status">Scoring is off: GEMINI_API_KEY is not set. Jobs are collected but not scored. <a href="/settings#keys">Add a Gemini key</a></p>{{end}}
+<main data-page="{{.Nav}}">
 {{template "content" .}}
 </main>
 <footer>JobRadar {{.Version}}</footer>
-<dialog id="help">
-<h2>Keys</h2>
+<dialog id="help" aria-labelledby="help-title">
+<h2 id="help-title">Keyboard shortcuts</h2>
 <dl class="keys">
 <dt>j / k</dt><dd>next / previous job</dd>
 <dt>Enter</dt><dd>open job</dd>

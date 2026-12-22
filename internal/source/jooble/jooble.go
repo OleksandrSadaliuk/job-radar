@@ -2,7 +2,6 @@ package jooble
 
 import (
 	"context"
-	"fmt"
 	"net/url"
 	"strconv"
 	"strings"
@@ -46,10 +45,7 @@ func init() {
 }
 
 func fromEnv(c *httpx.Client) (domain.Source, error) {
-	key, ok := config.Secret(envKey)
-	if !ok {
-		return nil, fmt.Errorf("%w: set %s", domain.ErrMissingKey, envKey)
-	}
+	key, _ := config.Secret(envKey)
 	return New(c, defaultBase, key), nil
 }
 

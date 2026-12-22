@@ -9,13 +9,12 @@ import (
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 )
 
-const geminiKeyURL = "https://aistudio.google.com/apikey"
-
 type setupView struct {
 	Profile   domain.Profile
 	Search    domain.Search
 	ScoringOn bool
-	KeyURL    string
+	Keys      []keyGroup
+	Sources   []sourceRow
 	Err       string
 }
 
@@ -43,18 +42,30 @@ func (s *Server) empty(ctx context.Context) (bool, error) {
 	return len(searches) == 0, err
 }
 
-func (s *Server) setup(w http.ResponseWriter, r *http.Request) {
-	p, err := s.d.Store.GetProfile(r.Context())
+func (s *Server) current(ctx context.Context) (domain.Profile, domain.Search, error) {
+	p, err := s.d.Store.GetProfile(ctx)
 	if err != nil && !errors.Is(err, domain.ErrNotFound) {
+		return p, domain.Search{}, err
+	}
+	searches, err := s.d.Store.ListSearches(ctx)
+	if err != nil || len(searches) == 0 {
+		return p, domain.Search{Enabled: true}, err
+	}
+	return p, searches[0], nil
+}
+
+func (s *Server) setup(w http.ResponseWriter, r *http.Request) {
+	p, sr, err := s.current(r.Context())
+	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	s.renderSetup(w, r, http.StatusOK, setupView{Profile: p})
+	s.renderSetup(w, r, http.StatusOK, setupView{Profile: p, Search: sr})
 }
 
 func (s *Server) saveSetup(w http.ResponseWriter, r *http.Request) {
-	p, err := s.d.Store.GetProfile(r.Context())
-	if err != nil && !errors.Is(err, domain.ErrNotFound) {
+	p, sr, err := s.current(r.Context())
+	if err != nil {
 		s.fail(w, err)
 		return
 	}
@@ -62,14 +73,12 @@ func (s *Server) saveSetup(w http.ResponseWriter, r *http.Request) {
 	p.Skills = splitLines(r.FormValue("skills"))
 	p.Locations = splitLines(r.FormValue("locations"))
 	p.RemoteOK = r.FormValue("remote_ok") != ""
-	sr := domain.Search{
-		Name:       strings.TrimSpace(r.FormValue("name")),
-		Keywords:   splitLines(r.FormValue("keywords")),
-		Locations:  splitLines(r.FormValue("search_locations")),
-		RemoteOnly: r.FormValue("remote_only") != "",
-		Enabled:    true,
-	}
-	var errs []error
+	sr.Name = strings.TrimSpace(r.FormValue("name"))
+	sr.Keywords = splitLines(r.FormValue("keywords"))
+	sr.Locations = splitLines(r.FormValue("search_locations"))
+	sr.RemoteOnly = r.FormValue("remote_only") != ""
+	_, err = s.storeKeys(r)
+	errs := []error{err}
 	if p.Title == "" {
 		errs = append(errs, errors.New("job title is required"))
 	}
@@ -91,11 +100,13 @@ func (s *Server) saveSetup(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
+	s.startRun(r.Context())
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 func (s *Server) renderSetup(w http.ResponseWriter, r *http.Request, code int, v setupView) {
-	v.ScoringOn = !s.d.ScoringOff
-	v.KeyURL = geminiKeyURL
+	v.ScoringOn = !s.d.ScoringOff()
+	v.Keys = s.keys()
+	v.Sources = s.sourceRows()
 	s.render(w, r, code, "setup", page{Title: "Setup", Data: v})
 }

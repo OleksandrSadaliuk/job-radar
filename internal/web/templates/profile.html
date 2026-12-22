@@ -1,20 +1,28 @@
 {{define "content"}}{{with .Data}}
+<div class="head"><div><h1>Profile</h1><p class="lead">Every job is scored against this. The more precise it is, the better the scores.</p></div>{{template "tiles-b"}}</div>
 <form class="form" method="post" action="/profile">
+{{if .Saved}}<p class="saved" role="status">Saved.</p>{{end}}
 {{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
-<label>Title <input name="title" value="{{.Value.Title}}" required></label>
-<label>Summary <textarea name="summary" rows="5">{{.Value.Summary}}</textarea></label>
-<label>Skills, one per line <textarea name="skills" rows="6">{{lines .Value.Skills}}</textarea></label>
-<label>Years of experience <input type="number" name="years" min="0" max="60" value="{{.Value.YearsExperience}}" class="num"></label>
-<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Value.Locations}}</textarea></label>
-<label class="check"><input type="checkbox" name="remote_ok"{{if .Value.RemoteOK}} checked{{end}}> Remote is fine</label>
-<fieldset><legend>Minimum salary</legend>
-<label>Amount <input type="number" name="salary_min" min="0" value="{{with .Value.MinSalary}}{{.Min}}{{end}}" class="num"></label>
-<label>Currency <input name="salary_currency" value="{{with .Value.MinSalary}}{{.Currency}}{{end}}" size="4"></label>
-<label>Period <input name="salary_period" value="{{with .Value.MinSalary}}{{.Period}}{{end}}" placeholder="year"></label>
+<fieldset class="block"><h2>You</h2>
+<div class="field"><label for="title">Job title you want</label><input id="title" name="title" value="{{.Value.Title}}" required></div>
+<div class="field"><label for="summary">Summary</label><textarea id="summary" name="summary" rows="5">{{.Value.Summary}}</textarea></div>
+<div class="field"><label for="skills">Skills</label><textarea id="skills" name="skills" rows="6" data-tags="list" placeholder="Type a skill, press Enter">{{lines .Value.Skills}}</textarea></div>
+<div class="field"><label for="years">Years of experience</label><input id="years" type="number" name="years" min="0" max="60" value="{{.Value.YearsExperience}}" class="num"></div>
 </fieldset>
-<label>Must have, one per line <textarea name="must_have" rows="3">{{lines .Value.MustHave}}</textarea></label>
-<label>Avoid, one per line <textarea name="avoid" rows="3">{{lines .Value.Avoid}}</textarea></label>
-<label>Avoid companies, one per line <textarea name="avoid_companies" rows="3">{{lines .Value.AvoidCompanies}}</textarea></label>
-<p><button>Save</button></p>
+<fieldset class="block"><h2>Where and how much</h2>
+<div class="field"><label for="locations">Locations</label><textarea id="locations" name="locations" rows="2" data-tags placeholder="City or country">{{lines .Value.Locations}}</textarea></div>
+<label class="check"><input type="checkbox" name="remote_ok"{{if .Value.RemoteOK}} checked{{end}}> Remote is fine</label>
+<div class="pair">
+<div class="field"><label for="salary_min">Minimum salary</label><input id="salary_min" type="number" name="salary_min" min="0" value="{{with .Value.MinSalary}}{{.Min}}{{end}}" class="num"></div>
+<div class="field"><label for="salary_currency">Currency</label><input id="salary_currency" name="salary_currency" value="{{with .Value.MinSalary}}{{.Currency}}{{end}}" placeholder="EUR"></div>
+<div class="field"><label for="salary_period">Per</label><input id="salary_period" name="salary_period" value="{{with .Value.MinSalary}}{{.Period}}{{end}}" placeholder="year"></div>
+</div>
+</fieldset>
+<fieldset class="block"><h2>Deal breakers</h2>
+<div class="field"><label for="must_have">Must have</label><textarea id="must_have" name="must_have" rows="3" data-tags placeholder="Type a word, press Enter">{{lines .Value.MustHave}}</textarea></div>
+<div class="field"><label for="avoid">Avoid</label><textarea id="avoid" name="avoid" rows="3" data-tags placeholder="Type a word, press Enter">{{lines .Value.Avoid}}</textarea></div>
+<div class="field"><label for="avoid_companies">Avoid companies</label><textarea id="avoid_companies" name="avoid_companies" rows="3" data-tags placeholder="Company name">{{lines .Value.AvoidCompanies}}</textarea></div>
+</fieldset>
+<div class="save"><button class="primary">Save profile</button></div>
 </form>
 {{end}}{{end}}
