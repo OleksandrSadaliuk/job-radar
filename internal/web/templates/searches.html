@@ -1,0 +1,20 @@
+{{define "content"}}
+<p><a class="button" href="/searches/new">New search</a></p>
+{{with .Data}}
+<table class="grid">
+<thead><tr><th>Name</th><th>Keywords</th><th>Locations</th><th>Sources</th><th>On</th><th></th></tr></thead>
+<tbody>
+{{range .}}
+<tr>
+<td><a href="/searches/{{.ID}}">{{.Name}}</a></td>
+<td>{{range $i, $k := .Keywords}}{{if $i}}, {{end}}{{$k}}{{end}}</td>
+<td>{{range $i, $k := .Locations}}{{if $i}}, {{end}}{{$k}}{{end}}{{if .RemoteOnly}} remote only{{end}}</td>
+<td>{{if .Sources}}{{range $i, $k := .Sources}}{{if $i}}, {{end}}{{$k}}{{end}}{{else}}all{{end}}</td>
+<td><form method="post" action="/searches/{{.ID}}/toggle"><button aria-label="Toggle {{.Name}}">{{if .Enabled}}on{{else}}off{{end}}</button></form></td>
+<td><form method="post" action="/searches/{{.ID}}/delete"><button class="danger">delete</button></form></td>
+</tr>
+{{end}}
+</tbody>
+</table>
+{{else}}<p class="empty">No searches yet.</p>{{end}}
+{{end}}
