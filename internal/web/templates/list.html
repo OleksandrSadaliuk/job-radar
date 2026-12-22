@@ -1,0 +1,31 @@
+{{define "content"}}{{with .Data}}
+<form class="filters" method="get" action="{{.Path}}">
+<input id="q" type="search" name="q" value="{{.Q}}" placeholder="filter  /" aria-label="Text filter">
+<label>min <input type="number" name="min" min="0" max="100" value="{{if .Min}}{{.Min}}{{end}}" class="num"></label>
+<select name="source" aria-label="Source"><option value="">all sources</option>{{$src := .Source}}{{range .Sources}}<option{{if eq . $src}} selected{{end}}>{{.}}</option>{{end}}</select>
+{{if .States}}<select name="state" aria-label="State"><option value="">new and seen</option>{{$st := .State}}{{range .States}}<option{{if eq (print .) $st}} selected{{end}}>{{.}}</option>{{end}}</select>{{end}}
+<button>Filter</button>
+</form>
+{{if .Jobs}}
+<table class="jobs">
+<tbody>
+{{$here := .Here}}{{$filtered := .Filtered}}
+{{range .Jobs}}
+<tr data-id="{{.Job.ID}}" data-url="{{.Job.URL}}" data-state="{{.State}}" class="state-{{.State}}">
+<td class="score"><span class="badge {{badge .Score}}">{{if not .Score}}-{{else if filtered .Score}}F{{else}}{{.Score.Value}}{{end}}</span></td>
+<td class="what"><a class="row-link" href="/jobs/{{.Job.ID}}">{{.Job.Title}}</a>
+<span class="meta">{{.Job.Company}}{{with .Job.Location}} · {{.}}{{end}}{{if ne .Job.Remote "unknown"}} · {{.Job.Remote}}{{end}}</span>
+{{if $filtered}}{{with .Score}}{{range .Reasons}}<span class="reason">{{.}}</span>{{end}}{{end}}{{end}}</td>
+<td class="src">{{.Job.Source}}</td>
+<td class="age num">{{age .Job.PostedAt}}</td>
+<td class="acts">
+<form method="post" action="/jobs/{{.Job.ID}}/state"><input type="hidden" name="back" value="{{$here}}">
+{{if $filtered}}<button name="state" value="new">to inbox</button>{{else}}<button name="state" value="saved" title="save (s)">save</button><button name="state" value="applied" title="applied (a)">applied</button><button name="state" value="hidden" title="hide (h)">hide</button>{{end}}
+</form></td>
+</tr>
+{{end}}
+</tbody>
+</table>
+<nav class="pager">{{with .Prev}}<a href="{{.}}">prev</a>{{end}}{{with .Next}}<a href="{{.}}">next</a>{{end}}</nav>
+{{else}}<p class="empty">Nothing here.</p>{{end}}
+{{end}}{{end}}

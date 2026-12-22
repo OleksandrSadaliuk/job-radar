@@ -1,0 +1,40 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"400","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<title>{{.Title}} · JobRadar</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/keys.js" defer></script>
+</head>
+<body hx-boost="true">
+<header class="top">
+<a class="brand" href="/">JobRadar</a>
+<nav>
+{{range $p := navItems}}<a href="{{index $p 0}}"{{if eq $.Nav (index $p 0)}} aria-current="page"{{end}}>{{index $p 1}}</a>{{end}}
+</nav>
+{{template "status" .Status}}
+<button type="button" class="help-btn" data-help aria-label="Keyboard shortcuts">?</button>
+</header>
+<main>
+{{template "content" .}}
+</main>
+<footer>JobRadar {{.Version}}</footer>
+<dialog id="help">
+<h2>Keys</h2>
+<dl class="keys">
+<dt>j / k</dt><dd>next / previous job</dd>
+<dt>Enter</dt><dd>open job</dd>
+<dt>o</dt><dd>open original posting</dd>
+<dt>s / a / h</dt><dd>save / applied / hide</dd>
+<dt>u</dt><dd>undo last state change</dd>
+<dt>r</dt><dd>run now</dd>
+<dt>/</dt><dd>focus filter</dd>
+<dt>?</dt><dd>this help</dd>
+</dl>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>{{end}}

@@ -1,6 +1,6 @@
 # P5 Web UI
 
-Status: todo
+Status: done 2026-12-22 ff883d9
 Depends on: P0. Owns: `internal/web/**`.
 Suggested agent: Sonnet, effort medium. Use the gate's Ponytail pass hard on this phase: UI code bloats fastest.
 
@@ -43,3 +43,11 @@ Opening the browser, tray, notifications, choosing the port, any SPA framework o
 None.
 
 ## Log
+- 2026-12-22 T1 done ff883d9: server, routes, embed.FS, htmx 2.0.11 verified as npm latest 2.x, static test pass
+- 2026-12-22 T2 done ff883d9: host check from LocalAddr, token cookie, CrossOriginProtection, TestGuard 6 cases pass
+- 2026-12-22 T3 done ff883d9: inbox, filters, paging by 50, TestInbox and TestPaging pass
+- 2026-12-22 T4 done ff883d9: job panel marks seen, state POST with safe back, TestJobPanel and TestSetState pass
+- 2026-12-22 T5 done ff883d9: keys.js, j k Enter s u r / ? checked by hand in Chrome; o not clicked; Edge and Firefox pending
+- 2026-12-22 T6 done ff883d9: lists, filtered with reason, searches, profile, settings, runs, sources, form round-trip tests pass
+- 2026-12-22 T7 done ff883d9: app.css 262 lines, dark and light vars, checked in Chrome at 1280 and 390 px; Edge and Firefox pending
+- 2026-12-22 T8 done ff883d9: status polls only while running, run now trigger ui, TestStatusAndRunNow pass

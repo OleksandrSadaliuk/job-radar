@@ -1,0 +1,17 @@
+{{define "content"}}{{with .Data}}
+<form class="form" method="post" action="/searches">
+{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
+<input type="hidden" name="id" value="{{.Value.ID}}">
+<label>Name <input name="name" value="{{.Value.Name}}" required></label>
+<label>Keywords, one per line <textarea name="keywords" rows="3" required>{{lines .Value.Keywords}}</textarea></label>
+<label>Exclude, one per line <textarea name="exclude" rows="3">{{lines .Value.Exclude}}</textarea></label>
+<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Value.Locations}}</textarea></label>
+<label>Max age in days, 0 for any <input type="number" name="max_age_days" min="0" max="365" value="{{.Value.MaxAgeDays}}" class="num"></label>
+<label class="check"><input type="checkbox" name="remote_only"{{if .Value.RemoteOnly}} checked{{end}}> Remote only</label>
+<label class="check"><input type="checkbox" name="enabled"{{if .Value.Enabled}} checked{{end}}> Enabled</label>
+<fieldset><legend>Sources, none for all</legend>
+{{$sel := .Value.Sources}}{{range .Sources}}<label class="check"><input type="checkbox" name="sources" value="{{.}}"{{if has $sel .}} checked{{end}}> {{.}}</label>{{end}}
+</fieldset>
+<p><button>Save</button> <a href="/searches">Cancel</a></p>
+</form>
+{{end}}{{end}}

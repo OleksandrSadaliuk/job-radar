@@ -1,0 +1,4 @@
+{{define "status"}}<div id="status" class="status"{{if .Running}} hx-get="/status" hx-trigger="every 5s" hx-swap="outerHTML"{{end}}>
+{{if .Running}}<span class="live">run in progress</span>{{else}}{{if not .Next.IsZero}}<span class="next">next <span class="num">{{clock .Next}}</span></span>{{end}}
+<form method="post" action="/run" hx-post="/run" hx-target="#status" hx-swap="outerHTML"><button id="run-now">Run now</button></form>{{end}}
+</div>{{end}}
