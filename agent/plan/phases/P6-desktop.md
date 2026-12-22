@@ -34,9 +34,16 @@ The web UI, the scheduler, the pipeline, packaging and icons beyond one simple e
 
 - Never block the tray loop on a run: call `Runner.RunNow` in a goroutine.
 - If either library forces cgo, stop and raise it as a contract request with the alternative you found.
+- For P7: call `Run` from the main goroutine. `Lock` stores the login URL, so call `Publish(server.LoginURL(addr))` once the listener is up, and `Release` on exit. A second launch gets `Existing`: open its URL if it has one, then exit 0.
 
 ## Contract requests
 
 None.
 
 ## Log
+- 2026-12-22 VERIFY D4: beeep v0.12.0 and fyne.io/systray v1.12.2 build with CGO_ENABLED=0 for windows/amd64 and linux/amd64
+- 2026-12-22 T1 done f7dbbf2: Alerts over beeep behind a Send func, top score, +N more, errors logged, 4 tests pass
+- 2026-12-22 T3 done 2c1c0c6: OpenBrowser per OS, http and https only, 2 tests pass
+- 2026-12-22 T4 done 89e8709: Autostart registry Run value and autostart .desktop file, tests pass on Windows and in WSL Ubuntu
+- 2026-12-22 T2 done 092da96: tray menu, dot icon while running, no tray without a StatusNotifier host on Linux, 4 tests pass
+- 2026-12-22 T5 done 42d4101: Acquire, Publish, Release with lock file holding pid and login URL, ping and 30 s start grace, 4 tests pass
