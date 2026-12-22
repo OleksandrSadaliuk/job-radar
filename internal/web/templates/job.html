@@ -1,22 +1,31 @@
 {{define "content"}}{{with .Data}}
 <article class="job" data-id="{{.Job.ID}}" data-url="{{.Job.URL}}" data-state="{{.State}}">
-<header>
+<header class="head">
 <span class="badge big {{badge .Score}}">{{if not .Score}}-{{else if filtered .Score}}F{{else}}{{.Score.Value}}{{end}}</span>
 <div>
 <h1>{{.Job.Title}}</h1>
-<p class="meta">{{.Job.Company}}{{with .Job.Location}} · {{.}}{{end}}{{if ne .Job.Remote "unknown"}} · {{.Job.Remote}}{{end}}{{with salary .Job.Salary}} · <span class="num">{{.}}</span>{{end}} · <span class="num">{{age .Job.PostedAt}}</span> · {{.State}}</p>
+<p class="lead">{{.Job.Company}}{{with .Job.Location}} · {{.}}{{end}}{{if ne .Job.Remote "unknown"}} · {{.Job.Remote}}{{end}}{{with salary .Job.Salary}} · <span class="num">{{.}}</span>{{end}}{{with age .Job.PostedAt}} · <span class="num">{{.}}</span>{{end}} · {{.State}}</p>
 </div>
+{{template "tiles-b"}}
 </header>
-<p class="out"><a href="{{.Job.URL}}" target="_blank" rel="noopener noreferrer" data-original>Open original posting</a> <span class="attr">via {{.Attribution}}</span></p>
+<div class="job-body">
+<div>
+{{with .Score}}{{with .Reasons}}<h2>Why this score</h2><ul class="reasons">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
+<h2>Description</h2>
+<div class="desc">{{.Job.Description}}</div>
+</div>
+<aside>
 <form class="acts" method="post" action="/jobs/{{.Job.ID}}/state"><input type="hidden" name="back" value="{{.Back}}">
-<button name="state" value="saved">save</button><button name="state" value="applied">applied</button><button name="state" value="hidden">hide</button><button name="state" value="new">to inbox</button>
+<a class="button primary wide" href="{{.Job.URL}}" target="_blank" rel="noopener noreferrer" data-original>Open original posting</a>
+<button name="state" value="saved">Save</button><button name="state" value="applied">Applied</button><button name="state" value="hidden">Hide</button><button name="state" value="new">To inbox</button>
 </form>
 {{with .Score}}
-{{with .Reasons}}<ul class="reasons">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-{{with .Matched}}<p class="chips">{{range .}}<span class="chip ok">{{.}}</span>{{end}}</p>{{end}}
-{{with .Missing}}<p class="chips">{{range .}}<span class="chip miss">{{.}}</span>{{end}}</p>{{end}}
+{{with .Matched}}<div><h3>You have</h3><p class="chips">{{range .}}<span class="chip ok">{{.}}</span>{{end}}</p></div>{{end}}
+{{with .Missing}}<div><h3>Missing</h3><p class="chips">{{range .}}<span class="chip miss">{{.}}</span>{{end}}</p></div>{{end}}
 {{end}}
-{{with .Job.Tags}}<p class="chips">{{range .}}<span class="chip">{{.}}</span>{{end}}</p>{{end}}
-<div class="desc">{{.Job.Description}}</div>
+{{with .Job.Tags}}<div><h3>Tags</h3><p class="chips">{{range .}}<span class="chip">{{.}}</span>{{end}}</p></div>{{end}}
+<p class="attr">{{template "mark" .Job.Source}}via {{.Attribution}}</p>
+</aside>
+</div>
 </article>
 {{end}}{{end}}

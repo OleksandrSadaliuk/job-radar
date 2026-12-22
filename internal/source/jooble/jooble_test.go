@@ -253,19 +253,6 @@ func TestKeyNeverInErrors(t *testing.T) {
 	}
 }
 
-func TestFactoryNeedsKey(t *testing.T) {
-	t.Setenv(envKey, "")
-	src, err := fromEnv(sourcetest.Client(t))
-	if !errors.Is(err, domain.ErrMissingKey) || src != nil || !strings.Contains(err.Error(), envKey) {
-		t.Errorf("src = %v, err = %v", src, err)
-	}
-	t.Setenv(envKey, "k")
-	src, err = fromEnv(sourcetest.Client(t))
-	if err != nil || src == nil {
-		t.Errorf("src = %v, err = %v", src, err)
-	}
-}
-
 func TestInfo(t *testing.T) {
 	info := New(sourcetest.Client(t), "", "k").Info()
 	if info.Name != Name || info.MinInterval != time.Hour || info.Attribution == "" || info.Homepage == "" {

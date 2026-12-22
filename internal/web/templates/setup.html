@@ -1,29 +1,31 @@
 {{define "content"}}{{with .Data}}
-<h1>Set up JobRadar</h1>
+<div class="head"><div><h1>Set up your radar</h1><p class="lead">Two short steps are required. Keys are optional and you can add them later in Settings.</p></div>{{template "tiles-b"}}</div>
+<div class="setup">
 <form class="form" method="post" action="/setup">
 {{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
-<fieldset><legend>You</legend>
-<label>Job title you want <input name="title" value="{{.Profile.Title}}" required></label>
-<label>Skills, one per line <textarea name="skills" rows="4">{{lines .Profile.Skills}}</textarea></label>
-<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Profile.Locations}}</textarea></label>
+<fieldset class="block step"><h2><b>1</b> What you do</h2>
+<div class="field"><label for="title">Job title you want</label><input id="title" name="title" value="{{.Profile.Title}}" required></div>
+<div class="field"><label for="skills">Skills</label><textarea id="skills" name="skills" rows="4" data-tags="list" placeholder="Type a skill, press Enter">{{lines .Profile.Skills}}</textarea><span class="hint">Jobs are scored against these.</span></div>
+<div class="field"><label for="locations">Where you can work</label><textarea id="locations" name="locations" rows="2" data-tags placeholder="City or country">{{lines .Profile.Locations}}</textarea></div>
 <label class="check"><input type="checkbox" name="remote_ok"{{if .Profile.RemoteOK}} checked{{end}}> Remote is fine</label>
 </fieldset>
-<fieldset><legend>First search</legend>
-<label>Name <input name="name" value="{{.Search.Name}}" required></label>
-<label>Keywords, one per line <textarea name="keywords" rows="3" required>{{lines .Search.Keywords}}</textarea></label>
-<label>Locations, one per line <textarea name="search_locations" rows="2">{{lines .Search.Locations}}</textarea></label>
+<fieldset class="block step"><h2><b>2</b> First search</h2>
+<div class="field"><label for="name">Search name</label><input id="name" name="name" value="{{.Search.Name}}" required></div>
+<div class="field"><label for="keywords">Keywords</label><textarea id="keywords" name="keywords" rows="3" data-tags="list" placeholder="Type a keyword, press Enter" required>{{lines .Search.Keywords}}</textarea><span class="hint">A job that matches any of them is collected.</span></div>
+<div class="field"><label for="search_locations">Locations</label><textarea id="search_locations" name="search_locations" rows="2" data-tags placeholder="City or country">{{lines .Search.Locations}}</textarea></div>
 <label class="check"><input type="checkbox" name="remote_only"{{if .Search.RemoteOnly}} checked{{end}}> Remote only</label>
 </fieldset>
-<section class="setup-key" aria-label="Scoring">
-{{if .ScoringOn}}<p>Gemini key found. New jobs will be scored.</p>
-{{else}}<p>Jobs are collected but not scored until a Gemini key is set.</p>
-<ol>
-<li>Get a key at <a href="{{.KeyURL}}" target="_blank" rel="noopener">{{.KeyURL}}</a>.</li>
-<li>Set the <code>GEMINI_API_KEY</code> environment variable.</li>
-<li>Restart JobRadar.</li>
-</ol>
-<p>Adding billing to the key's Cloud project ends the free tier.</p>{{end}}
-</section>
-<p><button>Save and start</button></p>
+<fieldset class="block step"><h2><b>3</b> Keys (optional)</h2>
+{{template "keys" .Keys}}
+</fieldset>
+<div class="save"><button class="primary">Save and start</button><span class="hint">JobRadar starts a first run and keeps going in the background.</span></div>
 </form>
+<aside>
+<div class="scope"><svg viewBox="0 0 300 300" role="img" aria-label="Sources feeding JobRadar">{{template "rings"}}
+{{range spots .Sources}}<svg x="{{.X}}" y="{{.Y}}" overflow="visible"><use{{if not .Ready}} class="wait"{{end}} href="#src-{{.Source}}" x="-13" y="-19" width="26" height="26"/><text y="22" text-anchor="middle">{{.Source}}</text></svg>
+{{end}}<text x="150" y="146" text-anchor="middle">scoring</text><text x="150" y="164" text-anchor="middle">{{if .ScoringOn}}on{{else}}off{{end}}</text></svg></div>
+<h2>{{ready .Sources}} of {{len .Sources}} sources ready</h2>
+<p class="lead">{{if .ScoringOn}}Gemini key found. New jobs will be scored.{{else}}Jobs are collected but not scored until you add a Gemini key.{{end}}</p>
+</aside>
+</div>
 {{end}}{{end}}

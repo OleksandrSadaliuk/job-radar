@@ -444,3 +444,13 @@ func TestCancelMidRunStillFinishes(t *testing.T) {
 		t.Errorf("stored run = %+v", last)
 	}
 }
+
+func TestSetSourcesAppliesToTheNextRun(t *testing.T) {
+	e := newEnv(source("a", fake.Jobs(1)...))
+	e.search(t, domain.Search{Name: "all"})
+	r := e.runner()
+	r.SetSources([]domain.Source{source("b", fake.Jobs(3)...)})
+	if run := mustRun(t, r); run.Fetched != 3 {
+		t.Errorf("fetched %d, want 3 from the new source", run.Fetched)
+	}
+}

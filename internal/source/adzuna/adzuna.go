@@ -70,11 +70,8 @@ func init() {
 }
 
 func fromEnv(c *httpx.Client) (domain.Source, error) {
-	id, okID := config.Secret(envAppID)
-	key, okKey := config.Secret(envAppKey)
-	if !okID || !okKey {
-		return nil, fmt.Errorf("%w: set %s and %s", domain.ErrMissingKey, envAppID, envAppKey)
-	}
+	id, _ := config.Secret(envAppID)
+	key, _ := config.Secret(envAppKey)
 	return New(c, defaultBase, id, key), nil
 }
 

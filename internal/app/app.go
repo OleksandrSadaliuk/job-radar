@@ -15,6 +15,7 @@ import (
 	"github.com/OleksandrSadaliuk/job-radar/internal/desktop"
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
 	"github.com/OleksandrSadaliuk/job-radar/internal/pipeline"
+	"github.com/OleksandrSadaliuk/job-radar/internal/score/gemini"
 	"github.com/OleksandrSadaliuk/job-radar/internal/score/prefilter"
 	"github.com/OleksandrSadaliuk/job-radar/internal/source"
 	"github.com/OleksandrSadaliuk/job-radar/internal/source/httpx"
@@ -88,6 +89,7 @@ func Build(ctx context.Context, o Options) (a *App, err error) {
 		Store:      core.store,
 		Runner:     core.runner,
 		Sources:    core.infos,
+		SaveKeys:   core.saveKeys,
 		Log:        o.Log,
 		Version:    o.Version,
 		NextRun:    a.Scheduler.NextAt,
@@ -189,7 +191,8 @@ type core struct {
 	store      *sqlite.Store
 	runner     domain.Runner
 	infos      []domain.SourceInfo
-	scoringOff bool
+	scoringOff func() bool
+	saveKeys   func(map[string]string) error
 }
 
 func open(ctx context.Context, o Options) (core, error) {
@@ -197,33 +200,49 @@ func open(ctx context.Context, o Options) (core, error) {
 	if err != nil {
 		return core{}, err
 	}
-	sources := o.Sources
-	if sources == nil {
-		var errs []error
-		sources, errs = source.All(httpx.New(o.Version))
+	c := core{store: st}
+	client := httpx.New(o.Version)
+	build := func() []domain.Source {
+		if o.Sources != nil {
+			return o.Sources
+		}
+		sources, errs := source.All(client)
 		for _, e := range errs {
 			o.Log.Warn("source disabled", "err", e)
 		}
+		return sources
 	}
-	c := core{store: st}
-	for _, s := range sources {
+	if o.Sources == nil {
+		c.infos = source.Infos(client)
+	}
+	for _, s := range o.Sources {
 		c.infos = append(c.infos, s.Info())
 	}
 	scorer := newLiveScorer(o.Scorer, o.Log)
-	c.scoringOff = scorer.off()
+	c.scoringOff = scorer.off
 	notifier := o.Notifier
 	if notifier == nil {
 		notifier = desktop.NewAlerts(o.Log)
 	}
 	inner := pipeline.New(pipeline.Deps{
 		Store:    st,
-		Sources:  sources,
+		Sources:  build(),
 		Filter:   prefilter.Rules{Clock: systemClock{}},
 		Scorer:   scorer,
 		Notifier: notifier,
 		Clock:    systemClock{},
 		Log:      o.Log,
 	})
+	c.saveKeys = func(keys map[string]string) error {
+		if err := config.SaveSecrets(keys); err != nil {
+			return err
+		}
+		if _, ok := keys[gemini.KeyEnv]; ok {
+			scorer.reload()
+		}
+		inner.SetSources(build())
+		return nil
+	}
 	c.runner = modelRunner{Runner: inner, store: st, scorer: scorer}
 	return c, nil
 }

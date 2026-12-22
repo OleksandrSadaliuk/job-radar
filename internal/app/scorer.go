@@ -70,6 +70,20 @@ func (l *liveScorer) use(model string) {
 	l.mu.Unlock()
 }
 
+func (l *liveScorer) reload() {
+	if l.build == nil {
+		return
+	}
+	s, err := l.build(l.Model())
+	if err != nil {
+		l.log.Warn("scorer not reloaded", "err", err)
+		return
+	}
+	l.mu.Lock()
+	l.cur = s
+	l.mu.Unlock()
+}
+
 func (l *liveScorer) get() domain.Scorer {
 	l.mu.RLock()
 	defer l.mu.RUnlock()

@@ -24,6 +24,7 @@ type Deps struct {
 
 type Runner struct {
 	d       Deps
+	sources atomic.Pointer[[]domain.Source]
 	running atomic.Bool
 }
 
@@ -33,8 +34,12 @@ func New(d Deps) *Runner {
 	if d.Log == nil {
 		d.Log = slog.New(slog.DiscardHandler)
 	}
-	return &Runner{d: d}
+	r := &Runner{d: d}
+	r.SetSources(d.Sources)
+	return r
 }
+
+func (r *Runner) SetSources(sources []domain.Source) { r.sources.Store(&sources) }
 
 func (r *Runner) Running() bool { return r.running.Load() }
 

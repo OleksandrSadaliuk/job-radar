@@ -1,17 +1,25 @@
 {{define "content"}}{{with .Data}}
+<div class="head"><div><h1>{{if .Value.ID}}Edit search{{else}}New search{{end}}</h1></div>{{template "tiles-a"}}</div>
 <form class="form" method="post" action="/searches">
 {{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
 <input type="hidden" name="id" value="{{.Value.ID}}">
-<label>Name <input name="name" value="{{.Value.Name}}" required></label>
-<label>Keywords, one per line <textarea name="keywords" rows="3" required>{{lines .Value.Keywords}}</textarea></label>
-<label>Exclude, one per line <textarea name="exclude" rows="3">{{lines .Value.Exclude}}</textarea></label>
-<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Value.Locations}}</textarea></label>
-<label>Max age in days, 0 for any <input type="number" name="max_age_days" min="0" max="365" value="{{.Value.MaxAgeDays}}" class="num"></label>
+<fieldset class="block"><h2>What to look for</h2>
+<div class="field"><label for="name">Name</label><input id="name" name="name" value="{{.Value.Name}}" required></div>
+<div class="field"><label for="keywords">Keywords</label><textarea id="keywords" name="keywords" rows="3" data-tags="list" placeholder="Type a keyword, press Enter" required>{{lines .Value.Keywords}}</textarea></div>
+<div class="field"><label for="exclude">Exclude</label><textarea id="exclude" name="exclude" rows="3" data-tags="list" placeholder="Words that rule a job out">{{lines .Value.Exclude}}</textarea></div>
+</fieldset>
+<fieldset class="block"><h2>Where and when</h2>
+<div class="field"><label for="locations">Locations</label><textarea id="locations" name="locations" rows="2" data-tags placeholder="City or country">{{lines .Value.Locations}}</textarea></div>
+<div class="field"><label for="max_age_days">Oldest job, in days</label><input id="max_age_days" type="number" name="max_age_days" min="0" max="365" value="{{.Value.MaxAgeDays}}" class="num"><span class="hint">0 means any age.</span></div>
 <label class="check"><input type="checkbox" name="remote_only"{{if .Value.RemoteOnly}} checked{{end}}> Remote only</label>
 <label class="check"><input type="checkbox" name="enabled"{{if .Value.Enabled}} checked{{end}}> Enabled</label>
-<fieldset><legend>Sources, none for all</legend>
-{{$sel := .Value.Sources}}{{range .Sources}}<label class="check"><input type="checkbox" name="sources" value="{{.}}"{{if has $sel .}} checked{{end}}> {{.}}</label>{{end}}
 </fieldset>
-<p><button>Save</button> <a href="/searches">Cancel</a></p>
+<fieldset class="block"><h2>Sources</h2>
+<p class="hint">Leave all unticked to use every source that is ready.</p>
+<div class="checks">
+{{$sel := .Value.Sources}}{{range .Sources}}<label class="check"><input type="checkbox" name="sources" value="{{.Name}}"{{if has $sel .Name}} checked{{end}}> <span>{{template "mark" .Name}}{{.Name}}{{if .Disabled}} <span class="hint">needs a key</span>{{end}}</span></label>{{end}}
+</div>
+</fieldset>
+<div class="save"><button class="primary">Save search</button><a class="button quiet" href="/searches">Cancel</a></div>
 </form>
 {{end}}{{end}}

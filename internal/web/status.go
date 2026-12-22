@@ -23,15 +23,20 @@ func (s *Server) status(w http.ResponseWriter, _ *http.Request) {
 	s.write(w, http.StatusOK, s.base, "status", s.statusView(false))
 }
 
-func (s *Server) runNow(w http.ResponseWriter, r *http.Request) {
-	if !s.d.Runner.Running() {
-		ctx := context.WithoutCancel(r.Context())
-		go func() {
-			if _, err := s.d.Runner.RunNow(ctx, "ui"); err != nil {
-				s.d.Log.Warn("run now", "err", err)
-			}
-		}()
+func (s *Server) startRun(ctx context.Context) {
+	if s.d.Runner.Running() {
+		return
 	}
+	ctx = context.WithoutCancel(ctx)
+	go func() {
+		if _, err := s.d.Runner.RunNow(ctx, "ui"); err != nil {
+			s.d.Log.Warn("run now", "err", err)
+		}
+	}()
+}
+
+func (s *Server) runNow(w http.ResponseWriter, r *http.Request) {
+	s.startRun(r.Context())
 	if r.Header.Get("HX-Request") == "true" {
 		s.write(w, http.StatusOK, s.base, "status", s.statusView(true))
 		return

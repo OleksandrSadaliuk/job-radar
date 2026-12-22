@@ -22,6 +22,7 @@ type env struct {
 	store  *fake.Store
 	runner *fake.Runner
 	srv    *Server
+	saved  map[string]string
 	ts     *httptest.Server
 	c      *http.Client
 }
@@ -39,7 +40,8 @@ func setupWith(t *testing.T, scoringOff bool) *env {
 	t.Helper()
 	e := &env{t: t, store: fake.NewStore(), runner: &fake.Runner{}}
 	e.srv = New(Deps{
-		ScoringOff: scoringOff,
+		ScoringOff: func() bool { return scoringOff && e.saved[geminiKeyEnv] == "" },
+		SaveKeys:   func(k map[string]string) error { e.saved = k; return nil },
 		Store:      e.store,
 		Runner:     e.runner,
 		Sources:    []domain.SourceInfo{{Name: "fake", Attribution: "Jobs by Fake", Homepage: "https://fake.test"}, {Name: "keyed", KeyEnv: []string{"JOBRADAR_TEST_KEY"}}},
@@ -532,7 +534,7 @@ func TestRunsAndSources(t *testing.T) {
 
 func TestPagesWithoutJS(t *testing.T) {
 	e := setup(t)
-	for _, p := range []string{"/", "/saved", "/applied", "/filtered", "/searches", "/searches/new", "/profile", "/settings", "/runs", "/sources", "/static/htmx.min.js", "/static/keys.js", "/static/app.css"} {
+	for _, p := range []string{"/", "/saved", "/applied", "/filtered", "/searches", "/searches/new", "/profile", "/settings", "/runs", "/sources", "/static/htmx.min.js", "/static/keys.js", "/static/ui.js", "/static/app.css"} {
 		if code, _ := e.get(p); code != http.StatusOK {
 			t.Errorf("%s: %d", p, code)
 		}

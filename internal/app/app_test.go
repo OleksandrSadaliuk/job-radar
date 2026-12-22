@@ -141,3 +141,23 @@ func TestLiveScorer(t *testing.T) {
 		t.Fatalf("disabled score err %v", err)
 	}
 }
+
+func TestLiveScorerReload(t *testing.T) {
+	missing := true
+	l := &liveScorer{log: slog.New(slog.DiscardHandler), build: func(model string) (domain.Scorer, error) {
+		if missing {
+			return nil, domain.ErrMissingKey
+		}
+		return &fake.Scorer{ModelName: "m" + model}, nil
+	}}
+	l.cur = l.first()
+	l.reload()
+	if !l.off() {
+		t.Fatal("still no key, scoring must stay off")
+	}
+	missing = false
+	l.reload()
+	if l.off() || l.Model() != "m" {
+		t.Fatalf("off %v model %q after the key was added", l.off(), l.Model())
+	}
+}

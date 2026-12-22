@@ -25,7 +25,8 @@ type Deps struct {
 	Log        *slog.Logger
 	Version    string
 	NextRun    func() time.Time
-	ScoringOff bool
+	ScoringOff func() bool
+	SaveKeys   func(map[string]string) error
 }
 
 type Server struct {
@@ -42,6 +43,7 @@ type page struct {
 	Status     statusView
 	Version    string
 	ScoringOff bool
+	Look       look
 	Data       any
 }
 
@@ -87,6 +89,8 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("POST /profile", s.saveProfile)
 	s.mux.HandleFunc("GET /settings", s.settings)
 	s.mux.HandleFunc("POST /settings", s.saveSettings)
+	s.mux.HandleFunc("POST /keys", s.saveKeys)
+	s.mux.HandleFunc("POST /look", s.saveLook)
 	s.mux.HandleFunc("GET /runs", s.runs)
 	s.mux.HandleFunc("GET /sources", s.sources)
 	s.mux.HandleFunc("GET /status", s.status)
@@ -94,7 +98,7 @@ func (s *Server) routes() {
 }
 
 func (s *Server) parse() {
-	s.base = template.Must(template.New("").Funcs(funcs).ParseFS(files, "templates/layout.html", "templates/status.html"))
+	s.base = template.Must(template.New("").Funcs(funcs).ParseFS(files, "templates/layout.html", "templates/status.html", "templates/parts.html"))
 	names, err := fs.Glob(files, "templates/*.html")
 	if err != nil {
 		panic(err)
@@ -102,7 +106,7 @@ func (s *Server) parse() {
 	s.pages = map[string]*template.Template{}
 	for _, n := range names {
 		name := strings.TrimSuffix(strings.TrimPrefix(n, "templates/"), ".html")
-		if name == "layout" || name == "status" {
+		if name == "layout" || name == "status" || name == "parts" {
 			continue
 		}
 		s.pages[name] = template.Must(template.Must(s.base.Clone()).ParseFS(files, n))
@@ -112,7 +116,8 @@ func (s *Server) parse() {
 func (s *Server) render(w http.ResponseWriter, r *http.Request, code int, name string, p page) {
 	p.Status = s.statusView(false)
 	p.Version = s.d.Version
-	p.ScoringOff = s.d.ScoringOff
+	p.ScoringOff = s.d.ScoringOff()
+	p.Look = lookOf(r)
 	if p.Nav == "" {
 		p.Nav = r.URL.Path
 	}
