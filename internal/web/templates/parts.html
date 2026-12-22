@@ -36,6 +36,7 @@
 <g transform="translate(112 112) rotate(180 28 28)"><path d="M0 0H56V56H0Z" fill="var(--pink)"/><path d="M0 0H56A56 56 0 0 1 0 56Z" fill="var(--sun)"/></g>
 <g transform="translate(168 112) rotate(0 28 28)"><path d="M0 0H56V56H0Z" fill="var(--mint)"/><path d="M28 4a24 24 0 1 1 0 48a24 24 0 1 1 0-48Z" fill="var(--ink)"/></g>
 <g transform="translate(224 112) rotate(0 28 28)"><path d="M0 0H56V56H0Z" fill="var(--fill)"/><path d="M0 56A28 28 0 0 1 56 56Z" fill="var(--sky)"/></g></svg>{{end}}
+{{define "live"}}<div id="live" hx-get="{{.}}" hx-trigger="run-tick[!document.querySelector('#live:active')] from:body" hx-select="#live" hx-swap="outerHTML" hx-disinherit="hx-select hx-swap">{{end}}
 {{define "rings"}}<circle class="far" cx="150" cy="150" r="150"/><circle class="near" cx="150" cy="150" r="95"/><circle class="core" cx="150" cy="150" r="46"/>{{end}}
 {{define "mark"}}<svg class="mark src-{{.}}" aria-hidden="true"><use href="#src-{{.}}"/></svg>{{end}}
 {{define "keys"}}<div class="keys-list">

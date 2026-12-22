@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/OleksandrSadaliuk/job-radar/internal/domain"
@@ -35,6 +36,7 @@ type Server struct {
 	base  *template.Template
 	pages map[string]*template.Template
 	mux   *http.ServeMux
+	busy  atomic.Bool
 }
 
 type page struct {
