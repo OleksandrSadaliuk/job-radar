@@ -17,6 +17,7 @@ const (
 
 var (
 	errKeysNotSaved = errors.New("the keys could not be saved, see jobradar.log")
+	errNoKeys       = errors.New("paste at least one key")
 	keyShape        = regexp.MustCompile(`^[A-Za-z0-9._~+/=:-]{4,512}$`)
 )
 
@@ -52,33 +53,44 @@ func (s *Server) keys() []keyGroup {
 	return groups
 }
 
-func (s *Server) storeKeys(r *http.Request) error {
+func (s *Server) storeKeys(r *http.Request) (int, error) {
 	found := map[string]string{}
 	var errs []error
 	for _, g := range keyGroups {
+		var given, missing int
 		for _, f := range g.Fields {
 			v := strings.TrimSpace(r.FormValue(f.Env))
 			switch {
 			case v == "":
+				if os.Getenv(f.Env) == "" {
+					missing++
+				}
 			case keyShape.MatchString(v):
 				found[f.Env] = v
+				given++
 			default:
 				errs = append(errs, fmt.Errorf("%s %s does not look like a key, paste it again", g.Name, f.Label))
 			}
 		}
+		if given > 0 && missing > 0 {
+			errs = append(errs, fmt.Errorf("%s needs all its keys, paste them together", g.Name))
+		}
 	}
 	if err := errors.Join(errs...); err != nil || len(found) == 0 {
-		return err
+		return 0, err
 	}
 	if err := s.d.SaveKeys(found); err != nil {
 		s.d.Log.Error("save keys", "err", err)
-		return errKeysNotSaved
+		return 0, errKeysNotSaved
 	}
-	return nil
+	return len(found), nil
 }
 
 func (s *Server) saveKeys(w http.ResponseWriter, r *http.Request) {
-	err := s.storeKeys(r)
+	n, err := s.storeKeys(r)
+	if err == nil && n == 0 {
+		err = errNoKeys
+	}
 	if err == nil {
 		http.Redirect(w, r, "/settings?saved=keys", http.StatusSeeOther)
 		return

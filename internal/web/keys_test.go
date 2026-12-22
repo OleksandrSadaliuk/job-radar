@@ -37,9 +37,16 @@ func TestSaveKeys(t *testing.T) {
 	}
 
 	e.saved = nil
-	if res := e.post("/keys", url.Values{geminiKeyEnv: {""}}); res.StatusCode != http.StatusSeeOther || e.saved != nil {
-		t.Errorf("blank fields must change nothing: %d %d", res.StatusCode, len(e.saved))
+	for name, form := range map[string]url.Values{"all blank": {geminiKeyEnv: {""}}, "half of a pair": {"ADZUNA_APP_ID": {"abcd"}}} {
+		if res := e.post("/keys", form); res.StatusCode != http.StatusBadRequest || e.saved != nil {
+			t.Errorf("%s: %d, saved %d", name, res.StatusCode, len(e.saved))
+		}
 	}
+	t.Setenv("ADZUNA_APP_KEY", "already-set")
+	if res := e.post("/keys", url.Values{"ADZUNA_APP_ID": {"abcd"}}); res.StatusCode != http.StatusSeeOther || len(e.saved) != 1 {
+		t.Errorf("replacing one key of a set pair: %d, saved %d", res.StatusCode, len(e.saved))
+	}
+	e.saved = nil
 	for name, bad := range map[string]string{"newline": "abcd\nPATH=x", "space": "two words", "dollar": "$HOME/key", "short": "abc", "long": strings.Repeat("a", 513)} {
 		res := e.post("/keys", url.Values{"JOOBLE_API_KEY": {bad}})
 		b, _ := io.ReadAll(res.Body)

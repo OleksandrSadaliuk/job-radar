@@ -11,12 +11,12 @@
     const box = document.createElement("div");
     box.className = "tags";
     const entry = document.createElement("input");
-    if (area.id) area.dataset.id = area.id;
+    if (area.id) area.dataset.entry = area.id;
     if (area.required) area.dataset.must = "1";
     area.removeAttribute("id");
     area.required = false;
     area.hidden = true;
-    entry.id = area.dataset.id;
+    entry.id = area.dataset.entry;
 
     const set = (list) => {
       const values = clean(list);

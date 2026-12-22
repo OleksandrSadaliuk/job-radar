@@ -77,7 +77,8 @@ func (s *Server) saveSetup(w http.ResponseWriter, r *http.Request) {
 	sr.Keywords = splitLines(r.FormValue("keywords"))
 	sr.Locations = splitLines(r.FormValue("search_locations"))
 	sr.RemoteOnly = r.FormValue("remote_only") != ""
-	errs := []error{s.storeKeys(r)}
+	_, err = s.storeKeys(r)
+	errs := []error{err}
 	if p.Title == "" {
 		errs = append(errs, errors.New("job title is required"))
 	}
