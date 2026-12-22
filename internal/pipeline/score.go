@@ -49,6 +49,10 @@ func (r *Runner) score(ctx context.Context, run *domain.Run, st domain.Settings,
 				run.Errors = append(run.Errors, "scoring paused: quota exhausted")
 				budget = 0
 				continue
+			case errors.Is(err, domain.ErrMissingKey):
+				run.Errors = append(run.Errors, "scoring off: no API key")
+				budget = 0
+				continue
 			case ctx.Err() != nil:
 				return out, ctx.Err()
 			case err != nil:

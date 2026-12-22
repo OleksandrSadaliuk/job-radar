@@ -354,6 +354,17 @@ func TestQuotaStopsScoringWithoutFailing(t *testing.T) {
 	}
 }
 
+func TestMissingKeyStopsScoringWithOneError(t *testing.T) {
+	e := newEnv(source("a", fake.Jobs(3)...))
+	e.scorer.Err = domain.ErrMissingKey
+	e.profile(t, domain.Profile{Skills: []string{"job"}})
+	e.search(t, domain.Search{Name: "all"})
+	run := mustRun(t, e.runner())
+	if run.Scored != 0 || e.scorer.Calls() != 1 || len(run.Errors) != 1 || !hasError(run, "no API key") {
+		t.Errorf("run = %+v calls=%d", run, e.scorer.Calls())
+	}
+}
+
 type valueScorer map[string]int
 
 func (valueScorer) Model() string         { return "value" }

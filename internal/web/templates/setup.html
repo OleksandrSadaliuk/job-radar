@@ -1,0 +1,29 @@
+{{define "content"}}{{with .Data}}
+<h1>Set up JobRadar</h1>
+<form class="form" method="post" action="/setup">
+{{with .Err}}<p class="error" role="alert">{{.}}</p>{{end}}
+<fieldset><legend>You</legend>
+<label>Job title you want <input name="title" value="{{.Profile.Title}}" required></label>
+<label>Skills, one per line <textarea name="skills" rows="4">{{lines .Profile.Skills}}</textarea></label>
+<label>Locations, one per line <textarea name="locations" rows="2">{{lines .Profile.Locations}}</textarea></label>
+<label class="check"><input type="checkbox" name="remote_ok"{{if .Profile.RemoteOK}} checked{{end}}> Remote is fine</label>
+</fieldset>
+<fieldset><legend>First search</legend>
+<label>Name <input name="name" value="{{.Search.Name}}" required></label>
+<label>Keywords, one per line <textarea name="keywords" rows="3" required>{{lines .Search.Keywords}}</textarea></label>
+<label>Locations, one per line <textarea name="search_locations" rows="2">{{lines .Search.Locations}}</textarea></label>
+<label class="check"><input type="checkbox" name="remote_only"{{if .Search.RemoteOnly}} checked{{end}}> Remote only</label>
+</fieldset>
+<section class="setup-key" aria-label="Scoring">
+{{if .ScoringOn}}<p>Gemini key found. New jobs will be scored.</p>
+{{else}}<p>Jobs are collected but not scored until a Gemini key is set.</p>
+<ol>
+<li>Get a key at <a href="{{.KeyURL}}" target="_blank" rel="noopener">{{.KeyURL}}</a>.</li>
+<li>Set the <code>GEMINI_API_KEY</code> environment variable.</li>
+<li>Restart JobRadar.</li>
+</ol>
+<p>Adding billing to the key's Cloud project ends the free tier.</p>{{end}}
+</section>
+<p><button>Save and start</button></p>
+</form>
+{{end}}{{end}}
