@@ -18,6 +18,7 @@
 {{template "status" .Status}}
 <button type="button" class="help-btn" data-help aria-label="Keyboard shortcuts">?</button>
 </header>
+{{if .ScoringOff}}<p class="banner" role="status">Scoring is off: GEMINI_API_KEY is not set. Jobs are collected but not scored. Get a key at <a href="{{keyURL}}" target="_blank" rel="noopener">{{keyURL}}</a>, set it and restart JobRadar.</p>{{end}}
 <main>
 {{template "content" .}}
 </main>

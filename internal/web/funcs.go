@@ -21,6 +21,7 @@ var funcs = template.FuncMap{
 	"salary":   salary,
 	"took":     took,
 	"navItems": func() [][2]string { return nav },
+	"keyURL":   func() string { return geminiKeyURL },
 }
 
 var nav = [][2]string{
