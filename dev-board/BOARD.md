@@ -1,5 +1,5 @@
 # Dev board
-Gated up to 57c47f8 (2026-12-21)
+Gated up to dd44763 (2026-12-22)
 ## Open
 - CI: run `go test -race ./...` on linux; the P1 concurrency test never ran with -race (no gcc on the dev box)
 - After P7: review dropped themuse (API 404, docs gone): new endpoint or a replacement source (PLAN.md D12)
@@ -11,6 +11,7 @@ Gated up to 57c47f8 (2026-12-21)
 - P5 by hand: check keys and look in Edge and Firefox at 1280 and 390 px, and the o key
 - P7: blank-import time/tzdata in cmd/jobradar so America/Los_Angeles loads on Windows without Go (score falls back to fixed UTC-8)
 ## Done
+- 2026-12-22 p5-web-ui: K 4 found 4 fixed, P 1 found 1 fixed (runs/2026-12-22-p5-web-ui.md)
 - 2026-12-21 p4-pipeline: K 2 found 2 fixed, P 1 found 1 fixed, tests 478 pass (runs/2026-12-21-p4-pipeline.md)
 - 2026-12-21 p3-scoring: K 2 found 2 fixed, P 2 found 2 fixed, tests 455 pass (runs/2026-12-21-p3-scoring.md)
 - 2026-12-17 p2-gate-followup: P2 re-gate with real skills, K 2 found 2 fixed, P 1 found 1 fixed, tests 409 pass (runs/2026-12-17-p2-gate-followup.md)
