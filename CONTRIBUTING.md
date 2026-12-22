@@ -17,7 +17,7 @@ Tests never touch the network. HTTP code runs against recorded fixtures in each 
 
 - No comments in code.
 - `internal/domain` imports nothing from the repo. Only `internal/app` wires concrete adapters.
-- Secrets come from the environment only, never in code, tests, fixtures or logs.
+- Secrets are read from the environment only, never in code, tests, fixtures or logs. The UI saves them through `config.SaveSecrets`.
 - Adding a job platform: [docs/adding-a-source.md](docs/adding-a-source.md).
 
 ## Branches

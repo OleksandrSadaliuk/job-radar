@@ -8,12 +8,10 @@ Gated up to 4c0849c (2026-12-22)
 - P3 gemini 429 body shape (QuotaFailure quotaId PerDay, RetryInfo retryDelay) is from memory, undocumented: confirm with a live key
 - P3 thinkingLevel MINIMAL is rejected by models such as gemini-3.8-flash: handle if the model setting is changed
 - P5 by hand: check keys and look in Edge and Firefox at 1280 and 390 px, and the o key
-- P7 setup view: swap in the Stitch design when it is back (spec agent/plan/specs/setup-view.md)
 - P7 by hand: double-click jobradar.exe on Windows 11 (no console, tray, browser on first start), one live run with real keys
 - P7 `jobradar run` while the tray instance runs can score the same jobs twice: it does not take the lock
 - P7 a model change rebuilds the Gemini scorer and resets its pacing state
-- P7 sources that fail to build (missing key) are logged but not listed on the sources page
-- P7 [VERIFY] Gemini key URL https://aistudio.google.com/apikey in internal/web/setup.go and README
+- P7 [VERIFY] Gemini key URL https://aistudio.google.com/apikey in internal/web/keys.go and README
 - P7 README screenshot
 - K5 L3 internal/app/app.go:125 Close closes the store while a run may still be finishing, leaving its run row unfinished (runs/2026-12-22-p7-assembly.md)
 ## Done

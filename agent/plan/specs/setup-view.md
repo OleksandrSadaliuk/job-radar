@@ -1,5 +1,7 @@
 # Setup view and scoring banner: design spec
 
+Superseded by the v0.8.0 design. The templates in internal/web are the reference now.
+
 What the server gives the two new views, so they can be designed outside the repo (Stitch) and handed back. The design changes look only. Field names, routes and data stay as listed here.
 
 ## Where they sit

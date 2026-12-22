@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.8.0
+
+- New design for every page, for desktop and phone widths, light and dark.
+- Three colour mixes (Pop, Sorbet, Poster) and a light, dark or system theme, chosen in Settings.
+- API keys can be pasted in Setup or Settings. They are saved as user environment variables and work without a restart.
+- Setup is in the menu, edits the first search instead of adding another, and starts a run when saved.
+- The sources page lists sources that still need a key.
+- Skills, keywords and locations are entered as tags.
+
 ## v0.7.0
 
 First runnable release.
