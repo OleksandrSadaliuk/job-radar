@@ -37,7 +37,7 @@ Global flags: `--data DIR` for the data folder, `--debug` for debug logs.
 
 On Windows the exe is a GUI program, so the shell does not wait for it. In PowerShell pipe it to keep the output in order: `.\jobradar.exe run | Out-Host`.
 
-The UI is served on `127.0.0.1:7878` (another free port if that one is taken) and only answers the browser it opened, through a one-time login link.
+The UI is served on `127.0.0.1:7878` (another free port if that one is taken) and only answers the browser it opened, through a login link that carries a token.
 
 ## Keys and limits
 

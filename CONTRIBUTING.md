@@ -34,6 +34,8 @@ go run github.com/tc-hib/go-winres@v0.3.3 make --in winres/winres.json --out cmd
 
 ## Release
 
+Bump the versions in `winres/winres.json`, rerun go-winres make (see above), and commit the new `.syso`.
+
 Tag `vX.Y.Z` on `main`, then:
 
 ```
